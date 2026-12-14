@@ -52,3 +52,76 @@ Cenário urbano noturno e chuvoso, território da **Gangue do Barril Furado** (P
 [Background Choir - soft, low in the mix, call and response] (echoes/completes the duet line)
 [Instrumental Break - weeping Harmon-muted trumpet solo]
 ```
+
+---
+
+# Versão 2 (dez/2026): nova direção pedida pelo usuário
+
+As faixas v1 (floresta com marimbas e o beat procedural do mapa) foram reprovadas. Nova direção:
+**vocal**, **floresta com macacos**, **cidade mais urbana**, e uma **abertura triste no piano que vira ação**.
+Salvar os arquivos em `bichos/art/cenario/audio/` (o jogo procura `.mp3`, `.ogg`, `.wav` ou `.m4a`).
+Guardar as faixas antigas com sufixo `-v1` em vez de apagar.
+
+## A. Abertura (`abertura.mp3`): piano triste → ação
+
+A abertura dura ~31 s até o título. As cenas casa, maus-tratos e expulsão vão até **~22 s**.
+Em **~23 s** aparece "Sobreviveram ao brejo.", e é ali que a música muda.
+
+- 0–22 s: piano solo, lento, triste, poucas notas, muito espaço (Lá menor, ~66 BPM).
+- 22–23 s: uma pausa curta ou um acorde grave segurado (a virada).
+- 23 s até o fim: o mesmo tema fica mais rápido e tenso: piano em oitavas marcando, cordas discretas
+  (violoncelo/viola em staccato), órgão bem baixo de fundo, percussão leve (tímpano ou bumbo abafado).
+  O piano continua sendo o destaque.
+
+**Prompt (Suno/Udio, modo instrumental):**
+> Cinematic piano score for a game intro, 40 seconds. Starts as a sad, slow, sparse solo piano lament in A minor, 66 BPM, gentle and lonely, lots of space between notes. At 22 seconds a held low chord, then the same theme turns into tense suspense and determined action: driving octave piano ostinato at 120 BPM, discreet staccato cellos and violas underneath, a soft church organ pad low in the mix, light timpani and muffled kick. Piano always leads. Instrumental, no vocals, ends on a strong resolved chord.
+
+Estrutura para o modo Custom:
+```text
+[Intro - solo piano, sad, slow, sparse]
+[Verse - solo piano, melancholic theme]
+[Break - held low piano chord, silence]
+[Build - piano octave ostinato, staccato strings, soft organ, light timpani]
+[Outro - strong final chord]
+```
+
+## B. Mapa (`mapa.mp3`): tema da abertura em loop
+
+Mesmo tema da abertura, para o jogador reconhecer. Mais calmo que a parte de ação,
+menos triste que o começo. Enquanto não existir, o jogo toca um piano procedural em Lá menor.
+
+> Gentle melancholic piano theme in A minor, 70 BPM, solo piano with very soft sustained strings, hopeful undertone, quiet campfire at night, adventure map screen music, seamless loop, instrumental, no vocals.
+
+## C. Floresta / Brejo (`floresta.mp3`): com vocal e macacos
+
+Substitui a v1 de marimbas. Selva com voz, gritos e risadas de macaco fazendo parte do ritmo.
+
+- **Vocal:** coro tribal/cântico com sílabas ("uh-uh-ah", "ô-ê") em chamada e resposta,
+  mais uma voz principal. Os macacos respondem ao coro.
+- **Macacos:** "ooh-ooh-aah", guinchos curtos e risadas no contratempo, como parte do arranjo
+  e não como efeito solto por cima.
+- **Base:** tambores graves de tronco, palmas, chocalho, baixo redondo; floresta úmida ao fundo
+  (passarinhos, insetos, água).
+
+**Prompt:**
+> Playful jungle adventure song, 104 BPM, tribal call-and-response vocal chant with a lead singer and group choir singing syllables like "oh-eh" and "uh-uh-ah", monkey calls, monkey hoots, chimp screeches and laughter used rhythmically as part of the groove answering the choir, deep log drums, hand claps, seed shakers, round warm bass, humid rainforest ambience with birds and insects, mischievous and energetic, video game overworld music, seamless loop.
+
+Letra-base, se quiser palavras e não só sílabas (português, curta, repetível):
+```text
+[Chant - lead]
+Ô-ê, o brejo acordou
+[Choir + monkeys answer]
+Uh-uh-ah! (uh-uh-ah!)
+[Chant - lead]
+Ô-ê, quem passa aqui pagou
+[Choir + monkeys answer]
+Uh-uh-ah! (uh-uh-ah!)
+[Instrumental - drums and monkey calls]
+```
+
+## D. Cidade (`beco.mp3` ou `cidade.mp3`): urbano
+
+Quando o grupo chega na cidade. Manter vocal. Se a v1 do beco (blues noir em dueto) ainda servir,
+ela fica; se não, usar este prompt urbano:
+
+> Gritty urban street groove, 92 BPM, boom-bap drums with vinyl crackle, dark piano loop that quotes the game's A minor intro theme, upright bass, distant city ambience with rain, car horns and sirens, a smoky male lead vocal and a soft female backing vocal, mischievous street-gang attitude, video game city level music, seamless loop.

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Pisão da abertura — testar sons</title>
+<style>
+  body{margin:0;background:#16170f;color:#e8e2cf;font:16px/1.4 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh}
+  main{width:min(820px,94vw)}
+  h1{font-size:22px;margin:24px 0 4px}
+  p{margin:0 0 16px;color:#b8b19b}
+  video{width:100%;border-radius:8px;background:#000}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0}
+  .card{border:2px solid #3a3a2c;border-radius:8px;padding:12px;background:#202116}
+  .card.on{border-color:#d8b44a}
+  .card b{display:block;text-transform:capitalize;font-size:18px}
+  .card small{color:#b8b19b}
+  .row{display:flex;gap:8px;margin-top:10px}
+  button{font:inherit;padding:6px 12px;border-radius:6px;border:0;background:#d8b44a;color:#16170f;cursor:pointer}
+  button.alt{background:#3a3a2c;color:#e8e2cf}
+  #status{min-height:1.4em;color:#d8b44a}
+</style>
+</head>
+<body>
+<main>
+  <h1>Pisão da abertura</h1>
+  <p>Ouça cada versão sozinha ou junto com o vídeo. "Usar no jogo" grava a escolha neste navegador.</p>
+  <video id="v" src="/art/abertura/videos-v1/maus-tratos.mp4" muted playsinline preload="auto"></video>
+  <div class="grid" id="grid"></div>
+  <div id="status"></div>
+</main>
+<script type="module">
+import { playStompSfx, STOMP_VARIANTS, stompVariant, setStompVariant } from '/sfx.js';
+import { INTRO_SCENES } from '/intro-frames.js';
+const LABEL = { madeira: "Madeira", trovao: "Trovão", quadrinho: "Quadrinho", rangido: "Rangido" };
+const STOMPS = INTRO_SCENES.find(s => s.stomps).stomps;
+const video = document.getElementById('v'), grid = document.getElementById('grid'), status = document.getElementById('status');
+let chosen = stompVariant, watching = null;
+function render() {
+  grid.innerHTML = '';
+  for (const [name, desc] of Object.entries(STOMP_VARIANTS)) {
+    const card = document.createElement('div');
+    card.className = 'card' + (name === chosen ? ' on' : '');
+    card.innerHTML = `<b>${LABEL[name] ?? name}${name === chosen ? ' · no jogo' : ''}</b><small>${desc}</small>
+      <div class="row"><button data-a="play">Ouvir</button><button data-a="video" class="alt">Com o vídeo</button><button data-a="use" class="alt">Usar no jogo</button></div>`;
+    card.addEventListener('click', e => {
+      const a = e.target.dataset.a;
+      if (a === 'play') playStompSfx(name);
+      if (a === 'video') withVideo(name);
+      if (a === 'use') { chosen = setStompVariant(name); status.textContent = `"${LABEL[name] ?? name}" vai tocar na abertura.`; render(); }
+    });
+    grid.append(card);
+  }
+}
+function withVideo(name) {
+  if (watching) video.cancelVideoFrameCallback(watching);
+  video.currentTime = 0;
+  let last = 0;
+  const tick = (now, meta) => {
+    for (const h of STOMPS) if (h > last && h <= meta.mediaTime) playStompSfx(name);
+    last = meta.mediaTime;
+    if (!video.ended) watching = video.requestVideoFrameCallback(tick);
+  };
+  watching = video.requestVideoFrameCallback(tick);
+  video.play();
+}
+render();
+</script>
+</body>
+</html>
