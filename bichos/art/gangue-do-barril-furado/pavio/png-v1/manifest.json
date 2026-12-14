@@ -1,0 +1,1978 @@
+{
+  "character": "Pavio",
+  "format": "PNG transparente, 512 × 512",
+  "integrated": true,
+  "views": [
+    "right",
+    "left",
+    "down",
+    "up"
+  ],
+  "actions": {
+    "repouso": {
+      "sheet": "pranchas/repouso.png",
+      "columns": 8,
+      "rows": 4,
+      "frames": [
+        {
+          "view": "right",
+          "frame": 0,
+          "file": "quadros/repouso/right-0.png",
+          "width": 239,
+          "height": 274,
+          "left": 132,
+          "top": 156
+        },
+        {
+          "view": "right",
+          "frame": 1,
+          "file": "quadros/repouso/right-1.png",
+          "width": 239,
+          "height": 274,
+          "left": 132,
+          "top": 156
+        },
+        {
+          "view": "right",
+          "frame": 2,
+          "file": "quadros/repouso/right-2.png",
+          "width": 238,
+          "height": 279,
+          "left": 132,
+          "top": 151
+        },
+        {
+          "view": "right",
+          "frame": 3,
+          "file": "quadros/repouso/right-3.png",
+          "width": 239,
+          "height": 280,
+          "left": 134,
+          "top": 150
+        },
+        {
+          "view": "right",
+          "frame": 4,
+          "file": "quadros/repouso/right-4.png",
+          "width": 238,
+          "height": 279,
+          "left": 134,
+          "top": 151
+        },
+        {
+          "view": "right",
+          "frame": 5,
+          "file": "quadros/repouso/right-5.png",
+          "width": 237,
+          "height": 274,
+          "left": 133,
+          "top": 156
+        },
+        {
+          "view": "right",
+          "frame": 6,
+          "file": "quadros/repouso/right-6.png",
+          "width": 238,
+          "height": 273,
+          "left": 132,
+          "top": 157
+        },
+        {
+          "view": "right",
+          "frame": 7,
+          "file": "quadros/repouso/right-7.png",
+          "width": 238,
+          "height": 273,
+          "left": 133,
+          "top": 157
+        },
+        {
+          "view": "left",
+          "frame": 0,
+          "file": "quadros/repouso/left-0.png",
+          "width": 244,
+          "height": 274,
+          "left": 137,
+          "top": 154
+        },
+        {
+          "view": "left",
+          "frame": 1,
+          "file": "quadros/repouso/left-1.png",
+          "width": 244,
+          "height": 274,
+          "left": 138,
+          "top": 154
+        },
+        {
+          "view": "left",
+          "frame": 2,
+          "file": "quadros/repouso/left-2.png",
+          "width": 244,
+          "height": 277,
+          "left": 138,
+          "top": 151
+        },
+        {
+          "view": "left",
+          "frame": 3,
+          "file": "quadros/repouso/left-3.png",
+          "width": 242,
+          "height": 277,
+          "left": 138,
+          "top": 151
+        },
+        {
+          "view": "left",
+          "frame": 4,
+          "file": "quadros/repouso/left-4.png",
+          "width": 242,
+          "height": 274,
+          "left": 139,
+          "top": 154
+        },
+        {
+          "view": "left",
+          "frame": 5,
+          "file": "quadros/repouso/left-5.png",
+          "width": 244,
+          "height": 274,
+          "left": 138,
+          "top": 154
+        },
+        {
+          "view": "left",
+          "frame": 6,
+          "file": "quadros/repouso/left-6.png",
+          "width": 244,
+          "height": 273,
+          "left": 138,
+          "top": 156
+        },
+        {
+          "view": "left",
+          "frame": 7,
+          "file": "quadros/repouso/left-7.png",
+          "width": 244,
+          "height": 273,
+          "left": 138,
+          "top": 156
+        },
+        {
+          "view": "down",
+          "frame": 0,
+          "file": "quadros/repouso/down-0.png",
+          "width": 217,
+          "height": 273,
+          "left": 141,
+          "top": 157
+        },
+        {
+          "view": "down",
+          "frame": 1,
+          "file": "quadros/repouso/down-1.png",
+          "width": 216,
+          "height": 279,
+          "left": 142,
+          "top": 151
+        },
+        {
+          "view": "down",
+          "frame": 2,
+          "file": "quadros/repouso/down-2.png",
+          "width": 218,
+          "height": 283,
+          "left": 142,
+          "top": 147
+        },
+        {
+          "view": "down",
+          "frame": 3,
+          "file": "quadros/repouso/down-3.png",
+          "width": 218,
+          "height": 283,
+          "left": 144,
+          "top": 147
+        },
+        {
+          "view": "down",
+          "frame": 4,
+          "file": "quadros/repouso/down-4.png",
+          "width": 218,
+          "height": 279,
+          "left": 143,
+          "top": 151
+        },
+        {
+          "view": "down",
+          "frame": 5,
+          "file": "quadros/repouso/down-5.png",
+          "width": 216,
+          "height": 276,
+          "left": 143,
+          "top": 154
+        },
+        {
+          "view": "down",
+          "frame": 6,
+          "file": "quadros/repouso/down-6.png",
+          "width": 217,
+          "height": 273,
+          "left": 142,
+          "top": 157
+        },
+        {
+          "view": "down",
+          "frame": 7,
+          "file": "quadros/repouso/down-7.png",
+          "width": 217,
+          "height": 273,
+          "left": 142,
+          "top": 157
+        },
+        {
+          "view": "up",
+          "frame": 0,
+          "file": "quadros/repouso/up-0.png",
+          "width": 224,
+          "height": 273,
+          "left": 146,
+          "top": 156
+        },
+        {
+          "view": "up",
+          "frame": 1,
+          "file": "quadros/repouso/up-1.png",
+          "width": 224,
+          "height": 279,
+          "left": 146,
+          "top": 150
+        },
+        {
+          "view": "up",
+          "frame": 2,
+          "file": "quadros/repouso/up-2.png",
+          "width": 223,
+          "height": 279,
+          "left": 146,
+          "top": 150
+        },
+        {
+          "view": "up",
+          "frame": 3,
+          "file": "quadros/repouso/up-3.png",
+          "width": 223,
+          "height": 279,
+          "left": 147,
+          "top": 150
+        },
+        {
+          "view": "up",
+          "frame": 4,
+          "file": "quadros/repouso/up-4.png",
+          "width": 223,
+          "height": 276,
+          "left": 147,
+          "top": 153
+        },
+        {
+          "view": "up",
+          "frame": 5,
+          "file": "quadros/repouso/up-5.png",
+          "width": 221,
+          "height": 272,
+          "left": 147,
+          "top": 157
+        },
+        {
+          "view": "up",
+          "frame": 6,
+          "file": "quadros/repouso/up-6.png",
+          "width": 223,
+          "height": 270,
+          "left": 146,
+          "top": 158
+        },
+        {
+          "view": "up",
+          "frame": 7,
+          "file": "quadros/repouso/up-7.png",
+          "width": 224,
+          "height": 270,
+          "left": 145,
+          "top": 158
+        }
+      ]
+    },
+    "caminhada": {
+      "sheet": "pranchas/caminhada.png",
+      "columns": 8,
+      "rows": 4,
+      "frames": [
+        {
+          "view": "right",
+          "frame": 0,
+          "file": "quadros/caminhada/right-0.png",
+          "width": 266,
+          "height": 287,
+          "left": 134,
+          "top": 143
+        },
+        {
+          "view": "right",
+          "frame": 1,
+          "file": "quadros/caminhada/right-1.png",
+          "width": 258,
+          "height": 280,
+          "left": 142,
+          "top": 150
+        },
+        {
+          "view": "right",
+          "frame": 2,
+          "file": "quadros/caminhada/right-2.png",
+          "width": 256,
+          "height": 281,
+          "left": 146,
+          "top": 149
+        },
+        {
+          "view": "right",
+          "frame": 3,
+          "file": "quadros/caminhada/right-3.png",
+          "width": 251,
+          "height": 290,
+          "left": 148,
+          "top": 140
+        },
+        {
+          "view": "right",
+          "frame": 4,
+          "file": "quadros/caminhada/right-4.png",
+          "width": 263,
+          "height": 284,
+          "left": 137,
+          "top": 146
+        },
+        {
+          "view": "right",
+          "frame": 5,
+          "file": "quadros/caminhada/right-5.png",
+          "width": 259,
+          "height": 274,
+          "left": 142,
+          "top": 156
+        },
+        {
+          "view": "right",
+          "frame": 6,
+          "file": "quadros/caminhada/right-6.png",
+          "width": 253,
+          "height": 279,
+          "left": 145,
+          "top": 151
+        },
+        {
+          "view": "right",
+          "frame": 7,
+          "file": "quadros/caminhada/right-7.png",
+          "width": 251,
+          "height": 287,
+          "left": 149,
+          "top": 143
+        },
+        {
+          "view": "left",
+          "frame": 0,
+          "file": "quadros/caminhada/left-0.png",
+          "width": 260,
+          "height": 281,
+          "left": 123,
+          "top": 146
+        },
+        {
+          "view": "left",
+          "frame": 1,
+          "file": "quadros/caminhada/left-1.png",
+          "width": 251,
+          "height": 279,
+          "left": 125,
+          "top": 150
+        },
+        {
+          "view": "left",
+          "frame": 2,
+          "file": "quadros/caminhada/left-2.png",
+          "width": 249,
+          "height": 277,
+          "left": 124,
+          "top": 149
+        },
+        {
+          "view": "left",
+          "frame": 3,
+          "file": "quadros/caminhada/left-3.png",
+          "width": 253,
+          "height": 287,
+          "left": 121,
+          "top": 140
+        },
+        {
+          "view": "left",
+          "frame": 4,
+          "file": "quadros/caminhada/left-4.png",
+          "width": 258,
+          "height": 281,
+          "left": 122,
+          "top": 146
+        },
+        {
+          "view": "left",
+          "frame": 5,
+          "file": "quadros/caminhada/left-5.png",
+          "width": 248,
+          "height": 276,
+          "left": 126,
+          "top": 153
+        },
+        {
+          "view": "left",
+          "frame": 6,
+          "file": "quadros/caminhada/left-6.png",
+          "width": 251,
+          "height": 276,
+          "left": 125,
+          "top": 150
+        },
+        {
+          "view": "left",
+          "frame": 7,
+          "file": "quadros/caminhada/left-7.png",
+          "width": 255,
+          "height": 286,
+          "left": 121,
+          "top": 142
+        },
+        {
+          "view": "down",
+          "frame": 0,
+          "file": "quadros/caminhada/down-0.png",
+          "width": 209,
+          "height": 293,
+          "left": 148,
+          "top": 137
+        },
+        {
+          "view": "down",
+          "frame": 1,
+          "file": "quadros/caminhada/down-1.png",
+          "width": 202,
+          "height": 290,
+          "left": 154,
+          "top": 142
+        },
+        {
+          "view": "down",
+          "frame": 2,
+          "file": "quadros/caminhada/down-2.png",
+          "width": 199,
+          "height": 291,
+          "left": 157,
+          "top": 142
+        },
+        {
+          "view": "down",
+          "frame": 3,
+          "file": "quadros/caminhada/down-3.png",
+          "width": 204,
+          "height": 295,
+          "left": 152,
+          "top": 136
+        },
+        {
+          "view": "down",
+          "frame": 4,
+          "file": "quadros/caminhada/down-4.png",
+          "width": 206,
+          "height": 294,
+          "left": 150,
+          "top": 137
+        },
+        {
+          "view": "down",
+          "frame": 5,
+          "file": "quadros/caminhada/down-5.png",
+          "width": 206,
+          "height": 284,
+          "left": 152,
+          "top": 147
+        },
+        {
+          "view": "down",
+          "frame": 6,
+          "file": "quadros/caminhada/down-6.png",
+          "width": 200,
+          "height": 291,
+          "left": 156,
+          "top": 137
+        },
+        {
+          "view": "down",
+          "frame": 7,
+          "file": "quadros/caminhada/down-7.png",
+          "width": 202,
+          "height": 293,
+          "left": 155,
+          "top": 137
+        },
+        {
+          "view": "up",
+          "frame": 0,
+          "file": "quadros/caminhada/up-0.png",
+          "width": 223,
+          "height": 288,
+          "left": 146,
+          "top": 142
+        },
+        {
+          "view": "up",
+          "frame": 1,
+          "file": "quadros/caminhada/up-1.png",
+          "width": 221,
+          "height": 276,
+          "left": 147,
+          "top": 150
+        },
+        {
+          "view": "up",
+          "frame": 2,
+          "file": "quadros/caminhada/up-2.png",
+          "width": 217,
+          "height": 280,
+          "left": 149,
+          "top": 147
+        },
+        {
+          "view": "up",
+          "frame": 3,
+          "file": "quadros/caminhada/up-3.png",
+          "width": 214,
+          "height": 284,
+          "left": 149,
+          "top": 143
+        },
+        {
+          "view": "up",
+          "frame": 4,
+          "file": "quadros/caminhada/up-4.png",
+          "width": 221,
+          "height": 280,
+          "left": 148,
+          "top": 146
+        },
+        {
+          "view": "up",
+          "frame": 5,
+          "file": "quadros/caminhada/up-5.png",
+          "width": 221,
+          "height": 273,
+          "left": 149,
+          "top": 154
+        },
+        {
+          "view": "up",
+          "frame": 6,
+          "file": "quadros/caminhada/up-6.png",
+          "width": 214,
+          "height": 279,
+          "left": 152,
+          "top": 149
+        },
+        {
+          "view": "up",
+          "frame": 7,
+          "file": "quadros/caminhada/up-7.png",
+          "width": 214,
+          "height": 286,
+          "left": 155,
+          "top": 142
+        }
+      ]
+    },
+    "manuseio": {
+      "sheet": "pranchas/manuseio.png",
+      "columns": 8,
+      "rows": 4,
+      "frames": [
+        {
+          "view": "right",
+          "frame": 0,
+          "file": "quadros/manuseio/right-0.png",
+          "width": 248,
+          "height": 291,
+          "left": 136,
+          "top": 146
+        },
+        {
+          "view": "right",
+          "frame": 1,
+          "file": "quadros/manuseio/right-1.png",
+          "width": 251,
+          "height": 287,
+          "left": 135,
+          "top": 150
+        },
+        {
+          "view": "right",
+          "frame": 2,
+          "file": "quadros/manuseio/right-2.png",
+          "width": 249,
+          "height": 287,
+          "left": 135,
+          "top": 150
+        },
+        {
+          "view": "right",
+          "frame": 3,
+          "file": "quadros/manuseio/right-3.png",
+          "width": 248,
+          "height": 288,
+          "left": 135,
+          "top": 150
+        },
+        {
+          "view": "right",
+          "frame": 4,
+          "file": "quadros/manuseio/right-4.png",
+          "width": 249,
+          "height": 287,
+          "left": 136,
+          "top": 150
+        },
+        {
+          "view": "right",
+          "frame": 5,
+          "file": "quadros/manuseio/right-5.png",
+          "width": 246,
+          "height": 287,
+          "left": 138,
+          "top": 150
+        },
+        {
+          "view": "right",
+          "frame": 6,
+          "file": "quadros/manuseio/right-6.png",
+          "width": 249,
+          "height": 287,
+          "left": 136,
+          "top": 150
+        },
+        {
+          "view": "right",
+          "frame": 7,
+          "file": "quadros/manuseio/right-7.png",
+          "width": 248,
+          "height": 291,
+          "left": 135,
+          "top": 146
+        },
+        {
+          "view": "left",
+          "frame": 0,
+          "file": "quadros/manuseio/left-0.png",
+          "width": 244,
+          "height": 290,
+          "left": 132,
+          "top": 146
+        },
+        {
+          "view": "left",
+          "frame": 1,
+          "file": "quadros/manuseio/left-1.png",
+          "width": 241,
+          "height": 283,
+          "left": 136,
+          "top": 153
+        },
+        {
+          "view": "left",
+          "frame": 2,
+          "file": "quadros/manuseio/left-2.png",
+          "width": 230,
+          "height": 283,
+          "left": 148,
+          "top": 153
+        },
+        {
+          "view": "left",
+          "frame": 3,
+          "file": "quadros/manuseio/left-3.png",
+          "width": 230,
+          "height": 280,
+          "left": 148,
+          "top": 156
+        },
+        {
+          "view": "left",
+          "frame": 4,
+          "file": "quadros/manuseio/left-4.png",
+          "width": 232,
+          "height": 281,
+          "left": 146,
+          "top": 154
+        },
+        {
+          "view": "left",
+          "frame": 5,
+          "file": "quadros/manuseio/left-5.png",
+          "width": 231,
+          "height": 280,
+          "left": 147,
+          "top": 156
+        },
+        {
+          "view": "left",
+          "frame": 6,
+          "file": "quadros/manuseio/left-6.png",
+          "width": 238,
+          "height": 284,
+          "left": 139,
+          "top": 151
+        },
+        {
+          "view": "left",
+          "frame": 7,
+          "file": "quadros/manuseio/left-7.png",
+          "width": 245,
+          "height": 290,
+          "left": 133,
+          "top": 146
+        },
+        {
+          "view": "down",
+          "frame": 0,
+          "file": "quadros/manuseio/down-0.png",
+          "width": 216,
+          "height": 293,
+          "left": 153,
+          "top": 142
+        },
+        {
+          "view": "down",
+          "frame": 1,
+          "file": "quadros/manuseio/down-1.png",
+          "width": 218,
+          "height": 291,
+          "left": 149,
+          "top": 143
+        },
+        {
+          "view": "down",
+          "frame": 2,
+          "file": "quadros/manuseio/down-2.png",
+          "width": 216,
+          "height": 291,
+          "left": 148,
+          "top": 143
+        },
+        {
+          "view": "down",
+          "frame": 3,
+          "file": "quadros/manuseio/down-3.png",
+          "width": 203,
+          "height": 290,
+          "left": 148,
+          "top": 144
+        },
+        {
+          "view": "down",
+          "frame": 4,
+          "file": "quadros/manuseio/down-4.png",
+          "width": 203,
+          "height": 291,
+          "left": 148,
+          "top": 143
+        },
+        {
+          "view": "down",
+          "frame": 5,
+          "file": "quadros/manuseio/down-5.png",
+          "width": 207,
+          "height": 293,
+          "left": 150,
+          "top": 142
+        },
+        {
+          "view": "down",
+          "frame": 6,
+          "file": "quadros/manuseio/down-6.png",
+          "width": 227,
+          "height": 291,
+          "left": 149,
+          "top": 143
+        },
+        {
+          "view": "down",
+          "frame": 7,
+          "file": "quadros/manuseio/down-7.png",
+          "width": 223,
+          "height": 293,
+          "left": 149,
+          "top": 142
+        },
+        {
+          "view": "up",
+          "frame": 0,
+          "file": "quadros/manuseio/up-0.png",
+          "width": 228,
+          "height": 286,
+          "left": 147,
+          "top": 144
+        },
+        {
+          "view": "up",
+          "frame": 1,
+          "file": "quadros/manuseio/up-1.png",
+          "width": 227,
+          "height": 286,
+          "left": 147,
+          "top": 144
+        },
+        {
+          "view": "up",
+          "frame": 2,
+          "file": "quadros/manuseio/up-2.png",
+          "width": 228,
+          "height": 286,
+          "left": 146,
+          "top": 144
+        },
+        {
+          "view": "up",
+          "frame": 3,
+          "file": "quadros/manuseio/up-3.png",
+          "width": 224,
+          "height": 284,
+          "left": 147,
+          "top": 146
+        },
+        {
+          "view": "up",
+          "frame": 4,
+          "file": "quadros/manuseio/up-4.png",
+          "width": 218,
+          "height": 284,
+          "left": 148,
+          "top": 146
+        },
+        {
+          "view": "up",
+          "frame": 5,
+          "file": "quadros/manuseio/up-5.png",
+          "width": 217,
+          "height": 286,
+          "left": 149,
+          "top": 144
+        },
+        {
+          "view": "up",
+          "frame": 6,
+          "file": "quadros/manuseio/up-6.png",
+          "width": 228,
+          "height": 286,
+          "left": 148,
+          "top": 144
+        },
+        {
+          "view": "up",
+          "frame": 7,
+          "file": "quadros/manuseio/up-7.png",
+          "width": 234,
+          "height": 286,
+          "left": 148,
+          "top": 144
+        }
+      ]
+    },
+    "reacao": {
+      "sheet": "pranchas/reacao.png",
+      "columns": 8,
+      "rows": 4,
+      "frames": [
+        {
+          "view": "right",
+          "frame": 0,
+          "file": "quadros/reacao/right-0.png",
+          "width": 269,
+          "height": 288,
+          "left": 133,
+          "top": 143
+        },
+        {
+          "view": "right",
+          "frame": 1,
+          "file": "quadros/reacao/right-1.png",
+          "width": 260,
+          "height": 253,
+          "left": 135,
+          "top": 181
+        },
+        {
+          "view": "right",
+          "frame": 2,
+          "file": "quadros/reacao/right-2.png",
+          "width": 267,
+          "height": 283,
+          "left": 134,
+          "top": 151
+        },
+        {
+          "view": "right",
+          "frame": 3,
+          "file": "quadros/reacao/right-3.png",
+          "width": 273,
+          "height": 284,
+          "left": 128,
+          "top": 149
+        },
+        {
+          "view": "right",
+          "frame": 4,
+          "file": "quadros/reacao/right-4.png",
+          "width": 274,
+          "height": 276,
+          "left": 123,
+          "top": 158
+        },
+        {
+          "view": "right",
+          "frame": 5,
+          "file": "quadros/reacao/right-5.png",
+          "width": 265,
+          "height": 273,
+          "left": 126,
+          "top": 161
+        },
+        {
+          "view": "right",
+          "frame": 6,
+          "file": "quadros/reacao/right-6.png",
+          "width": 253,
+          "height": 286,
+          "left": 134,
+          "top": 150
+        },
+        {
+          "view": "right",
+          "frame": 7,
+          "file": "quadros/reacao/right-7.png",
+          "width": 255,
+          "height": 291,
+          "left": 138,
+          "top": 143
+        },
+        {
+          "view": "left",
+          "frame": 0,
+          "file": "quadros/reacao/left-0.png",
+          "width": 262,
+          "height": 286,
+          "left": 127,
+          "top": 144
+        },
+        {
+          "view": "left",
+          "frame": 1,
+          "file": "quadros/reacao/left-1.png",
+          "width": 263,
+          "height": 255,
+          "left": 138,
+          "top": 178
+        },
+        {
+          "view": "left",
+          "frame": 2,
+          "file": "quadros/reacao/left-2.png",
+          "width": 259,
+          "height": 286,
+          "left": 139,
+          "top": 147
+        },
+        {
+          "view": "left",
+          "frame": 3,
+          "file": "quadros/reacao/left-3.png",
+          "width": 267,
+          "height": 288,
+          "left": 130,
+          "top": 143
+        },
+        {
+          "view": "left",
+          "frame": 4,
+          "file": "quadros/reacao/left-4.png",
+          "width": 259,
+          "height": 280,
+          "left": 137,
+          "top": 153
+        },
+        {
+          "view": "left",
+          "frame": 5,
+          "file": "quadros/reacao/left-5.png",
+          "width": 253,
+          "height": 274,
+          "left": 147,
+          "top": 160
+        },
+        {
+          "view": "left",
+          "frame": 6,
+          "file": "quadros/reacao/left-6.png",
+          "width": 255,
+          "height": 281,
+          "left": 149,
+          "top": 150
+        },
+        {
+          "view": "left",
+          "frame": 7,
+          "file": "quadros/reacao/left-7.png",
+          "width": 252,
+          "height": 286,
+          "left": 148,
+          "top": 147
+        },
+        {
+          "view": "down",
+          "frame": 0,
+          "file": "quadros/reacao/down-0.png",
+          "width": 218,
+          "height": 300,
+          "left": 141,
+          "top": 136
+        },
+        {
+          "view": "down",
+          "frame": 1,
+          "file": "quadros/reacao/down-1.png",
+          "width": 224,
+          "height": 269,
+          "left": 139,
+          "top": 157
+        },
+        {
+          "view": "down",
+          "frame": 2,
+          "file": "quadros/reacao/down-2.png",
+          "width": 223,
+          "height": 294,
+          "left": 139,
+          "top": 137
+        },
+        {
+          "view": "down",
+          "frame": 3,
+          "file": "quadros/reacao/down-3.png",
+          "width": 231,
+          "height": 290,
+          "left": 131,
+          "top": 140
+        },
+        {
+          "view": "down",
+          "frame": 4,
+          "file": "quadros/reacao/down-4.png",
+          "width": 228,
+          "height": 283,
+          "left": 130,
+          "top": 143
+        },
+        {
+          "view": "down",
+          "frame": 5,
+          "file": "quadros/reacao/down-5.png",
+          "width": 216,
+          "height": 286,
+          "left": 143,
+          "top": 146
+        },
+        {
+          "view": "down",
+          "frame": 6,
+          "file": "quadros/reacao/down-6.png",
+          "width": 218,
+          "height": 290,
+          "left": 143,
+          "top": 142
+        },
+        {
+          "view": "down",
+          "frame": 7,
+          "file": "quadros/reacao/down-7.png",
+          "width": 214,
+          "height": 294,
+          "left": 145,
+          "top": 139
+        },
+        {
+          "view": "up",
+          "frame": 0,
+          "file": "quadros/reacao/up-0.png",
+          "width": 232,
+          "height": 283,
+          "left": 141,
+          "top": 142
+        },
+        {
+          "view": "up",
+          "frame": 1,
+          "file": "quadros/reacao/up-1.png",
+          "width": 237,
+          "height": 255,
+          "left": 136,
+          "top": 170
+        },
+        {
+          "view": "up",
+          "frame": 2,
+          "file": "quadros/reacao/up-2.png",
+          "width": 244,
+          "height": 281,
+          "left": 138,
+          "top": 143
+        },
+        {
+          "view": "up",
+          "frame": 3,
+          "file": "quadros/reacao/up-3.png",
+          "width": 242,
+          "height": 284,
+          "left": 144,
+          "top": 140
+        },
+        {
+          "view": "up",
+          "frame": 4,
+          "file": "quadros/reacao/up-4.png",
+          "width": 237,
+          "height": 280,
+          "left": 140,
+          "top": 144
+        },
+        {
+          "view": "up",
+          "frame": 5,
+          "file": "quadros/reacao/up-5.png",
+          "width": 239,
+          "height": 274,
+          "left": 132,
+          "top": 150
+        },
+        {
+          "view": "up",
+          "frame": 6,
+          "file": "quadros/reacao/up-6.png",
+          "width": 232,
+          "height": 276,
+          "left": 143,
+          "top": 149
+        },
+        {
+          "view": "up",
+          "frame": 7,
+          "file": "quadros/reacao/up-7.png",
+          "width": 234,
+          "height": 281,
+          "left": 138,
+          "top": 144
+        }
+      ]
+    },
+    "derrota": {
+      "sheet": "pranchas/derrota.png",
+      "columns": 8,
+      "rows": 4,
+      "frames": [
+        {
+          "view": "right",
+          "frame": 0,
+          "file": "quadros/derrota/right-0.png",
+          "width": 267,
+          "height": 290,
+          "left": 134,
+          "top": 143
+        },
+        {
+          "view": "right",
+          "frame": 1,
+          "file": "quadros/derrota/right-1.png",
+          "width": 256,
+          "height": 276,
+          "left": 142,
+          "top": 157
+        },
+        {
+          "view": "right",
+          "frame": 2,
+          "file": "quadros/derrota/right-2.png",
+          "width": 258,
+          "height": 252,
+          "left": 131,
+          "top": 182
+        },
+        {
+          "view": "right",
+          "frame": 3,
+          "file": "quadros/derrota/right-3.png",
+          "width": 272,
+          "height": 232,
+          "left": 119,
+          "top": 206
+        },
+        {
+          "view": "right",
+          "frame": 4,
+          "file": "quadros/derrota/right-4.png",
+          "width": 284,
+          "height": 207,
+          "left": 112,
+          "top": 234
+        },
+        {
+          "view": "right",
+          "frame": 5,
+          "file": "quadros/derrota/right-5.png",
+          "width": 305,
+          "height": 186,
+          "left": 100,
+          "top": 255
+        },
+        {
+          "view": "right",
+          "frame": 6,
+          "file": "quadros/derrota/right-6.png",
+          "width": 315,
+          "height": 154,
+          "left": 96,
+          "top": 287
+        },
+        {
+          "view": "right",
+          "frame": 7,
+          "file": "quadros/derrota/right-7.png",
+          "width": 308,
+          "height": 125,
+          "left": 96,
+          "top": 315
+        },
+        {
+          "view": "left",
+          "frame": 0,
+          "file": "quadros/derrota/left-0.png",
+          "width": 265,
+          "height": 281,
+          "left": 122,
+          "top": 147
+        },
+        {
+          "view": "left",
+          "frame": 1,
+          "file": "quadros/derrota/left-1.png",
+          "width": 255,
+          "height": 267,
+          "left": 124,
+          "top": 164
+        },
+        {
+          "view": "left",
+          "frame": 2,
+          "file": "quadros/derrota/left-2.png",
+          "width": 252,
+          "height": 249,
+          "left": 124,
+          "top": 181
+        },
+        {
+          "view": "left",
+          "frame": 3,
+          "file": "quadros/derrota/left-3.png",
+          "width": 272,
+          "height": 239,
+          "left": 116,
+          "top": 192
+        },
+        {
+          "view": "left",
+          "frame": 4,
+          "file": "quadros/derrota/left-4.png",
+          "width": 283,
+          "height": 213,
+          "left": 112,
+          "top": 217
+        },
+        {
+          "view": "left",
+          "frame": 5,
+          "file": "quadros/derrota/left-5.png",
+          "width": 279,
+          "height": 182,
+          "left": 114,
+          "top": 249
+        },
+        {
+          "view": "left",
+          "frame": 6,
+          "file": "quadros/derrota/left-6.png",
+          "width": 286,
+          "height": 148,
+          "left": 108,
+          "top": 283
+        },
+        {
+          "view": "left",
+          "frame": 7,
+          "file": "quadros/derrota/left-7.png",
+          "width": 301,
+          "height": 118,
+          "left": 96,
+          "top": 314
+        },
+        {
+          "view": "down",
+          "frame": 0,
+          "file": "quadros/derrota/down-0.png",
+          "width": 211,
+          "height": 291,
+          "left": 147,
+          "top": 139
+        },
+        {
+          "view": "down",
+          "frame": 1,
+          "file": "quadros/derrota/down-1.png",
+          "width": 206,
+          "height": 283,
+          "left": 152,
+          "top": 150
+        },
+        {
+          "view": "down",
+          "frame": 2,
+          "file": "quadros/derrota/down-2.png",
+          "width": 202,
+          "height": 274,
+          "left": 153,
+          "top": 158
+        },
+        {
+          "view": "down",
+          "frame": 3,
+          "file": "quadros/derrota/down-3.png",
+          "width": 210,
+          "height": 258,
+          "left": 142,
+          "top": 174
+        },
+        {
+          "view": "down",
+          "frame": 4,
+          "file": "quadros/derrota/down-4.png",
+          "width": 224,
+          "height": 248,
+          "left": 125,
+          "top": 191
+        },
+        {
+          "view": "down",
+          "frame": 5,
+          "file": "quadros/derrota/down-5.png",
+          "width": 248,
+          "height": 206,
+          "left": 103,
+          "top": 233
+        },
+        {
+          "view": "down",
+          "frame": 6,
+          "file": "quadros/derrota/down-6.png",
+          "width": 256,
+          "height": 178,
+          "left": 96,
+          "top": 261
+        },
+        {
+          "view": "down",
+          "frame": 7,
+          "file": "quadros/derrota/down-7.png",
+          "width": 291,
+          "height": 146,
+          "left": 91,
+          "top": 291
+        },
+        {
+          "view": "up",
+          "frame": 0,
+          "file": "quadros/derrota/up-0.png",
+          "width": 228,
+          "height": 286,
+          "left": 141,
+          "top": 142
+        },
+        {
+          "view": "up",
+          "frame": 1,
+          "file": "quadros/derrota/up-1.png",
+          "width": 223,
+          "height": 273,
+          "left": 145,
+          "top": 153
+        },
+        {
+          "view": "up",
+          "frame": 2,
+          "file": "quadros/derrota/up-2.png",
+          "width": 227,
+          "height": 248,
+          "left": 139,
+          "top": 178
+        },
+        {
+          "view": "up",
+          "frame": 3,
+          "file": "quadros/derrota/up-3.png",
+          "width": 239,
+          "height": 228,
+          "left": 128,
+          "top": 198
+        },
+        {
+          "view": "up",
+          "frame": 4,
+          "file": "quadros/derrota/up-4.png",
+          "width": 244,
+          "height": 214,
+          "left": 125,
+          "top": 214
+        },
+        {
+          "view": "up",
+          "frame": 5,
+          "file": "quadros/derrota/up-5.png",
+          "width": 246,
+          "height": 182,
+          "left": 119,
+          "top": 248
+        },
+        {
+          "view": "up",
+          "frame": 6,
+          "file": "quadros/derrota/up-6.png",
+          "width": 267,
+          "height": 148,
+          "left": 107,
+          "top": 279
+        },
+        {
+          "view": "up",
+          "frame": 7,
+          "file": "quadros/derrota/up-7.png",
+          "width": 286,
+          "height": 119,
+          "left": 99,
+          "top": 308
+        }
+      ]
+    },
+    "desarme": {
+      "sheet": "pranchas/desarme.png",
+      "columns": 8,
+      "rows": 4,
+      "frames": [
+        {
+          "view": "right",
+          "frame": 0,
+          "file": "quadros/desarme/right-0.png",
+          "width": 255,
+          "height": 291,
+          "left": 129,
+          "top": 147
+        },
+        {
+          "view": "right",
+          "frame": 1,
+          "file": "quadros/desarme/right-1.png",
+          "width": 273,
+          "height": 291,
+          "left": 140,
+          "top": 149
+        },
+        {
+          "view": "right",
+          "frame": 2,
+          "file": "quadros/desarme/right-2.png",
+          "width": 270,
+          "height": 290,
+          "left": 138,
+          "top": 154
+        },
+        {
+          "view": "right",
+          "frame": 3,
+          "file": "quadros/desarme/right-3.png",
+          "width": 274,
+          "height": 272,
+          "left": 120,
+          "top": 172
+        },
+        {
+          "view": "right",
+          "frame": 4,
+          "file": "quadros/desarme/right-4.png",
+          "width": 276,
+          "height": 216,
+          "left": 120,
+          "top": 228
+        },
+        {
+          "view": "right",
+          "frame": 5,
+          "file": "quadros/desarme/right-5.png",
+          "width": 265,
+          "height": 204,
+          "left": 124,
+          "top": 240
+        },
+        {
+          "view": "right",
+          "frame": 6,
+          "file": "quadros/desarme/right-6.png",
+          "width": 274,
+          "height": 272,
+          "left": 117,
+          "top": 168
+        },
+        {
+          "view": "right",
+          "frame": 7,
+          "file": "quadros/desarme/right-7.png",
+          "width": 255,
+          "height": 293,
+          "left": 128,
+          "top": 147
+        },
+        {
+          "view": "left",
+          "frame": 0,
+          "file": "quadros/desarme/left-0.png",
+          "width": 251,
+          "height": 291,
+          "left": 139,
+          "top": 144
+        },
+        {
+          "view": "left",
+          "frame": 1,
+          "file": "quadros/desarme/left-1.png",
+          "width": 272,
+          "height": 291,
+          "left": 103,
+          "top": 143
+        },
+        {
+          "view": "left",
+          "frame": 2,
+          "file": "quadros/desarme/left-2.png",
+          "width": 281,
+          "height": 301,
+          "left": 107,
+          "top": 133
+        },
+        {
+          "view": "left",
+          "frame": 3,
+          "file": "quadros/desarme/left-3.png",
+          "width": 286,
+          "height": 307,
+          "left": 117,
+          "top": 133
+        },
+        {
+          "view": "left",
+          "frame": 4,
+          "file": "quadros/desarme/left-4.png",
+          "width": 281,
+          "height": 307,
+          "left": 126,
+          "top": 133
+        },
+        {
+          "view": "left",
+          "frame": 5,
+          "file": "quadros/desarme/left-5.png",
+          "width": 272,
+          "height": 304,
+          "left": 136,
+          "top": 133
+        },
+        {
+          "view": "left",
+          "frame": 6,
+          "file": "quadros/desarme/left-6.png",
+          "width": 270,
+          "height": 274,
+          "left": 139,
+          "top": 161
+        },
+        {
+          "view": "left",
+          "frame": 7,
+          "file": "quadros/desarme/left-7.png",
+          "width": 251,
+          "height": 291,
+          "left": 138,
+          "top": 144
+        },
+        {
+          "view": "down",
+          "frame": 0,
+          "file": "quadros/desarme/down-0.png",
+          "width": 225,
+          "height": 291,
+          "left": 144,
+          "top": 143
+        },
+        {
+          "view": "down",
+          "frame": 1,
+          "file": "quadros/desarme/down-1.png",
+          "width": 242,
+          "height": 290,
+          "left": 143,
+          "top": 144
+        },
+        {
+          "view": "down",
+          "frame": 2,
+          "file": "quadros/desarme/down-2.png",
+          "width": 241,
+          "height": 290,
+          "left": 141,
+          "top": 144
+        },
+        {
+          "view": "down",
+          "frame": 3,
+          "file": "quadros/desarme/down-3.png",
+          "width": 260,
+          "height": 288,
+          "left": 121,
+          "top": 156
+        },
+        {
+          "view": "down",
+          "frame": 4,
+          "file": "quadros/desarme/down-4.png",
+          "width": 252,
+          "height": 244,
+          "left": 123,
+          "top": 200
+        },
+        {
+          "view": "down",
+          "frame": 5,
+          "file": "quadros/desarme/down-5.png",
+          "width": 248,
+          "height": 246,
+          "left": 129,
+          "top": 189
+        },
+        {
+          "view": "down",
+          "frame": 6,
+          "file": "quadros/desarme/down-6.png",
+          "width": 230,
+          "height": 288,
+          "left": 136,
+          "top": 146
+        },
+        {
+          "view": "down",
+          "frame": 7,
+          "file": "quadros/desarme/down-7.png",
+          "width": 224,
+          "height": 291,
+          "left": 145,
+          "top": 143
+        },
+        {
+          "view": "up",
+          "frame": 0,
+          "file": "quadros/desarme/up-0.png",
+          "width": 235,
+          "height": 284,
+          "left": 140,
+          "top": 146
+        },
+        {
+          "view": "up",
+          "frame": 1,
+          "file": "quadros/desarme/up-1.png",
+          "width": 277,
+          "height": 286,
+          "left": 133,
+          "top": 144
+        },
+        {
+          "view": "up",
+          "frame": 2,
+          "file": "quadros/desarme/up-2.png",
+          "width": 276,
+          "height": 281,
+          "left": 138,
+          "top": 149
+        },
+        {
+          "view": "up",
+          "frame": 3,
+          "file": "quadros/desarme/up-3.png",
+          "width": 273,
+          "height": 270,
+          "left": 134,
+          "top": 161
+        },
+        {
+          "view": "up",
+          "frame": 4,
+          "file": "quadros/desarme/up-4.png",
+          "width": 277,
+          "height": 224,
+          "left": 123,
+          "top": 210
+        },
+        {
+          "view": "up",
+          "frame": 5,
+          "file": "quadros/desarme/up-5.png",
+          "width": 269,
+          "height": 210,
+          "left": 125,
+          "top": 220
+        },
+        {
+          "view": "up",
+          "frame": 6,
+          "file": "quadros/desarme/up-6.png",
+          "width": 242,
+          "height": 280,
+          "left": 135,
+          "top": 150
+        },
+        {
+          "view": "up",
+          "frame": 7,
+          "file": "quadros/desarme/up-7.png",
+          "width": 234,
+          "height": 283,
+          "left": 141,
+          "top": 147
+        }
+      ]
+    },
+    "rajada": {
+      "sheet": "pranchas/rajada.png",
+      "columns": 4,
+      "rows": 3,
+      "frames": [
+        {
+          "view": "right-preparo",
+          "frame": 0,
+          "file": "quadros/rajada/right-preparo-0.png",
+          "width": 247,
+          "height": 286,
+          "left": 117,
+          "top": 134
+        },
+        {
+          "view": "right-preparo",
+          "frame": 1,
+          "file": "quadros/rajada/right-preparo-1.png",
+          "width": 245,
+          "height": 278,
+          "left": 117,
+          "top": 142
+        },
+        {
+          "view": "right-preparo",
+          "frame": 2,
+          "file": "quadros/rajada/right-preparo-2.png",
+          "width": 247,
+          "height": 258,
+          "left": 114,
+          "top": 161
+        },
+        {
+          "view": "right-preparo",
+          "frame": 3,
+          "file": "quadros/rajada/right-preparo-3.png",
+          "width": 276,
+          "height": 267,
+          "left": 114,
+          "top": 153
+        },
+        {
+          "view": "right-disparo",
+          "frame": 0,
+          "file": "quadros/rajada/right-disparo-0.png",
+          "width": 292,
+          "height": 279,
+          "left": 114,
+          "top": 140
+        },
+        {
+          "view": "right-disparo",
+          "frame": 1,
+          "file": "quadros/rajada/right-disparo-1.png",
+          "width": 273,
+          "height": 274,
+          "left": 113,
+          "top": 145
+        },
+        {
+          "view": "right-disparo",
+          "frame": 2,
+          "file": "quadros/rajada/right-disparo-2.png",
+          "width": 293,
+          "height": 281,
+          "left": 113,
+          "top": 138
+        },
+        {
+          "view": "right-disparo",
+          "frame": 3,
+          "file": "quadros/rajada/right-disparo-3.png",
+          "width": 274,
+          "height": 272,
+          "left": 114,
+          "top": 147
+        },
+        {
+          "view": "right-recuperacao",
+          "frame": 0,
+          "file": "quadros/rajada/right-recuperacao-0.png",
+          "width": 293,
+          "height": 278,
+          "left": 113,
+          "top": 141
+        },
+        {
+          "view": "right-recuperacao",
+          "frame": 1,
+          "file": "quadros/rajada/right-recuperacao-1.png",
+          "width": 277,
+          "height": 274,
+          "left": 113,
+          "top": 146
+        },
+        {
+          "view": "right-recuperacao",
+          "frame": 2,
+          "file": "quadros/rajada/right-recuperacao-2.png",
+          "width": 250,
+          "height": 276,
+          "left": 117,
+          "top": 143
+        },
+        {
+          "view": "right-recuperacao",
+          "frame": 3,
+          "file": "quadros/rajada/right-recuperacao-3.png",
+          "width": 247,
+          "height": 285,
+          "left": 117,
+          "top": 135
+        }
+      ]
+    }
+  },
+  "sequences": {
+    "repouso": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "caminhada": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "manuseio": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "reacao": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "derrota": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "desarme": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "rajada": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "notes": [
+    "Rajada enviada somente na vista direita; as outras direções do ataque ainda precisam de arte.",
+    "As pranchas são estudos visuais; dano, alcance e telegráfico ainda não foram implementados."
+  ]
+}

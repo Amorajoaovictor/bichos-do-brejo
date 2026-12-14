@@ -42,3 +42,20 @@ test('relief releases the strain, sighs and settles without reopening the eyes',
   assert.equal(rabbitFrame('idle',.5,'relief',.3),25);
   assert.equal(rabbitFrame('idle',.5,'relief',1),26);
 });
+
+test('bomba de cocô: 18 quadros a 12 FPS, disparo no quadro 11 e quadros em disco', async () => {
+  const {RABBIT_BOMB_FRAMES,RABBIT_BOMB_FPS,RABBIT_BOMB_RELEASE_FRAME,rabbitBombFrame,rabbitBombEmotion} = await import('../dist/rabbit-png-frames.js');
+  const {existsSync} = await import('node:fs');
+  assert.equal(RABBIT_BOMB_FRAMES.length / RABBIT_BOMB_FPS, ACTIONS.bomb.duration);
+  assert.equal(RABBIT_PNG_TIMING.bomb, ACTIONS.bomb.duration);
+  assert.equal(rabbitBombFrame(ACTIONS.bomb.release), RABBIT_BOMB_RELEASE_FRAME, 'o cocô sai no quadro do tranco');
+  assert.ok(ACTIONS.bomb.impact > ACTIONS.bomb.release && ACTIONS.bomb.impact < 1, 'o cocô pousa antes do fim da ação');
+  assert.equal(rabbitBombEmotion(0.05), 'panic');
+  assert.equal(rabbitBombEmotion(0.5), 'strain');
+  assert.equal(rabbitBombEmotion(1), 'relief');
+  assert.ok(RABBIT_BOMB_FRAMES.every((f) => [0, 12, 13, 14, 15].includes(f.pose)), 'só poses aprovadas');
+  for (const view of ['right', 'left', 'down', 'up']) for (let i = 0; i < RABBIT_BOMB_FRAMES.length; i++) {
+    assert.ok(existsSync(new URL(`../art/farrapo/bomba-v1/quadros/${view}-${String(i).padStart(2, '0')}.png`, import.meta.url)), `${view}-${i}`);
+  }
+  assert.equal(rabbitFrame('bomb', 0.6), 14, 'sem os quadros, cai na pose aprovada equivalente');
+});

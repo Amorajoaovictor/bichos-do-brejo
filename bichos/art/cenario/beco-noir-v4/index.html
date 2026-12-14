@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beco do Barril Furado — estudo de cenário</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:#091321;color:#e5ebed;font:16px/1.5 system-ui,sans-serif}
+    main{width:min(100%,1500px);margin:auto;padding:clamp(12px,3vw,36px)}
+    header{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+    h1{font:700 clamp(24px,3vw,40px)/1.1 Georgia,serif;margin:0}
+    p{margin:6px 0 0;color:#9eb6c7}
+    .controls{display:flex;gap:8px;flex-wrap:wrap}
+    button{font:600 14px system-ui,sans-serif;color:#d6e9f0;background:#20384d;border:1px solid #4d6e83;border-radius:7px;padding:9px 13px;cursor:pointer}
+    button[aria-pressed="true"]{background:#38718b;border-color:#74bad1;color:white}
+    .stage{position:relative;width:100%;aspect-ratio:1672/941;overflow:hidden;border:2px solid #536677;border-radius:8px;background:#101c2b;box-shadow:0 25px 80px #0009}
+    .map{position:absolute;width:100%;height:100%;object-fit:fill}
+    .sprite{position:absolute;width:17%;height:auto;transform:translate(-50%,-84%);pointer-events:none;filter:drop-shadow(1px 8px 5px #04101ab0)}
+    .sprite[hidden]{display:none}
+    .pavio{left:39%;top:42%}.quebra{left:52%;top:38%}.gole{left:63%;top:44%}
+    .note{font-size:14px;max-width:70ch;margin-top:14px}
+    @media(max-width:600px){.sprite{width:20%}.controls{width:100%}}
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div><h1>Beco do Barril Furado</h1><p>Estudo cartunesco · noite azul · combate da gangue</p></div>
+      <div class="controls">
+        <button id="gang" type="button" aria-pressed="true">Gangue visível</button>
+        <button id="pause" type="button" aria-pressed="false">Pausar repouso</button>
+      </div>
+    </header>
+    <div class="stage" aria-label="Prévia do beco azul com Pavio, Brutus e Gole Seco">
+      <img class="map" src="beco.png" alt="Beco cartunesco à noite, com piso azul molhado e barril vazando na borda">
+      <img class="sprite pavio" alt="Pavio" src="../../gangue-do-barril-furado/pavio/png-v1/quadros/repouso/right-0.png">
+      <img class="sprite quebra" alt="Brutus" src="../../gangue-do-barril-furado/brutus/png-v1/quadros/acoes/left-0.png">
+      <img class="sprite gole" alt="Gole Seco" src="../../gangue-do-barril-furado/gole-seco/png-v1/quadros/acoes/left-0.png">
+    </div>
+    <p class="note">Prévia de arte e escala. As posições, obstáculos e regras da luta ainda serão definidos na integração do encontro.</p>
+  </main>
+  <script>
+    const sprites=[
+      {node:document.querySelector('.pavio'),base:'../../gangue-do-barril-furado/pavio/png-v1/quadros/repouso/right-',count:8},
+      {node:document.querySelector('.quebra'),base:'../../gangue-do-barril-furado/brutus/png-v1/quadros/acoes/left-',count:2},
+      {node:document.querySelector('.gole'),base:'../../gangue-do-barril-furado/gole-seco/png-v1/quadros/acoes/left-',count:2}
+    ];
+    let frame=0,paused=false;
+    setInterval(()=>{if(paused)return;frame++;for(const {node,base,count} of sprites)node.src=`${base}${frame%count}.png`;},180);
+    document.querySelector('#gang').addEventListener('click',event=>{
+      const visible=event.currentTarget.getAttribute('aria-pressed')!=='true';
+      event.currentTarget.setAttribute('aria-pressed',String(visible));
+      for(const {node} of sprites)node.hidden=!visible;
+    });
+    document.querySelector('#pause').addEventListener('click',event=>{
+      paused=!paused;event.currentTarget.setAttribute('aria-pressed',String(paused));
+      event.currentTarget.textContent=paused?'Retomar repouso':'Pausar repouso';
+    });
+  </script>
+</body>
+</html>

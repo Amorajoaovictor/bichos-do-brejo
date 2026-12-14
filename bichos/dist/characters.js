@@ -18,9 +18,9 @@ export const creatures = [
       part('eyeR',202,212,`<ellipse fill="#f0e8cd" cx="201" cy="211" rx="19" ry="25"/><ellipse fill="#252922" stroke="none" cx="198" cy="216" rx="4" ry="5"/>`),
       part('muzzle',163,242,`<path fill="none" stroke-width="4" d="M141 250q19-19 39-4M164 235v15"/><path fill="#bd8580" stroke-width="3.5" d="M155 228q7-4 16 0l-7 8Z"/><path fill="#ede3c5" stroke-width="4" d="M148 246l2 23q15 5 26 0l2-24l-14 1Z"/><path fill="none" stroke-width="3" d="M163 249v17"/>`),
     ]},
-  {id:'rat',name:'Fusível',type:'RATO',mood:'PÉSSIMAS INTENÇÕES',species:'Rattus duvidósus',gender:'♂',health:14,color:'#969199',phase:2.3,
-    description:'Coleciona coisas que não deveria. Tem um dente torto e um plano que não vai contar.',
-    idle:'Focinho farejando e cauda sinuosa',position:[.5,0,-1.3],
+  {id:'rat',name:'Fusível',type:'RATO ELETRICISTA',mood:'ALTA TENSÃO',species:'Rattus duvidósus',gender:'♂',health:14,color:'#969199',phase:2.3,
+    description:'Vive tomando choque das próprias gambiarras. Tem pelo chamuscado, olhar maluco e um dente torto que morde forte.',
+    idle:'Espasmos estáticos e garras faiscando',position:[.5,0,-1.3],
     parts:[
       part('tail',89,301,`<path fill="none" stroke-width="16" d="M97 302C46 338 20 312 32 277C42 250 9 244 15 221"/><path fill="none" stroke="#bd8580" stroke-width="8" d="M97 302C46 338 20 312 32 277C42 250 9 244 15 221"/><path fill="none" stroke="#765f5b" stroke-width="2" d="M40 310l5-7m-13-2l7-3m-8-13l8 1m-8-17l8 4m-21-24l9-2"/>`),
       part('backfeet',147,326,`<path fill="#b5837d" d="M97 303l-16 16q-14 17 25 13l20-20m52-5l12 23q24 6 29-4l-17-22"/>`),

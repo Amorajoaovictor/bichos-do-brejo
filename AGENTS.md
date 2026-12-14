@@ -1,5 +1,79 @@
 # Bichos do Brejo — contexto do projeto e direção de animação
 
+## Regra obrigatória — criação e refatoração de sprites de personagens
+
+- Sempre que a tarefa envolver criar, editar ou refatorar sprites, pranchas ou quadros de personagens, **leia e siga obrigatoriamente a skill `character-sprite-draw`** (`d:\jogo\.agents\skills\character-sprite-draw\SKILL.md`): uma iteração por vez no chat principal (sem subagentes em paralelo), fundo transparente, padrão de **12 FPS**, recorte `512 × 512` e orientação estrita das 4 vistas (`down`, `right` perfil direito, `left` perfil esquerdo, `up` costas sem rosto).
+
+## Decisão — skills novas e progressão da run em 05/12/2026
+
+- **Farrapo** mantém a Metralhadora de cocô e ganha: **Coice de Mula** (empurra o alvo; bater em parede/objeto/bicho dá dano extra e Contusão), **Bomba de Cocô** (um projétil grande, área 3×3, dano e Contusão) e **Orelha em Pé** (vigia: coice no primeiro inimigo que parar ao lado até o próximo turno dele). O **Pulo Nervoso** foi recusado pelo usuário.
+- **Graxinin** mantém a Garrafada e ganha: **Tampa de Lixo** (escudo em si ou aliado adjacente), **Fuçar o Lixo** (tira um objeto sorteado para a mão), **Lata Quicante** (arremesso que quica em até 2 inimigos) e **Barricada de Sucata** (joga um tronco numa casa vazia, bloqueia e pode ser empurrado).
+- As skills reaproveitam animações existentes (coice, rajada, arremesso, recolher). A Tampa de Lixo pede, no futuro, uma pose própria de erguer a tampa; até lá usa uma pose existente. Nenhuma arte aprovada é alterada para isso.
+- **Animações próprias ainda pendentes (pedido do usuário: manter separado do que já está pronto).** Hoje as skills funcionam com animação emprestada ou sem animação:
+  - ~~Farrapo / **Bomba de Cocô**~~ — **feita e ligada ao jogo em 05/12/2026** (`bichos/art/farrapo/bomba-v1/`): 18 quadros a 12 FPS (1,5 s) nas quatro vistas, aprovadas uma a uma. Montada só com as poses PNG aprovadas da png-v1 (repouso, pânico, esforço, contração, alívio) com compressão/esticada nos pés, tremor e vermelhidão pintada; sem redesenho. O cocô sai no quadro 11 e o dano entra no pouso. De costas a cabeça inteira avermelha (pedido do usuário) — vale também para a rajada no jogo. Tabela de quadros em `dist/rabbit-png-frames.js`; gerador `.openai/build-rabbit-bomb.mjs`.
+  - Farrapo / **Orelha em Pé**: sem animação; só a explosão de buff. Precisa de pose de alerta (orelhas em pé), idealmente com repouso alternativo enquanto vigia. O coice de reação usa o coice atual.
+  - Farrapo / **Coice de Mula**: usa o coice atual. Opcional: coice mais pesado, com as duas patas traseiras.
+  - Graxinin / **Tampa de Lixo**: sem animação. Precisa de erguer a tampa das costas.
+  - Graxinin / **Fuçar o Lixo**: sem animação; o objeto aparece na mão. Precisa de revirar ou fuçar o lixo.
+  - Graxinin / **Lata Quicante**: usa o arremesso atual. Falta o efeito da lata quicando entre os alvos (efeito de cena, não sprite).
+  - Graxinin / **Barricada de Sucata**: usa o arremesso com uma pedra como projétil e o tronco surge na casa. Falta arremesso ou queda própria do tronco.
+- **Progressão (decisão do usuário):** a cada vitória, **um herói sorteado entre os que terminaram a luta de pé** sobe 1 nível. Herói desacordado não pode subir. Quem sobe gira a roleta de atributos e **escolhe 1 entre 2 skills sorteadas** que ainda não tem. Isso substitui o XP do Fusível e a skill liberada por vitória.
+
+## Atualização — Brutus (Tacada em arco, empurrão até bater e IA tática) em 18/11/2026
+
+- **Quebra-Dente** foi renomeado para **Brutus** (`id: 'brutus'`, `kind: 'brutus'`) no jogo, nas prévias da **Gangue do Barril Furado**, na página do elenco e nos testes.
+- **Tacada em arco + empurrão completo:** Brutus agora ataca as **3 casas diretamente à frente** (a 1 casa de distância, perpendicular à direção escolhida) por **7 de dano**. Cada aliado vivo atingido desliza até parar antes da parede de tijolos (`col = 0` ou `row = 0`), do final aberto do piso (`col = 8` ou `row = 6`), de um obstáculo bloqueado (`ALLEY_BLOCKED` / objetos) ou de outro bicho.
+- **Dano extra de colisão (+1):** bater em parede de tijolos, objeto/obstáculo bloqueado ou outro bicho causa **+1 de dano extra** (aplicado e exibido no impacto final do deslize). Deslizar até a guia aberta no final do tileset apenas encerra o empurrão, sem dano extra.
+- **IA tática de Brutus:** avalia todas as casas alcançáveis (`move: 3`) e as quatro direções cardeais, priorizando atingir **2 ou mais personagens jogáveis** no arco de 3 casas; quando só alcança um alvo, contorna para jogá-lo numa **poça de óleo** (preparando a explosão de 8 de dano de Pavio) ou **contra parede/obstáculo** (+1 de dano).
+- **Nova prancha PNG dedicada:** `bichos/art/gangue-do-barril-furado/brutus/png-v1/pranchas/tacada.png` (6 poses × 4 vistas = 24 novos quadros 512 × 512 transparentes em `quadros/tacada/`, somando 56 quadros para Brutus, costas sem rosto), além de arco visual nas 3 casas e deslize com poeira em `bichos/dist/gangue-effects.js` e `bichos/dist/battle.js`.
+
+## Atualização — óleo e explosão da gangue em 16/11/2026
+
+- Gole Seco mantém os 5 de dano da Garrafa de óleo e deixa uma poça na casa do alvo por três rodadas, no máximo três poças simultâneas. A poça não bloqueia movimento. Quebra-Dente pode empurrar um aliado para dentro dela.
+- Pavio prioriza incendiar uma poça a até três casas quando um aliado vivo estiver nela ou adjacente. A explosão consome a poça e causa 8 de dano a todos os bichos a até uma casa, inclusive aos próprios ratos; substitui a Rajada normal nesse turno. Óleo e explosões desaparecem no reinício e na troca de encontro. As poças pintadas fora da malha v7 continuam apenas cenário.
+- Após uma Rajada ou ignição, Pavio passa o próximo turno recarregando, sem se mover ou causar dano. A vista direita usa a prancha própria de disparo; esquerda, frente e costas usam apenas as poses de arma apontada da prancha de manuseio, com clarão no cano. As poses de troca do tambor ficam reservadas à recarga.
+- Regras em `bichos/dist/combat.js`, desenho e tempo em `bichos/dist/gangue-effects.js`, integração em `bichos/dist/battle.js`, testes em `bichos/tests/gangue.test.mjs` e capturas em `bichos/.openai/gangue-review/`.
+
+## Atualização — beco novo no combate em 15/11/2026
+
+- O terceiro encontro usa `bichos/art/cenario/beco-noir-v7/beco-malha-regular.png`, edição solicitada para regularizar os quadrados do piso da pintura aprovada `beco.png`. As áreas de clique, os destaques e os pontos de apoio seguem as linhas da edição; caixas e bordas ocupadas bloqueiam as casas correspondentes. A HUD do beco é compacta e azul para liberar o piso. Os objetos móveis experimentais desta versão foram rejeitados e não entram no combate.
+
+## Atualização — Gangue do Barril Furado integrada em 15/11/2026
+
+- Terceiro encontro após Rosnaldo, com acesso direto em `/?encontro=gangue`. Usa o beco `art/cenario/beco-noir-v7/beco-malha-regular.png`; a malha fica clicável e os obstáculos da clareira e objetos interativos dela não aparecem no beco.
+- Pavio, Quebra-Dente e Gole Seco usam os PNGs completos existentes em quatro vistas. Pavio tem 20 HP, iniciativa 10, move 2, alcance 3 e Rajada de 6 dano. Quebra-Dente tem 24 HP, iniciativa 7, move 3, Tacada de 7 dano adjacente e empurra uma casa quando ela estiver livre. Gole Seco tem 16 HP, iniciativa 8, move 3 e arremessa uma garrafa por 5 dano a até 3 casas. Todos contornam ocupação e terreno, atacam uma vez por turno e permanecem derrotados até reiniciar.
+- A rajada exclusiva do Pavio existe apenas na vista direita; o disparo nas outras direções usa poses de arma apontada da vista correspondente. As poças pintadas na v7 ficam fora da área jogável e não são inflamáveis; a combinação usa poças novas criadas por Gole Seco. A arte da gangue carrega ao abrir o encontro. Regras em `dist/encounters.js` e `dist/combat.js`, sprites em `dist/gangue.js`, testes em `tests/gangue.test.mjs`, verificação visual em `.openai/verify-gangue-combat.mjs`.
+
+## Atualização — Pernilongo finalizado e página do elenco em 15/11/2026
+
+- O Pernilongo usa poses PNG próprias para voo, Picada, dano e derrota nas quatro vistas, preservando a prancha preta aprovada. O estouro usa uma explosão de sangue desenhada que aparece imediatamente ao passar de 14 HP e se dissipa; o corpo não fica em cena. Pranchas e quadros em `bichos/art/pernilongo/png-v1/`.
+- `bichos/art/personagens/index.html` reúne 12 personagens em uma página, com prévias interativas existentes, estudos estáticos e acesso pelo botão **Ver elenco** no jogo. Gangue e Pombo são estudos visuais; Fusível mostra o vetor estático e suas ações seguem no combate.
+- `.openai/verify-mosquito.mjs` verifica prévia, 36 quadros, contato e cura, estouro, reinício, página do elenco e layout móvel; capturas em `.openai/mosquito-review/`.
+
+## Atualização — Pernilongo preto em 15/11/2026
+
+- O Pernilongo foi integrado ao primeiro encontro, junto dos dois esquilos e da Zebra. Há uma prévia isolada em `/?encontro=pernilongo`.
+- Corpo preto carvão, asas cinzas e abdômen vermelho; quatro vistas PNG em `bichos/art/pernilongo/png-v1/`. A prévia `index.html` permite escolher ação, direção, velocidade e quadro. Os movimentos atuais derivam da prancha base por transformações; desenhos exclusivos para cada pose ainda podem ser refinados.
+- Começa com **5/14 HP**, iniciativa **11**, deslocamento **4 casas**. **Picada** atinge um aliado adjacente por **3 de dano** e cura o pernilongo pela quantidade efetivamente sugada, até 3. Em **14 HP** sobrevive; se uma cura o levar acima de 14, estoura em sangue e morre. Reiniciar restaura os 5 HP iniciais.
+- Regras em `bichos/dist/combat.js`, arte em `mosquito.js`, tempos e quadros em `mosquito-frames.js`, verificação em `bichos/tests/mosquito.test.mjs`.
+
+## Histórico — estudo anterior do beco em 15/11/2026
+
+- O usuário escolheu inicialmente a composição e o traço de `bichos/art/cenario/beco-noir-v2/beco.png` para o beco noturno azul. Essa referência foi substituída pela pintura v7 aprovada acima.
+- A edição anterior era `bichos/art/cenario/beco-noir-v2/beco-sem-efeitos.png`: mantinha os objetos e a malha diagonal da imagem escolhida, retirando água, vazamento, poças, reflexos e halos de iluminação. O barril continuava furado, mas seco.
+- `bichos/art/cenario/beco-noir-v2/index.html` mostra Pavio, Quebra-Dente e Gole Seco sobre a edição, com os pontos de apoio alinhados aos centros das casas pintadas. É prévia de cenário e escala; combate, posições definitivas e regras da gangue ainda não foram integrados.
+
+## Atualização — clareira pintada em 14/11/2026
+
+- O mapa do combate usa a imagem enviada pelo usuário em `bichos/art/cenario/mapa-v1/clareira.png`. Água, árvores, margem e malha de casas vêm da pintura; `dist/habitat.js` mantém casas invisíveis para clique, caminho e alcance, além dos três obstáculos bloqueados visíveis.
+- A câmera mantém a orientação diagonal. O enquadramento adapta a clareira à HUD e aproxima o tabuleiro em janelas estreitas; o fundo usa a mesma imagem escurecida para continuar o brejo além da pintura principal. Os objetos interativos, personagens e regras de combate continuam sobre o mapa.
+- `bichos/.openai/verify-map.mjs` verifica o carregamento em três tamanhos e um clique real de movimento; capturas em `bichos/.openai/map-review/`.
+
+## Atualização — HUD de ataques em 06/11/2026
+
+- A HUD segue a prévia aprovada, com base verde-musgo, cartões de papel gasto, títulos serifados e ícones desenhados para os golpes. Básico e habilidade mostram dano, alcance e custo. Mover, Interagir e Passar ficam na faixa inferior.
+- A seleção usa as cores do alcance no tabuleiro. Os cartões exibem as condições do turno, incluindo mana insuficiente e o objeto carregado por Graxinin. Em janelas baixas e largas, a HUD fica à direita e o enquadramento reserva espaço para o tabuleiro.
+
 ## Atualização — repouso inquieto do Esquilo Histérico em 05/11/2026
 
 - O repouso agora usa 32 quadros PNG novos, oito por direção, com viradas de cabeça, troca de apoio, piscada breve e balanço da cauda. A casa e a direção lógica ficam fixas durante as olhadas. Costas continuam sem rosto.
@@ -11,6 +85,7 @@
 - O Esquilo Histérico se atrapalha com a noz e a solta sem querer. Ela acerta o aliado, causa os 3 de dano existentes no contato e rebate para uma casa adjacente. O esquilo se encolhe, corre atrás da noz e a recolhe.
 - Com a noz na mão, o esquilo olha para o aliado vivo mais próximo, dá um pulo de susto com olhos projetados e foge. Para a 3 casas do aliado mais próximo quando há caminho, ou na casa alcançável mais afastada dentro desse alcance. Terreno, troncos e bichos vivos bloqueiam o trajeto. Costas continuam sem rosto.
 - A sequência usa os PNGs completos existentes e um efeito temporário dos olhos. As duas prévias do combate ficam em `bichos/art/esquilo/nozada-v2/`. O visualizador `png-v1/` conserva o arremesso histórico.
+- Correção em 06/12/2026: o susto não usa mais o quadro de dano (6), que sumia com a noz e mostrava o dente pendurado. Agora fica no quadro 4, segurando a noz, e os olhos saem por hastes creme e macias, curvas, com veias, de órbitas escuras. Não usa mais as "salsichas" cor de pele que cobriam o rosto. Só código em `dist/squirrel.js`; nenhum PNG foi alterado.
 
 ## Atualização — objetos interativos e Graxinin em 02/11/2026
 

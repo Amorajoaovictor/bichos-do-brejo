@@ -4,30 +4,55 @@ import { SQUIRREL_IDLE_DURATION,SQUIRREL_IDLE_POSES,SQUIRREL_IDLE_VIEWS,squirrel
 
 const frames=new Map(),idleFrames=new Map();
 const sequences={walk:[2,3,2,3],throw:[0,4,4,5,5,0],hit:[6,6,0],bleed:[6,0],death:[6,7,8,8]};
-const nozadaFrames={reach:[0,5,5],hold:[4],flail:[5],regret:[5,0,1,1,1,0],alarm:[4,6,6,6,6,6,6,6,6,4],skid:[2,3,1,0]};
-// Eye centers on the startled PNG, in far-to-near drawing order.
+const nozadaFrames={reach:[0,5,5],hold:[4],flail:[5],regret:[5,0,1,1,1,0],alarm:[4],skid:[2,3,1,0]};
+// Eye centers [x,y,radius,dx,dy] on the acorn-holding PNG (frame 4), in
+// far-to-near drawing order. The back view has no face, so no eyes pop.
 const eyeSockets={
-  down:[[214,333,33,-64,-34],[311,333,33,64,-34]],
-  right:[[410,296,32,115,-54],[330,333,42,117,-8]],
-  left:[[109,296,32,-115,-54],[188,334,42,-117,-8]],
+  down:[[215,331,34,-78,-58],[309,328,33,78,-58]],
+  right:[[408,313,27,104,-78],[322,342,40,158,-26]],
+  left:[[107,318,28,-104,-78],[194,342,40,-158,-26]],
 };
+const eyeInk='#211712',eyeCream='#fff3e2',stalkCream='#f3dfc8',veinRed='#d9534a';
 function drawProjectedEyes(ctx,view,extension){
   ctx.clearRect(0,0,768,512);ctx.save();ctx.translate(128,0);
-  ctx.lineJoin='round';ctx.strokeStyle='#211712';ctx.lineWidth=8;
-  for(const [x,y,r,dx,dy] of eyeSockets[view]){
-    const tipX=x+dx*extension,tipY=y+dy*extension;
-    const angle=Math.atan2(dy,dx),nx=-Math.sin(angle),ny=Math.cos(angle);
-    const base=r*.92,bend=r*.45,tipRadius=r*(1+extension*.08);
-    ctx.beginPath();ctx.moveTo(x+nx*base,y+ny*base);
-    ctx.quadraticCurveTo((x+tipX)/2+nx*bend,(y+tipY)/2+ny*bend,tipX+nx*tipRadius*.8,tipY+ny*tipRadius*.8);
-    ctx.lineTo(tipX-nx*tipRadius*.8,tipY-ny*tipRadius*.8);
-    ctx.quadraticCurveTo((x+tipX)/2-nx*bend,(y+tipY)/2-ny*bend,x-nx*base,y-ny*base);
-    ctx.arc(x,y,base,angle-Math.PI/2,angle+Math.PI/2,true);ctx.closePath();
-    ctx.fillStyle='#ebc5a7';ctx.fill();ctx.stroke();
-    ctx.beginPath();ctx.ellipse(tipX,tipY,tipRadius,tipRadius*.94,0,0,Math.PI*2);
-    ctx.fillStyle='#fff0da';ctx.fill();ctx.stroke();
-    ctx.beginPath();ctx.arc(tipX+Math.sign(dx)*r*.30,tipY-r*.09,r*.14,0,Math.PI*2);
-    ctx.fillStyle='#211712';ctx.fill();
+  ctx.lineJoin='round';ctx.lineCap='round';
+  const eyes=eyeSockets[view].map(([x,y,r,dx,dy])=>{
+    const length=Math.hypot(dx,dy);
+    return {x,y,r,ux:dx/length,uy:dy/length,nx:-dy/length,ny:dx/length,
+      tipX:x+dx*extension,tipY:y+dy*extension,eyeR:r*(.86+extension*.26),reach:length*extension};
+  });
+  // Empty sockets first, so a stalk always reads as growing out of the face.
+  for(const {x,y,r} of eyes){
+    ctx.beginPath();ctx.ellipse(x,y,r*.62,r*.58,0,0,Math.PI*2);
+    ctx.fillStyle='#3b1f17';ctx.fill();ctx.lineWidth=6;ctx.strokeStyle=eyeInk;ctx.stroke();
+  }
+  for(const {x,y,r,ux,uy,nx,ny,tipX,tipY,eyeR,reach} of eyes){
+    if(reach>eyeR*.35){
+      // Tapered stalk: wide at the socket, pinched in the middle, flaring under the eyeball.
+      // A soft springy tube: thick at the socket, slightly curved, no bony knobs.
+      const base=r*.54,waist=r*.4,neck=eyeR*.5,bend=r*.42*extension*(ux<0?-1:1);
+      const midX=(x+tipX)/2-nx*bend,midY=(y+tipY)/2-ny*bend;
+      ctx.beginPath();ctx.moveTo(x+nx*base,y+ny*base);
+      ctx.quadraticCurveTo(midX+nx*waist*2-(x+tipX)/2+midX,midY+ny*waist*2-(y+tipY)/2+midY,tipX+nx*neck,tipY+ny*neck);
+      ctx.lineTo(tipX-nx*neck,tipY-ny*neck);
+      ctx.quadraticCurveTo(midX-nx*waist*2-(x+tipX)/2+midX,midY-ny*waist*2-(y+tipY)/2+midY,x-nx*base,y-ny*base);
+      ctx.closePath();ctx.fillStyle=stalkCream;ctx.fill();ctx.lineWidth=7;ctx.strokeStyle=eyeInk;ctx.stroke();
+      ctx.beginPath();ctx.moveTo(x+ux*r*.3,y+uy*r*.3);
+      ctx.quadraticCurveTo(2*midX-(x+tipX)/2+nx*waist*.4,2*midY-(y+tipY)/2+ny*waist*.4,tipX-ux*eyeR*.9,tipY-uy*eyeR*.9);
+      ctx.lineWidth=2.5;ctx.strokeStyle=veinRed;ctx.stroke();
+    }
+    ctx.beginPath();ctx.arc(tipX,tipY,eyeR,0,Math.PI*2);
+    ctx.fillStyle=eyeCream;ctx.fill();ctx.lineWidth=7;ctx.strokeStyle=eyeInk;ctx.stroke();
+    // Bloodshot veins on the back half of the eyeball, like the drawn eyes.
+    ctx.lineWidth=2.2;ctx.strokeStyle=veinRed;
+    for(const turn of [2.35,3.14,3.93]){
+      const a=Math.atan2(uy,ux)+turn,cx=Math.cos(a),cy=Math.sin(a);
+      ctx.beginPath();ctx.moveTo(tipX+cx*eyeR*.86,tipY+cy*eyeR*.86);
+      ctx.lineTo(tipX+cx*eyeR*.5-cy*eyeR*.08,tipY+cy*eyeR*.5+cx*eyeR*.08);ctx.stroke();
+    }
+    const px=tipX+ux*eyeR*.36,py=tipY+uy*eyeR*.36,pupil=eyeR*(.3-.1*extension);
+    ctx.beginPath();ctx.arc(px,py,pupil,0,Math.PI*2);ctx.fillStyle=eyeInk;ctx.fill();
+    ctx.beginPath();ctx.arc(px-pupil*.35,py-pupil*.35,pupil*.32,0,Math.PI*2);ctx.fillStyle=eyeCream;ctx.fill();
   }
   ctx.restore();
 }
@@ -110,8 +135,8 @@ export async function createSquirrels(scene,camera,tiles,viewport,renderer){
       plane.renderOrder=1000000+Math.round((root.position.z*.88+root.position.x*.47)*100)*1000;
       eyes.renderOrder=plane.renderOrder+20;
       floor.position.set(root.position.x,.029,root.position.z);shadow.position.set(root.position.x,.025,root.position.z);
-      projected.copy(root.position).project(camera);label.hidden=!root.visible;
-      label.style.left=`${(projected.x*.5+.5)*viewport.clientWidth}px`;label.style.top=`${(-projected.y*.5+.5)*viewport.clientHeight+9}px`;
+      projected.copy(root.position);projected.y+=1.38;projected.project(camera);label.hidden=!root.visible;
+      label.style.left=`${(projected.x*.5+.5)*viewport.clientWidth}px`;label.style.top=`${(-projected.y*.5+.5)*viewport.clientHeight-2}px`;
     };
     rig.showActionFrame('idle',0);return rig;
   });

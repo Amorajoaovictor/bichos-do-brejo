@@ -1,0 +1,266 @@
+/* Diorama recortado do mapa-múndi (dist/world-map-diorama.js). */
+
+.wm-island {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: filter 0.5s ease, opacity 0.5s ease, transform 0.5s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+
+.wm-island-shadow {
+  fill: rgba(27, 24, 21, 0.32);
+}
+
+.wm-island-float {
+  animation: wmDioFloat 6s ease-in-out infinite;
+}
+
+.wm-island[data-biome="clareira"] .wm-island-float { animation-delay: -1.2s; }
+.wm-island[data-biome="brejo"] .wm-island-float { animation-delay: -2.7s; }
+.wm-island[data-biome="beco"] .wm-island-float { animation-delay: -3.9s; }
+.wm-island[data-biome="casa"] .wm-island-float { animation-delay: -5.1s; }
+
+/* Mundo ainda não alcançado: papel dobrado e desbotado. */
+.wm-island.is-locked {
+  transform: scaleY(0.88);
+  filter: grayscale(0.85) brightness(0.93) contrast(0.9);
+  opacity: 0.72;
+}
+
+.wm-island.is-locked .wm-island-decor {
+  opacity: 0.6;
+}
+
+.wm-island.is-current {
+  filter: drop-shadow(0 0 14px rgba(255, 220, 120, 0.55));
+}
+
+/* Ilha abrindo como livro pop-up ao chegar no bioma. */
+.wm-island.is-unfolding {
+  animation: wmDioUnfold 0.9s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.wm-island.is-unfolding .wm-island-decor {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: wmDioPopUp 0.7s 0.25s cubic-bezier(0.2, 1.6, 0.4, 1) backwards;
+}
+
+.wm-island-painted { display: none; }
+.wm-island.has-painted .wm-island-painted { display: inline; }
+.wm-island.has-painted .wm-island-vector { display: none; }
+
+.wm-dio-prop {
+  filter: url(#wm-dio-sticker);
+}
+
+/* ---------- vida ---------- */
+
+.wm-dio-sway {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: wmDioSway 3.2s ease-in-out infinite;
+}
+
+.wm-dio-sway-slow {
+  transform-origin: 50% 0%;
+  animation-duration: 5.4s;
+}
+
+.wm-dio-flicker {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: wmDioFlicker 0.42s steps(2) infinite alternate;
+}
+
+.wm-dio-smoke {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  opacity: 0;
+  animation: wmDioSmoke 3.9s ease-out infinite;
+}
+
+.wm-dio-smoke-small {
+  animation-duration: 3.6s;
+}
+
+.wm-dio-spark {
+  opacity: 0;
+  animation: wmDioSpark 1.4s ease-out infinite;
+}
+
+.wm-dio-firefly {
+  fill: #fff27a;
+  filter: drop-shadow(0 0 4px rgba(255, 240, 120, 0.95));
+  opacity: 0;
+  animation: wmDioFirefly 4s ease-in-out infinite;
+}
+
+.wm-dio-ripple {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  opacity: 0;
+  animation: wmDioRipple 3.2s ease-out infinite;
+}
+
+.wm-dio-drip {
+  animation: wmDioDrip 1.8s ease-in infinite;
+}
+
+.wm-dio-lamp-glow {
+  opacity: 0.32;
+  animation: wmDioLamp 5s steps(1) infinite;
+}
+
+.wm-dio-lamp-bulb {
+  animation: wmDioLampBulb 5s steps(1) infinite;
+}
+
+.wm-dio-window {
+  animation: wmDioWindow 7s ease-in-out infinite;
+}
+
+.wm-dio-rat {
+  animation: wmDioRatRun 11s linear infinite;
+}
+
+.wm-dio-rat-body {
+  animation: wmDioRatHop 0.22s ease-in-out infinite alternate;
+}
+
+.wm-dio-river-flow {
+  animation: wmDioRiverFlow 3s linear infinite;
+}
+
+.wm-dio-river-flow-slow {
+  animation-duration: 5s;
+}
+
+.wm-dio-boat-track {
+  offset-path: path('M -20 600 C 140 560 250 640 420 598 S 700 560 860 606 S 1120 646 1300 590');
+  offset-rotate: auto;
+  animation: wmDioBoatSail 38s linear infinite;
+}
+
+.wm-dio-boat {
+  animation: wmDioBoatBob 1.8s ease-in-out infinite alternate;
+}
+
+.wm-dio-leaf {
+  animation: wmDioLeaf 7s ease-in-out infinite;
+}
+
+/* Mapa escondido: tudo parado. */
+.wm-dio-paused .wm-diorama *,
+.wm-dio-paused .wm-diorama {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wm-diorama * {
+    animation: none !important;
+  }
+  .wm-dio-smoke, .wm-dio-spark, .wm-dio-ripple { opacity: 0.5; }
+  .wm-dio-firefly { opacity: 0.8; }
+  .wm-dio-rat, .wm-dio-boat-track { display: none; }
+}
+
+/* ---------- keyframes ---------- */
+
+@keyframes wmDioFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+@keyframes wmDioUnfold {
+  0% { transform: scaleY(0.25) skewX(-4deg); filter: grayscale(0.85); opacity: 0.6; }
+  60% { transform: scaleY(1.08) skewX(1deg); filter: grayscale(0); opacity: 1; }
+  100% { transform: scaleY(1) skewX(0); }
+}
+
+@keyframes wmDioPopUp {
+  0% { transform: scaleY(0); }
+  100% { transform: scaleY(1); }
+}
+
+@keyframes wmDioSway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3.5deg); }
+}
+
+@keyframes wmDioFlicker {
+  0% { transform: scale(1, 1); }
+  100% { transform: scale(0.9, 1.12); }
+}
+
+@keyframes wmDioSmoke {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.5); }
+  15% { opacity: 0.85; }
+  100% { opacity: 0; transform: translate(10px, -46px) scale(1.5); }
+}
+
+@keyframes wmDioSpark {
+  0% { opacity: 1; transform: translate(0, 0); }
+  100% { opacity: 0; transform: translate(4px, -26px); }
+}
+
+@keyframes wmDioFirefly {
+  0%, 100% { opacity: 0; transform: translate(0, 0); }
+  30% { opacity: 1; }
+  50% { opacity: 0.2; transform: translate(6px, -8px); }
+  70% { opacity: 1; transform: translate(-4px, -4px); }
+}
+
+@keyframes wmDioRipple {
+  0% { opacity: 0.9; transform: scale(0.4); }
+  100% { opacity: 0; transform: scale(2.2); }
+}
+
+@keyframes wmDioDrip {
+  0% { transform: translateY(0); opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateY(18px); opacity: 0; }
+}
+
+@keyframes wmDioLamp {
+  0%, 38%, 44%, 100% { opacity: 0.32; }
+  40%, 46% { opacity: 0.05; }
+}
+
+@keyframes wmDioLampBulb {
+  0%, 38%, 44%, 100% { fill: #ffe08a; }
+  40%, 46% { fill: #6b6170; }
+}
+
+@keyframes wmDioWindow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes wmDioRatRun {
+  0%, 62% { transform: translateX(730px); }
+  100% { transform: translateX(1000px); }
+}
+
+@keyframes wmDioRatHop {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-2px); }
+}
+
+@keyframes wmDioRiverFlow {
+  to { stroke-dashoffset: -60; }
+}
+
+@keyframes wmDioBoatSail {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+
+@keyframes wmDioBoatBob {
+  0% { transform: translateY(0) rotate(-3deg); }
+  100% { transform: translateY(-2px) rotate(3deg); }
+}
+
+@keyframes wmDioLeaf {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}

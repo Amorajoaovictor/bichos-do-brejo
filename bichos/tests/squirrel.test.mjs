@@ -18,10 +18,17 @@ test('mobile squirrels occupy one cell each, path around obstacles and attack on
   c.reset();assert.deepEqual(c.enemies[0].cell,start);assert.ok(c.enemies.every(e=>e.hp===12));
 });
 test('targeted damage and bleeding affect only the chosen squirrel; victory requires all enemies',()=>{
-  const c=encounter(),[a,b,d]=c.enemies;c.current.cell={col:4,row:3};
-  assert.equal(c.attack(true,b).ok,true);assert.equal(b.hp,8);assert.equal(a.hp,12);assert.equal(d.hp,12);assert.equal(b.bleeding.turns,3);
-  b.hp=7;assert.equal(c.attack(false,b).ok,true);assert.equal(b.hp,0);assert.equal(c.status,'playing');assert.equal(c.queue.includes(b),false);assert.equal(c.selectTarget(b.id),false);
-  a.hp=0;d.hp=0;c.checkOutcome();assert.equal(c.status,'victory');
+  const c=encounter(),[a,b,d]=c.enemies;
+  while(c.current.id!=='raccoon')c.advance();
+  c.current.cell={col:4,row:3};
+  assert.equal(c.attack(true,b).ok,true);assert.equal(b.hp,0);assert.equal(a.hp,12);assert.equal(d.hp,12);
+  c.selectTarget(a.id);a.hp=12;c.current.mana=10;c.advance();c.advance();
+  while(c.current.id!=='raccoon')c.advance();
+  c.current.cell={col:6,row:1};
+  assert.equal(c.attack(true,a).ok,false);
+  a.maxHp=20;a.hp=20;c.current.cell={col:4,row:1};assert.equal(c.attack(true,a).ok,true);assert.equal(a.hp,8);assert.equal(a.bleeding.turns,3);
+  a.hp=8;assert.equal(c.attack(false,a).ok,true);assert.equal(a.hp,0);assert.equal(c.status,'playing');assert.equal(c.queue.includes(a),false);assert.equal(c.selectTarget(a.id),false);
+  d.hp=0;c.checkOutcome();assert.equal(c.status,'victory');
 });
 test('a barrage remains pinned to its target and stops when that squirrel dies',()=>{
   const c=encounter();c.advance();c.current.cell={col:4,row:3};c.random=()=>.99;

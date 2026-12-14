@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elenco · Bichos do Brejo</title>
+<style>
+:root{color-scheme:dark;--bg:#17231d;--panel:#29382d;--line:#61705a;--ink:#f1e5c9;--muted:#c7c3aa;--gold:#dfbe77}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#41543c,var(--bg) 62%);color:var(--ink);font:15px/1.5 system-ui,sans-serif}button,a{font:inherit}a{color:var(--gold)}header{max-width:1480px;margin:auto;padding:30px 24px 20px;display:flex;align-items:end;justify-content:space-between;gap:20px}header p{margin:0;color:var(--gold);font:700 11px/1.3 system-ui;letter-spacing:.2em;text-transform:uppercase}h1{margin:3px 0 0;font:700 clamp(36px,5vw,68px)/1 Georgia,serif;letter-spacing:-.04em}header nav{display:flex;gap:16px;flex-wrap:wrap;padding-bottom:4px}main{max-width:1480px;margin:auto;padding:0 24px 40px;display:grid;grid-template-columns:minmax(330px,570px) minmax(440px,1fr);gap:24px}.intro{margin:0 0 20px;color:var(--muted);max-width:58ch}.group{margin:22px 0 8px;font:700 18px Georgia,serif;color:var(--gold)}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{width:100%;text-align:left;cursor:pointer;display:grid;grid-template-columns:83px 1fr;gap:10px;min-height:104px;padding:9px;background:#29382dcf;color:var(--ink);border:1px solid var(--line);border-radius:10px;transition:background .15s,border-color .15s,transform .15s}.card:hover{background:#364936;transform:translateY(-2px)}.card[aria-pressed="true"]{border:2px solid var(--gold);background:#3b4b38}.card:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.thumb{width:83px;height:83px;border-radius:6px;background:radial-gradient(circle,#68725a,#344436);display:grid;place-items:center;overflow:hidden}.thumb img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 3px #0007)}.card b{display:block;font:700 19px/1.15 Georgia,serif;margin-top:5px}.card small{display:block;margin-top:6px;color:var(--muted);font:12px/1.3 system-ui}.viewer{position:sticky;top:16px;align-self:start;background:var(--panel);border:2px solid var(--line);border-radius:14px;box-shadow:0 20px 60px #0007;overflow:hidden}.viewer-head{padding:16px 20px;display:flex;align-items:end;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}.viewer-head h2{font:700 32px/1 Georgia,serif;margin:0}.viewer-head p{margin:5px 0 0;color:var(--muted);font-size:13px}.viewer iframe{display:block;width:100%;height:min(74vh,770px);border:0;background:#1b2921}.static{height:min(74vh,770px);display:grid;place-items:center;padding:20px;background:radial-gradient(circle,#506049,#1b2921 75%)}.static img{max-width:100%;max-height:100%;object-fit:contain}.viewer-foot{padding:12px 20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--muted);font-size:13px}.viewer-foot a{white-space:nowrap}footer{max-width:1480px;margin:auto;padding:0 24px 32px;color:var(--muted);font-size:13px}@media(max-width:1000px){main{grid-template-columns:1fr}.viewer{position:static}.viewer iframe,.static{height:560px}}@media(max-width:620px){header{display:block;padding:24px 14px 15px}header nav{margin-top:12px}main{padding:0 14px 30px;gap:16px}.cards{grid-template-columns:1fr}.viewer iframe,.static{height:540px}.viewer-head h2{font-size:27px}.viewer-foot{display:block}.viewer-foot a{display:block;margin-top:5px}}
+</style>
+<style>[hidden]{display:none!important}</style>
+</head>
+<body>
+<header><div><p>Bichos do Brejo · caderno de animação</p><h1>Elenco</h1></div><nav><a href="/">Jogar</a><a href="/art/cenario/beco-noir-v2/index.html">Ver o beco</a></nav></header>
+<main>
+  <section aria-label="Todos os personagens"><p class="intro">Escolha um bicho. A prévia reúne as ações, direções e quadros disponíveis; use os controles dela para pausar e inspecionar.</p><div id="list"></div></section>
+  <section class="viewer" id="viewer" aria-label="Prévia selecionada"><div class="viewer-head"><div><h2 id="name">Pernilongo</h2><p id="detail"></p></div><a id="open" target="_blank" rel="noopener">Abrir em tela inteira ↗</a></div><iframe id="preview" title="Prévia interativa do personagem" loading="eager"></iframe><div id="static" class="static" hidden><img id="still" alt=""></div><div class="viewer-foot"><span id="status"></span><a href="/">Voltar ao combate</a></div></section>
+</main><footer>Pavio, Brutus e Gole Seco formam o terceiro encontro no Beco do Barril Furado. Pombo permanece como estudo visual.</footer>
+<script>
+const roster=[
+  {group:'Aliados',id:'farrapo',name:'Farrapo',detail:'PNG · quatro vistas · rajada, coice e reações',thumb:'/art/farrapo/png-v1/quadros/down-00.png',url:'/art/farrapo/png-v1/index.html',status:'Integrado ao combate'},
+  {group:'Aliados',id:'fusivel',name:'Fusível',detail:'PNG · eletricista maluco · 5 gambiarras desbloqueáveis',thumb:'/art/fusivel/png-v1/quadros/down-00.png',url:'/art/fusivel/png-v1/index.html',status:'Integrado ao combate · rework eletricista'},
+  {group:'Aliados',id:'graxinin',name:'Graxinin',detail:'Vetor articulado · quatro vistas e ações',thumb:'/art/graxinin/vetor-v2/quadros/repouso-down-01.svg',url:'/art/graxinin/vetor-v2/index.html',status:'Integrado ao combate'},
+  {group:'Inimigos da clareira',id:'esquilo',name:'Esquilo Histérico',detail:'PNG · Nozada, corrida e reações',thumb:'/art/esquilo/png-v1/quadros/down-0.png',url:'/art/esquilo/png-v1/index.html',status:'Integrado ao combate'},
+  {group:'Inimigos da clareira',id:'zebra',name:'Zebra',detail:'PNG · coice e quatro vistas',thumb:'/art/zebra/png-v1/quadros/down-0.png',url:'/art/zebra/png-v1/index.html',status:'Integrada ao combate'},
+  {group:'Inimigos da clareira',id:'pernilongo',name:'Pernilongo',detail:'PNG · Picada, voo, dano e estouro',thumb:'/art/pernilongo/png-v1/quadros/down-0.png',url:'/art/pernilongo/png-v1/index.html',status:'Integrado ao combate · estoura acima de 14 HP'},
+  {group:'Brejo fundo',id:'rosnaldo',name:'Rosnaldo',detail:'PNG · seis ações em quatro vistas',thumb:'/art/rosnaldo/repouso-v2/quadros/frente-01.png',url:'/art/rosnaldo/index.html',status:'Integrado ao combate'},
+  {group:'Brejo fundo',id:'leaozinho',name:'Leãozinho',detail:'PNG · invocação de Rosnaldo',thumb:'/art/leaozinho/png-v1/quadros/down-0.png',url:'/art/leaozinho/png-v1/index.html',status:'Integrado ao combate'},
+  {group:'Beco do Barril Furado',id:'pavio',name:'Pavio',detail:'Gangue do Barril Furado · rajada, recarga e ignição',thumb:'/art/gangue-do-barril-furado/pavio/png-v1/quadros/repouso/down-0.png',url:'/art/gangue-do-barril-furado/index.html?personagem=pavio',status:'Integrado ao combate · encontro 03'},
+  {group:'Beco do Barril Furado',id:'brutus',name:'Brutus',detail:'Gangue do Barril Furado · tacada em arco e empurrão',thumb:'/art/gangue-do-barril-furado/brutus/png-v1/quadros/acoes/down-0.png',url:'/art/gangue-do-barril-furado/index.html?personagem=brutus',status:'Integrado ao combate · encontro 03'},
+  {group:'Beco do Barril Furado',id:'gole-seco',name:'Gole Seco',detail:'Gangue do Barril Furado · garrafa de óleo',thumb:'/art/gangue-do-barril-furado/gole-seco/png-v1/quadros/acoes/down-0.png',url:'/art/gangue-do-barril-furado/index.html?personagem=gole-seco',status:'Integrado ao combate · encontro 03'},
+  {group:'Estudos futuros',id:'pombo',name:'Pombo',detail:'Prancha de quatro vistas',thumb:'/art/pombo/png-v1/quatro-vistas.png',still:'/art/pombo/png-v1/quatro-vistas.png',status:'Estudo visual · animação não integrada'},
+];
+const $=id=>document.getElementById(id);
+for(const group of [...new Set(roster.map(item=>item.group))]){
+  const heading=document.createElement('h2');heading.className='group';heading.textContent=group;$('list').append(heading);
+  const grid=document.createElement('div');grid.className='cards';$('list').append(grid);
+  for(const item of roster.filter(entry=>entry.group===group)){
+    const button=document.createElement('button');button.className='card';button.type='button';button.dataset.id=item.id;button.setAttribute('aria-pressed','false');
+    const thumb=document.createElement('span');thumb.className='thumb';const image=document.createElement('img');image.src=item.thumb;image.alt='';image.loading='lazy';thumb.append(image);
+    const label=document.createElement('span');const name=document.createElement('b');name.textContent=item.name;const description=document.createElement('small');description.textContent=item.detail;label.append(name,description);button.append(thumb,label);button.onclick=()=>select(item.id);grid.append(button);
+  }
+}
+function select(id,scroll=true){
+  const item=roster.find(entry=>entry.id===id);if(!item)return;
+  for(const button of document.querySelectorAll('.card'))button.setAttribute('aria-pressed',String(button.dataset.id===id));
+  $('name').textContent=item.name;$('detail').textContent=item.detail;$('status').textContent=item.status;
+  $('preview').hidden=!!item.still;$('static').hidden=!item.still;
+  $('preview').src=item.url??'about:blank';$('still').src=item.still??'';$('still').alt=item.still?`Arte de ${item.name}`:'';
+  $('open').href=item.url??item.still;
+  history.replaceState(null,'',`#${item.id}`);
+  if(scroll&&matchMedia('(max-width:1000px)').matches)$('viewer').scrollIntoView({behavior:'smooth',block:'start'});
+}
+select(roster.some(item=>item.id===location.hash.slice(1))?location.hash.slice(1):'pernilongo',false);
+</script>
+</body></html>

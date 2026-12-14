@@ -1,0 +1,39 @@
+{
+  "character": "Graxinin",
+  "format": "PNG transparente",
+  "views": [
+    "down",
+    "right",
+    "left",
+    "up"
+  ],
+  "posesPerView": 12,
+  "frames": 48,
+  "frameSize": 512,
+  "groundY": 480,
+  "sourceSheets": [
+    "prancha-down.png",
+    "complemento-down.png",
+    "prancha-right.png",
+    "complemento-right.png",
+    "prancha-left.png",
+    "complemento-left.png",
+    "prancha-up.png",
+    "complemento-up.png"
+  ],
+  "poses": [
+    "idle-can",
+    "blink-can",
+    "walk-a",
+    "walk-b",
+    "throw-windup-can",
+    "throw-release-empty",
+    "hit",
+    "death",
+    "idle-empty",
+    "pickup",
+    "idle-rock",
+    "throw-windup-bottle"
+  ],
+  "generator": ".openai/build-graxinin-png.mjs"
+}

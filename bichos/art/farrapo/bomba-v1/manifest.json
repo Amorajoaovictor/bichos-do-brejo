@@ -1,0 +1,167 @@
+{
+  "character": "Farrapo",
+  "action": "bomba",
+  "version": 1,
+  "status": "quatro vistas aprovadas e ligadas ao jogo",
+  "views": [
+    "down",
+    "right",
+    "left",
+    "up"
+  ],
+  "framesPerView": 18,
+  "fps": 12,
+  "duration": 1.5,
+  "frameSize": 512,
+  "groundY": 480,
+  "releaseFrame": 10,
+  "release": 0.8333333333333334,
+  "source": "art/farrapo/png-v1/quadros (poses aprovadas 0, 12, 13, 14, 15)",
+  "frames": [
+    {
+      "pose": 0,
+      "sx": 1,
+      "sy": 1,
+      "lift": 0,
+      "shake": 0,
+      "flush": 0
+    },
+    {
+      "pose": 12,
+      "sx": 1,
+      "sy": 1.03,
+      "lift": 2,
+      "shake": 0,
+      "flush": 0.05
+    },
+    {
+      "pose": 12,
+      "sx": 1.02,
+      "sy": 0.98,
+      "lift": 0,
+      "shake": 0,
+      "flush": 0.12
+    },
+    {
+      "pose": 13,
+      "sx": 1.04,
+      "sy": 0.95,
+      "lift": 0,
+      "shake": 1,
+      "flush": 0.25
+    },
+    {
+      "pose": 13,
+      "sx": 1.05,
+      "sy": 0.93,
+      "lift": 0,
+      "shake": 2,
+      "flush": 0.38
+    },
+    {
+      "pose": 13,
+      "sx": 1.06,
+      "sy": 0.91,
+      "lift": 0,
+      "shake": 3,
+      "flush": 0.5
+    },
+    {
+      "pose": 14,
+      "sx": 1.08,
+      "sy": 0.88,
+      "lift": 0,
+      "shake": 3,
+      "flush": 0.65
+    },
+    {
+      "pose": 14,
+      "sx": 1.1,
+      "sy": 0.86,
+      "lift": 0,
+      "shake": 4,
+      "flush": 0.8
+    },
+    {
+      "pose": 14,
+      "sx": 1.11,
+      "sy": 0.84,
+      "lift": 0,
+      "shake": 5,
+      "flush": 0.92
+    },
+    {
+      "pose": 14,
+      "sx": 1.12,
+      "sy": 0.83,
+      "lift": 0,
+      "shake": 2,
+      "flush": 1
+    },
+    {
+      "pose": 14,
+      "sx": 0.92,
+      "sy": 1.13,
+      "lift": 14,
+      "shake": 0,
+      "flush": 1
+    },
+    {
+      "pose": 14,
+      "sx": 0.95,
+      "sy": 1.07,
+      "lift": 9,
+      "shake": 0,
+      "flush": 0.9
+    },
+    {
+      "pose": 15,
+      "sx": 1.06,
+      "sy": 0.93,
+      "lift": 0,
+      "shake": 0,
+      "flush": 0.75
+    },
+    {
+      "pose": 15,
+      "sx": 1.02,
+      "sy": 0.98,
+      "lift": 0,
+      "shake": 0,
+      "flush": 0.55
+    },
+    {
+      "pose": 15,
+      "sx": 1,
+      "sy": 1.01,
+      "lift": 0,
+      "shake": 0,
+      "flush": 0.4
+    },
+    {
+      "pose": 15,
+      "sx": 1,
+      "sy": 1,
+      "lift": 0,
+      "shake": 0,
+      "flush": 0.25
+    },
+    {
+      "pose": 15,
+      "sx": 1,
+      "sy": 1,
+      "lift": 0,
+      "shake": 0,
+      "flush": 0.12
+    },
+    {
+      "pose": 0,
+      "sx": 1,
+      "sy": 1,
+      "lift": 0,
+      "shake": 0,
+      "flush": 0
+    }
+  ],
+  "generator": ".openai/build-rabbit-bomb.mjs"
+}

@@ -1,0 +1,60 @@
+{
+  "character": "Fusível Eletricista",
+  "action": "idle",
+  "fps": 4,
+  "durationSeconds": 2,
+  "keyframesPerView": 8,
+  "framesPerView": 8,
+  "totalFrames": 32,
+  "cleanSequence": {
+    "down": [
+      0,
+      1,
+      2,
+      1,
+      0,
+      6,
+      7,
+      0
+    ],
+    "right": [
+      0,
+      1,
+      2,
+      1,
+      5,
+      6,
+      7,
+      0
+    ],
+    "left": [
+      0,
+      1,
+      2,
+      3,
+      2,
+      6,
+      7,
+      0
+    ],
+    "up": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "views": [
+    "down",
+    "right",
+    "left",
+    "up"
+  ],
+  "frameSize": 512,
+  "groundY": 480,
+  "generator": ".openai/build-fusivel-idle.mjs"
+}

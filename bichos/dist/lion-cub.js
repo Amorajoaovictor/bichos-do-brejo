@@ -133,9 +133,9 @@ export function createLionCub(scene,camera,tiles,viewport,actor){
     plane.renderOrder=1000000+Math.round((root.position.z*.88+root.position.x*.47)*100)*1000;
     floor.position.set(root.position.x,.029,root.position.z);shadow.position.set(root.position.x,.025,root.position.z);
     floor.visible=shadow.visible=root.visible;
-    projected.copy(root.position).project(camera);label.hidden=!root.visible;
+    projected.copy(root.position);projected.y+=1.38;projected.project(camera);label.hidden=!root.visible;
     label.style.left=`${(projected.x*.5+.5)*viewport.clientWidth}px`;
-    label.style.top=`${(-projected.y*.5+.5)*viewport.clientHeight+9}px`;
+    label.style.top=`${(-projected.y*.5+.5)*viewport.clientHeight-2}px`;
   };
   rig.dispose=()=>{
     if(disposed)return;

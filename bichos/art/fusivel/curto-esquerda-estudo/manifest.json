@@ -1,0 +1,15 @@
+{
+  "character": "Fusível Eletricista (Novo Design)",
+  "action": "curto",
+  "title": "Curto-Circuito",
+  "fps": 10,
+  "durationSeconds": 1.2,
+  "framesPerView": 12,
+  "totalFrames": 12,
+  "views": [
+    "left"
+  ],
+  "frameSize": 512,
+  "groundY": 480,
+  "generator": ".openai/build-fusivel-sheet.mjs"
+}

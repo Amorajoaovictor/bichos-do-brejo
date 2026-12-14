@@ -1,0 +1,10 @@
+import sharp from 'file:///C:/Users/user/node_modules/sharp/lib/index.js';
+import { fileURLToPath } from 'node:url';
+const root=new URL('../art/cenario/beco-noir-v7/',import.meta.url);
+const source=fileURLToPath(new URL('beco.png',root));
+const output=fileURLToPath(new URL('./alley-pixel-ruler.png',import.meta.url));
+const lines=[];
+for(let x=0;x<=1678;x+=100)lines.push(`<path d="M${x} 0v937" stroke="#ffe44e" stroke-opacity=".4"/><text x="${x+3}" y="30" fill="white" stroke="#101b27" stroke-width="3" paint-order="stroke" font-size="16">${x}</text>`);
+for(let y=0;y<=937;y+=100)lines.push(`<path d="M0 ${y}h1678" stroke="#ffe44e" stroke-opacity=".4"/><text x="5" y="${y+18}" fill="white" stroke="#101b27" stroke-width="3" paint-order="stroke" font-size="16">${y}</text>`);
+const svg=Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1678" height="937">${lines.join('')}</svg>`);
+await sharp(source).composite([{input:svg}]).png().toFile(output);

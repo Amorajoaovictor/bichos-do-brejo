@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gangue do Barril Furado — sprites</title>
+  <style>
+    :root { color-scheme: dark; font-family: Georgia, serif; background: #19221c; color: #f1e5c9; }
+    * { box-sizing: border-box; }
+    body { margin: 0 auto; max-width: 1120px; padding: 28px 20px 56px; }
+    h1 { margin: 0 0 6px; font-size: clamp(30px, 5vw, 52px); }
+    p { line-height: 1.5; color: #c8c3aa; }
+    .intro { max-width: 800px; margin-bottom: 24px; }
+    .layout { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(270px, 340px); gap: 20px; }
+    .stage, .panel { background: #293429; border: 2px solid #53634a; border-radius: 16px; box-shadow: 0 15px 45px #0005; }
+    .stage { min-height: 460px; display: grid; place-items: center; position: relative; overflow: hidden; background-image: radial-gradient(circle at 50% 70%, #586143 0, #303b2c 40%, #202a22 100%); }
+    .stage::after { content: ''; position: absolute; bottom: 50px; width: 200px; height: 30px; border-radius: 50%; background: #1118; filter: blur(12px); }
+    #sprite { position: relative; z-index: 1; width: min(100%, 650px); image-rendering: auto; filter: drop-shadow(0 5px 1px #0006); }
+    .panel { padding: 22px; }
+    label { display: block; margin: 18px 0 6px; font-weight: bold; }
+    select, input, button { width: 100%; accent-color: #c9a85d; }
+    select, button { padding: 10px 12px; border-radius: 7px; border: 1px solid #8d916c; background: #e4d5b1; color: #1b2118; font: 600 16px Georgia, serif; }
+    button { cursor: pointer; margin-top: 18px; }
+    button:hover { background: #f3dfae; }
+    .status { margin-top: 20px; font-family: system-ui, sans-serif; font-size: 13px; color: #d7d3bc; }
+    .thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 24px; }
+    .thumbs button { margin: 0; padding: 8px; background: #334234; color: #f1e5c9; overflow: hidden; }
+    .thumbs button.active { outline: 3px solid #d1a95e; }
+    .thumbs img { display: block; width: 100%; max-height: 160px; object-fit: contain; transform: scale(1.45); }
+    small { display: block; color: #c8c3aa; margin-top: 18px; line-height: 1.45; }
+    @media (max-width: 720px) { .layout { grid-template-columns: 1fr; } .stage { min-height: 360px; } }
+  </style>
+</head>
+<body>
+  <h1>Gangue do Barril Furado</h1>
+  <p class="intro">Prévia dos PNGs quadro a quadro. Escolha o rato, a ação e a direção; pause e arraste o controle para examinar cada desenho. <a href="/?encontro=gangue">Abrir o encontro no beco</a>.</p>
+  <div class="layout">
+    <div class="stage"><img id="sprite" alt="Quadro do personagem selecionado"></div>
+    <div class="panel">
+      <label for="character">Personagem</label><select id="character"></select>
+      <label for="action">Ação</label><select id="action"></select>
+      <label for="view">Direção</label><select id="view"></select>
+      <label for="speed">Velocidade <output id="speed-value">1×</output></label>
+      <input id="speed" type="range" min="0.5" max="1.5" step="0.25" value="1">
+      <label for="frame">Quadro <output id="frame-value">1</output></label>
+      <input id="frame" type="range" min="0" max="7" step="1" value="0">
+      <button id="pause" type="button">Pausar</button>
+      <div class="status" id="status"></div>
+      <small id="note"></small>
+    </div>
+  </div>
+  <div class="thumbs" id="thumbs"></div>
+  <script src="preview-data.js"></script>
+  <script>
+    const data = window.GANGUE_PREVIEW;
+    const $ = id => document.getElementById(id);
+    const character = $('character'), action = $('action'), view = $('view'), frame = $('frame'), speed = $('speed');
+    const names = { right: 'Direita', left: 'Esquerda', down: 'Frente', up: 'Costas' };
+    let playing = true, current = 0, last = 0;
+    for (const [key, item] of Object.entries(data)) character.add(new Option(item.name, key));
+    function fill(select, entries, selected) {
+      select.innerHTML = '';
+      for (const [value, label] of entries) select.add(new Option(label, value));
+      if (selected && [...select.options].some(option => option.value === selected)) select.value = selected;
+    }
+    function setupActions() {
+      const old = action.value;
+      fill(action, Object.keys(data[character.value].actions).map(key => [key, key[0].toUpperCase() + key.slice(1)]), old);
+      setupViews();
+      document.querySelectorAll('.thumbs button').forEach(button => button.classList.toggle('active', button.dataset.character === character.value));
+    }
+    function setupViews() {
+      const old = view.value;
+      const info = data[character.value].actions[action.value];
+      const options = action.value === 'rajada' ? [['right', 'Direita (única vista desenhada)']] : info.views.map(key => [key, names[key]]);
+      fill(view, options, old);
+      current = 0; render();
+      $('note').textContent = action.value === 'rajada'
+        ? 'A prancha de rajada fornecida mostra somente a vista direita. No jogo, as outras direções usam as poses de arma apontada com clarão; a troca do tambor é a recarga no turno seguinte.'
+        : character.value === 'pavio'
+          ? 'Pavio: quadros enviados pelo usuário, preservados sem redesenho.'
+          : 'Os quadros desta ação estão integrados ao terceiro encontro.';
+    }
+    function count() {
+      const info = data[character.value].actions[action.value];
+      return action.value === 'rajada' ? 12 : info.frames ? info.frames.length : info.columns;
+    }
+    function path(index) {
+      const item = data[character.value], info = item.actions[action.value];
+      if (action.value === 'rajada') {
+        const rows = ['right-preparo', 'right-disparo', 'right-recuperacao'];
+        return item.base + `quadros/rajada/${rows[Math.floor(index / 4)]}-${index % 4}.png`;
+      }
+      const source = info.source || action.value;
+      const number = info.frames ? info.frames[index] : index;
+      return item.base + `quadros/${source}/${view.value}-${number}.png`;
+    }
+    function render() {
+      const n = count(); current = ((current % n) + n) % n;
+      frame.max = n - 1; frame.value = current;
+      $('frame-value').textContent = `${current + 1} / ${n}`;
+      $('sprite').src = path(current);
+      $('sprite').alt = `${data[character.value].name}, ${action.value}, ${view.value}, quadro ${current + 1}`;
+      $('status').textContent = `${data[character.value].name} · ${action.value} · ${view.value} · ${current + 1}/${n}`;
+    }
+    character.onchange = setupActions; action.onchange = setupViews; view.onchange = () => { current = 0; render(); };
+    frame.oninput = () => { current = Number(frame.value); playing = false; $('pause').textContent = 'Reproduzir'; render(); };
+    speed.oninput = () => { $('speed-value').textContent = `${Number(speed.value).toFixed(2).replace('.00', '')}×`; };
+    $('pause').onclick = () => { playing = !playing; $('pause').textContent = playing ? 'Pausar' : 'Reproduzir'; last = performance.now(); };
+    for (const [key, item] of Object.entries(data)) {
+      const button = document.createElement('button'); button.dataset.character = key;
+      button.innerHTML = `<img src="${item.base}quadros/${key === 'pavio' ? 'repouso' : 'acoes'}/right-0.png" alt=""><span>${item.name}</span>`;
+      button.onclick = () => { character.value = key; setupActions(); };
+      $('thumbs').append(button);
+    }
+    function tick(now) {
+      const duration = (action.value === 'caminhada' ? 110 : action.value === 'rajada' ? 135 : 170) / Number(speed.value);
+      if (playing && now - last >= duration) { current++; render(); last = now; }
+      requestAnimationFrame(tick);
+    }
+    const rawCharacter = new URLSearchParams(location.search).get('personagem');
+    const requestedCharacter = rawCharacter === 'quebra-dente' ? 'brutus' : rawCharacter;
+    if (requestedCharacter && data[requestedCharacter]) character.value = requestedCharacter;
+    setupActions(); requestAnimationFrame(tick);
+  </script>
+</body>
+</html>

@@ -1,0 +1,331 @@
+{
+  "character": "Quebra-Dente",
+  "format": "PNG transparente, 512 × 512",
+  "integrated": true,
+  "views": [
+    "right",
+    "left",
+    "down",
+    "up"
+  ],
+  "actions": {
+    "acoes": {
+      "sheet": "pranchas/acoes.png",
+      "columns": 8,
+      "rows": 4,
+      "frames": [
+        {
+          "view": "right",
+          "frame": 0,
+          "file": "quadros/acoes/right-0.png",
+          "width": 277,
+          "height": 256,
+          "left": 139,
+          "top": 168
+        },
+        {
+          "view": "right",
+          "frame": 1,
+          "file": "quadros/acoes/right-1.png",
+          "width": 262,
+          "height": 258,
+          "left": 145,
+          "top": 168
+        },
+        {
+          "view": "right",
+          "frame": 2,
+          "file": "quadros/acoes/right-2.png",
+          "width": 276,
+          "height": 252,
+          "left": 132,
+          "top": 175
+        },
+        {
+          "view": "right",
+          "frame": 3,
+          "file": "quadros/acoes/right-3.png",
+          "width": 267,
+          "height": 252,
+          "left": 138,
+          "top": 175
+        },
+        {
+          "view": "right",
+          "frame": 4,
+          "file": "quadros/acoes/right-4.png",
+          "width": 231,
+          "height": 266,
+          "left": 137,
+          "top": 158
+        },
+        {
+          "view": "right",
+          "frame": 5,
+          "file": "quadros/acoes/right-5.png",
+          "width": 307,
+          "height": 248,
+          "left": 119,
+          "top": 177
+        },
+        {
+          "view": "right",
+          "frame": 6,
+          "file": "quadros/acoes/right-6.png",
+          "width": 239,
+          "height": 245,
+          "left": 131,
+          "top": 179
+        },
+        {
+          "view": "right",
+          "frame": 7,
+          "file": "quadros/acoes/right-7.png",
+          "width": 295,
+          "height": 147,
+          "left": 96,
+          "top": 284
+        },
+        {
+          "view": "left",
+          "frame": 0,
+          "file": "quadros/acoes/left-0.png",
+          "width": 273,
+          "height": 245,
+          "left": 140,
+          "top": 174
+        },
+        {
+          "view": "left",
+          "frame": 1,
+          "file": "quadros/acoes/left-1.png",
+          "width": 256,
+          "height": 249,
+          "left": 146,
+          "top": 170
+        },
+        {
+          "view": "left",
+          "frame": 2,
+          "file": "quadros/acoes/left-2.png",
+          "width": 266,
+          "height": 248,
+          "left": 143,
+          "top": 178
+        },
+        {
+          "view": "left",
+          "frame": 3,
+          "file": "quadros/acoes/left-3.png",
+          "width": 260,
+          "height": 249,
+          "left": 130,
+          "top": 177
+        },
+        {
+          "view": "left",
+          "frame": 4,
+          "file": "quadros/acoes/left-4.png",
+          "width": 244,
+          "height": 263,
+          "left": 129,
+          "top": 158
+        },
+        {
+          "view": "left",
+          "frame": 5,
+          "file": "quadros/acoes/left-5.png",
+          "width": 311,
+          "height": 244,
+          "left": 87,
+          "top": 179
+        },
+        {
+          "view": "left",
+          "frame": 6,
+          "file": "quadros/acoes/left-6.png",
+          "width": 246,
+          "height": 242,
+          "left": 121,
+          "top": 179
+        },
+        {
+          "view": "left",
+          "frame": 7,
+          "file": "quadros/acoes/left-7.png",
+          "width": 308,
+          "height": 143,
+          "left": 96,
+          "top": 287
+        },
+        {
+          "view": "down",
+          "frame": 0,
+          "file": "quadros/acoes/down-0.png",
+          "width": 242,
+          "height": 249,
+          "left": 143,
+          "top": 172
+        },
+        {
+          "view": "down",
+          "frame": 1,
+          "file": "quadros/acoes/down-1.png",
+          "width": 239,
+          "height": 255,
+          "left": 146,
+          "top": 165
+        },
+        {
+          "view": "down",
+          "frame": 2,
+          "file": "quadros/acoes/down-2.png",
+          "width": 241,
+          "height": 259,
+          "left": 141,
+          "top": 170
+        },
+        {
+          "view": "down",
+          "frame": 3,
+          "file": "quadros/acoes/down-3.png",
+          "width": 239,
+          "height": 252,
+          "left": 134,
+          "top": 174
+        },
+        {
+          "view": "down",
+          "frame": 4,
+          "file": "quadros/acoes/down-4.png",
+          "width": 242,
+          "height": 256,
+          "left": 127,
+          "top": 165
+        },
+        {
+          "view": "down",
+          "frame": 5,
+          "file": "quadros/acoes/down-5.png",
+          "width": 263,
+          "height": 251,
+          "left": 117,
+          "top": 172
+        },
+        {
+          "view": "down",
+          "frame": 6,
+          "file": "quadros/acoes/down-6.png",
+          "width": 265,
+          "height": 255,
+          "left": 118,
+          "top": 163
+        },
+        {
+          "view": "down",
+          "frame": 7,
+          "file": "quadros/acoes/down-7.png",
+          "width": 291,
+          "height": 153,
+          "left": 96,
+          "top": 275
+        },
+        {
+          "view": "up",
+          "frame": 0,
+          "file": "quadros/acoes/up-0.png",
+          "width": 249,
+          "height": 253,
+          "left": 140,
+          "top": 168
+        },
+        {
+          "view": "up",
+          "frame": 1,
+          "file": "quadros/acoes/up-1.png",
+          "width": 238,
+          "height": 255,
+          "left": 136,
+          "top": 167
+        },
+        {
+          "view": "up",
+          "frame": 2,
+          "file": "quadros/acoes/up-2.png",
+          "width": 242,
+          "height": 246,
+          "left": 125,
+          "top": 174
+        },
+        {
+          "view": "up",
+          "frame": 3,
+          "file": "quadros/acoes/up-3.png",
+          "width": 248,
+          "height": 245,
+          "left": 119,
+          "top": 177
+        },
+        {
+          "view": "up",
+          "frame": 4,
+          "file": "quadros/acoes/up-4.png",
+          "width": 227,
+          "height": 270,
+          "left": 122,
+          "top": 151
+        },
+        {
+          "view": "up",
+          "frame": 5,
+          "file": "quadros/acoes/up-5.png",
+          "width": 280,
+          "height": 242,
+          "left": 112,
+          "top": 179
+        },
+        {
+          "view": "up",
+          "frame": 6,
+          "file": "quadros/acoes/up-6.png",
+          "width": 262,
+          "height": 249,
+          "left": 100,
+          "top": 171
+        },
+        {
+          "view": "up",
+          "frame": 7,
+          "file": "quadros/acoes/up-7.png",
+          "width": 301,
+          "height": 167,
+          "left": 96,
+          "top": 269
+        }
+      ]
+    }
+  },
+  "sequences": {
+    "repouso": [
+      0,
+      1
+    ],
+    "caminhada": [
+      2,
+      3
+    ],
+    "ataque": [
+      4,
+      5
+    ],
+    "dano": [
+      6
+    ],
+    "derrota": [
+      7
+    ]
+  },
+  "notes": [
+    "Ataque: preparo e tacada com porrete. O empurrão e o dano contra obstáculo são propostas de regra, sem implementação."
+  ]
+}

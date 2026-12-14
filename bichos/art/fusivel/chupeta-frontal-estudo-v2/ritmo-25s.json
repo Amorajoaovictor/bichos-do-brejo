@@ -1,0 +1,78 @@
+{
+  "duracaoMs": 2500,
+  "frames": [
+    {
+      "quadro": 0,
+      "duracaoMs": 160
+    },
+    {
+      "quadro": 1,
+      "duracaoMs": 160
+    },
+    {
+      "quadro": 2,
+      "duracaoMs": 160
+    },
+    {
+      "quadro": 3,
+      "duracaoMs": 200
+    },
+    {
+      "quadro": 4,
+      "duracaoMs": 140
+    },
+    {
+      "quadro": 6,
+      "duracaoMs": 180
+    },
+    {
+      "quadro": 5,
+      "duracaoMs": 140
+    },
+    {
+      "quadro": 7,
+      "duracaoMs": 180
+    },
+    {
+      "quadro": 4,
+      "duracaoMs": 140
+    },
+    {
+      "quadro": 6,
+      "duracaoMs": 180
+    },
+    {
+      "quadro": 5,
+      "duracaoMs": 140
+    },
+    {
+      "quadro": 7,
+      "duracaoMs": 180
+    },
+    {
+      "quadro": 8,
+      "duracaoMs": 90
+    },
+    {
+      "quadro": 9,
+      "duracaoMs": 90
+    },
+    {
+      "quadro": 8,
+      "duracaoMs": 90
+    },
+    {
+      "quadro": 9,
+      "duracaoMs": 90
+    },
+    {
+      "quadro": 10,
+      "duracaoMs": 80
+    },
+    {
+      "quadro": 11,
+      "duracaoMs": 100
+    }
+  ],
+  "segundoTonto": "quadros/down-09-espiral.png"
+}

@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bichos do Brejo — Mapa Exploratório (Protótipo SVG)</title>
+  <style>
+    :root {
+      --ink: #1b1815;
+      --paper: #dcd3c1;
+      --paper-dark: #bfb39c;
+      --card: #ebe4d5;
+      --hp: #8f4742;
+      --hp-bg: #3e3430;
+      --accent: #d9a441;
+    }
+
+    * { box-sizing: border-box; user-select: none; }
+
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #23201d;
+      font-family: "Trebuchet MS", "Comic Sans MS", system-ui, sans-serif;
+      color: var(--ink);
+    }
+
+    .stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 55%, rgba(122, 149, 92, 0.28), transparent 34%),
+        radial-gradient(circle at 42% 50%, rgba(72, 92, 74, 0.34), transparent 34%),
+        radial-gradient(circle at 70% 48%, rgba(56, 74, 110, 0.36), transparent 32%),
+        radial-gradient(circle at 90% 52%, rgba(168, 126, 82, 0.28), transparent 26%),
+        linear-gradient(180deg, #cfc6b4 0%, #dcd3c1 50%, #c6bca8 100%);
+    }
+
+    /* Sutil granulação de papel estilo Mewgenics */
+    .paper-grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.24;
+      mix-blend-mode: multiply;
+      z-index: 2;
+    }
+
+    .map-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    .frame-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    /* HUD Topo */
+    .top-bar {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .top-left, .top-right {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      pointer-events: auto;
+    }
+
+    .pill-btn {
+      background: var(--card);
+      border: 3px solid var(--ink);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 3px 3px 0 rgba(27, 24, 21, 0.45);
+      transform: rotate(-1deg);
+      transition: transform 0.12s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-btn:hover { transform: rotate(0deg) scale(1.04); }
+    .pill-btn:active { transform: translateY(2px); }
+
+    .biome-banner {
+      pointer-events: auto;
+      background: var(--card);
+      border: 3.5px solid var(--ink);
+      padding: 8px 26px;
+      box-shadow: 4px 4px 0 rgba(27, 24, 21, 0.4);
+      transform: rotate(-0.6deg);
+      text-align: center;
+    }
+
+    .biome-banner .sub {
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      opacity: 0.75;
+      font-weight: 800;
+    }
+
+    .biome-banner .title {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      line-height: 1.1;
+    }
+
+    /* HUD Esquerda (Grupo) */
+    .party-hud {
+      position: absolute;
+      left: 14px;
+      top: 76px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 10;
+      width: 148px;
+    }
+
+    .ally-card {
+      background: var(--card);
+      border: 3px solid var(--ink);
+      padding: 7px 8px;
+      box-shadow: 3px 3px 0 rgba(27, 24, 21, 0.4);
+      transform: rotate(-1.2deg);
+    }
+
+    .ally-card:nth-child(2) { transform: rotate(0.9deg); }
+    .ally-card:nth-child(3) { transform: rotate(-0.7deg); }
+
+    .ally-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 900;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .ally-badge {
+      font-size: 10px;
+      background: var(--ink);
+      color: var(--card);
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+
+    .hp-track {
+      height: 11px;
+      background: var(--hp-bg);
+      border: 2px solid var(--ink);
+      overflow: hidden;
+      margin-bottom: 4px;
+    }
+
+    .hp-fill {
+      height: 100%;
+      background: var(--hp);
+      transition: width 0.25s ease;
+    }
+
+    .ally-mods {
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .mod-tag {
+      padding: 1px 4px;
+      border: 1.5px solid var(--ink);
+      border-radius: 3px;
+      background: #fff8e7;
+    }
+
+    .mod-tag.buff { background: #cfe6b8; }
+    .mod-tag.nerf { background: #e8b5b0; }
+
+    /* Camada interativa dos nós estilo adesivo */
+    .nodes-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .node-btn {
+      position: absolute;
+      transform: translate(-50%, -50%) rotate(var(--tilt, -3deg));
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      pointer-events: auto;
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+
+    .node-btn:hover:not(.locked) {
+      transform: translate(-50%, -56%) rotate(0deg) scale(1.12);
+      z-index: 8;
+    }
+
+    .node-btn.locked {
+      opacity: 0.48;
+      cursor: not-allowed;
+      filter: grayscale(0.4);
+    }
+
+    .node-btn.available {
+      filter: drop-shadow(0 0 8px rgba(255, 224, 120, 0.95));
+      animation: pulseNode 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulseNode {
+      0%, 100% { transform: translate(-50%, -50%) rotate(var(--tilt, -3deg)) scale(1); }
+      50% { transform: translate(-50%, -54%) rotate(var(--tilt, -3deg)) scale(1.07); }
+    }
+
+    .node-ribbon {
+      position: absolute;
+      left: 50%;
+      top: 100%;
+      transform: translate(-50%, -2px);
+      background: #fff;
+      border: 2.5px solid var(--ink);
+      padding: 1px 7px;
+      font-size: 10px;
+      font-weight: 900;
+      white-space: nowrap;
+      box-shadow: 2px 2px 0 rgba(27, 24, 21, 0.35);
+    }
+
+    .node-ribbon.boss {
+      background: #e9b4ad;
+    }
+
+    /* Marcador do grupo no mapa */
+    .party-token {
+      position: absolute;
+      transform: translate(-50%, -88%);
+      z-index: 7;
+      pointer-events: none;
+      transition: left 0.45s cubic-bezier(0.22, 1, 0.36, 1), top 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 4px 0 rgba(27, 24, 21, 0.35));
+    }
+
+    /* Painel / Modal de Evento / Nó */
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(20, 17, 14, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: min(460px, 100%);
+      background: var(--card);
+      border: 4px solid var(--ink);
+      padding: 18px 20px;
+      box-shadow: 8px 8px 0 rgba(27, 24, 21, 0.6);
+      transform: rotate(-0.5deg);
+    }
+
+    .modal-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      background: var(--ink);
+      color: var(--card);
+      padding: 2px 8px;
+      margin-bottom: 8px;
+    }
+
+    .modal-card h2 {
+      margin: 0 0 8px;
+      font-size: 21px;
+    }
+
+    .modal-card p {
+      margin: 0 0 14px;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .choice-btn {
+      text-align: left;
+      background: #fffaf0;
+      border: 3px solid var(--ink);
+      padding: 9px 12px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 rgba(27, 24, 21, 0.25);
+    }
+
+    .choice-btn:hover { background: #fff0c2; transform: translateX(3px); }
+
+    /* Legenda discreta embaixo */
+    .bottom-hint {
+      position: absolute;
+      bottom: 12px;
+      right: 16px;
+      z-index: 10;
+      background: var(--card);
+      border: 2.5px solid var(--ink);
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 3px 3px 0 rgba(27, 24, 21, 0.35);
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <!-- Grão de papel -->
+    <svg class="paper-grain" viewBox="0 0 400 400" preserveAspectRatio="none">
+      <filter id="grain">
+        <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+      <rect width="400" height="400" filter="url(#grain)" />
+    </svg>
+
+    <!-- Mapa base 2D em SVG (cenário baixo contraste + trilha pontilhada) -->
+    <svg class="map-svg" id="mapSvg" viewBox="0 0 1280 720" preserveAspectRatio="none">
+      <!-- Divisões orgânicas sutis dos 4 biomas -->
+      <g opacity="0.28" stroke="#3c352d" stroke-width="3" fill="none" stroke-linecap="round">
+        <!-- Clareira das Listras (esquerda) -->
+        <ellipse cx="265" cy="485" rx="75" ry="34" fill="#90a672" />
+        <path d="M210 265 Q235 245 260 265 M228 242 L228 266 M246 244 L246 266" />
+        <path d="M325 220 c12-22 36-22 44 0 c12 18-8 34-22 30 c-16 4-32-12-22-30z" fill="#8b9972" />
+        <path d="M165 555 l48 -14 l8 12 l-48 14z" fill="#9a8366" />
+
+        <!-- Brejo Fundo (centro-esquerda) -->
+        <path d="M475 245 q18-35 40 0 t35 20" />
+        <path d="M445 520 c16-18 65-18 88 4 c10 14-14 28-44 26 c-30 2-56-12-44-30z" fill="#687863" />
+        <path d="M565 215 c18-48 36-48 52 0 m-26-34 l-18 34 m18-34 l16 34" />
+        <path d="M535 555 q28-14 54 0 q-18 14-54 0z" fill="#5e6c5a" />
+
+        <!-- Beco do Barril Furado (centro-direita) -->
+        <rect x="740" y="210" width="90" height="42" rx="3" fill="#6f7a8c" />
+        <path d="M740 230 h90 M770 210 v20 M805 230 v22" />
+        <rect x="860" y="505" width="54" height="44" rx="4" fill="#776d63" />
+        <path d="M860 520 l54 20 M860 540 l54-20" />
+        <ellipse cx="955" cy="255" rx="22" ry="30" fill="#636d7d" />
+        <path d="M934 248 h42 M934 264 h42 M956 266 q18 14 28 30" />
+
+        <!-- Casa do Dono (direita) -->
+        <path d="M1070 480 h135 M1085 465 v30 M1115 465 v30 M1145 465 v30 M1175 465 v30" />
+        <path d="M1110 265 l45-36 l45 36 v48 h-90 z" fill="#b39574" />
+        <rect x="1142" y="282" width="24" height="31" fill="#82654c" />
+      </g>
+
+      <!-- Trilha pontilhada desenhada via JS em SVG -->
+      <g id="pathsLayer"></g>
+    </svg>
+
+    <!-- Camada interativa de nós -->
+    <div class="nodes-layer" id="nodesLayer"></div>
+
+    <!-- Token do time andando no mapa -->
+    <div class="party-token" id="partyToken" aria-hidden="true">
+      <svg width="62" height="48" viewBox="0 0 62 48">
+        <!-- Três silhuetas cartoon estilo Mewgenics (Farrapo, Fusível, Graxinin) -->
+        <g stroke="#1b1815" stroke-width="3" stroke-linejoin="round">
+          <!-- Farrapo (orelhas longas) -->
+          <path d="M14 20 L10 5 L18 15 L22 4 L25 18 Z" fill="#f3efe6" />
+          <circle cx="19" cy="26" r="10" fill="#f3efe6" />
+          <circle cx="16" cy="25" r="1.4" fill="#1b1815" stroke="none" />
+          <circle cx="22" cy="25" r="1.4" fill="#1b1815" stroke="none" />
+          <!-- Graxinin (guaxinim) -->
+          <circle cx="44" cy="27" r="9.5" fill="#9ea3a8" />
+          <ellipse cx="44" cy="27" rx="7" ry="3.5" fill="#2f3237" stroke="none" />
+          <circle cx="41.5" cy="27" r="1.3" fill="#fff" stroke="none" />
+          <circle cx="46.5" cy="27" r="1.3" fill="#fff" stroke="none" />
+          <!-- Fusível (sapo na frente) -->
+          <ellipse cx="31" cy="34" rx="11" ry="8.5" fill="#8bb563" />
+          <circle cx="27" cy="27" r="3.2" fill="#e9f2c9" />
+          <circle cx="35" cy="27" r="3.2" fill="#e9f2c9" />
+          <circle cx="27" cy="27" r="1.2" fill="#1b1815" stroke="none" />
+          <circle cx="35" cy="27" r="1.2" fill="#1b1815" stroke="none" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Moldura de primeiro plano (topo e base, estilo Mewgenics) -->
+    <svg class="frame-svg" viewBox="0 0 1280 720" preserveAspectRatio="none">
+      <g stroke="#1b1815" stroke-width="3.5" stroke-linejoin="round">
+        <!-- Borda superior: vegetação do brejo à esquerda -> tijolos/cano à direita -->
+        <path d="M0 0 H1280 V44 L1210 34 L1150 54 L1085 28 L1015 56 L945 32 L875 48 L800 22 L725 58 L660 28 L595 52 L530 22 L465 56 L395 26 L325 48 L255 24 L185 58 L115 30 L50 52 L0 36 Z" fill="#4f5e4d" opacity="0.92" />
+        <!-- Borda inferior: raízes, juncos e pedras -->
+        <path d="M0 720 V665 L65 690 L130 652 L205 688 L275 656 L345 692 L415 660 L495 694 L575 658 L655 690 L735 652 L815 688 L895 658 L975 692 L1055 656 L1135 688 L1215 660 L1280 682 V720 Z" fill="#46514a" opacity="0.95" />
+      </g>
+    </svg>
+
+    <!-- HUD Superior -->
+    <div class="top-bar">
+      <div class="top-left">
+        <button class="pill-btn" id="resetBtn" title="Reiniciar trilha">↺ Nova Run</button>
+        <button class="pill-btn" id="soundBtn" title="Ativar/Desativar som">🔊 Som: ON</button>
+        <div class="pill-btn" style="cursor: default;">🦴 Suprimentos: <span id="suppliesCount">3</span></div>
+      </div>
+
+      <div class="biome-banner">
+        <div class="sub" id="biomeSub">PONTO INICIAL</div>
+        <div class="title" id="biomeTitle">Acampamento do Brejo</div>
+      </div>
+
+      <div class="top-right">
+        <div class="pill-btn" style="cursor: default;">⚔️ Batalhas no bioma: <span id="biomeBattles">0 / 5</span></div>
+      </div>
+    </div>
+
+    <!-- HUD Esquerda (Time) -->
+    <div class="party-hud" id="partyHud"></div>
+
+    <div class="bottom-hint" id="bottomHint">Clique em um nó destacado para avançar na trilha</div>
+
+    <!-- Modal de Nó / Evento Roguelike -->
+    <div class="modal-backdrop" id="modalBackdrop">
+      <div class="modal-card">
+        <span class="modal-tag" id="modalTag">EVENTO</span>
+        <h2 id="modalTitle">Título</h2>
+        <p id="modalDesc">Descrição</p>
+        <div class="modal-actions" id="modalActions"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    // Integração opcional com mapa-audio.js (quando gerado pelo subagente de áudio)
+    let audioApi = null;
+    let soundEnabled = true;
+
+    async function tryLoadAudio() {
+      try {
+        audioApi = await import('./mapa-audio.js');
+      } catch {
+        audioApi = null;
+      }
+    }
+    tryLoadAudio();
+
+    const sfx = {
+      click: () => soundEnabled && audioApi?.playStickerClick?.(),
+      enter: (t) => soundEnabled && audioApi?.playNodeEnter?.(t),
+      buff: () => soundEnabled && audioApi?.playBuff?.(),
+      nerf: () => soundEnabled && audioApi?.playNerf?.(),
+      biome: (b) => soundEnabled && audioApi?.setBiomeAmbience?.(b),
+    };
+
+    const BIOMES = {
+      campfire: { name: 'Acampamento do Brejo', sub: 'PONTO INICIAL', targetBattles: 0 },
+      clareira: { name: 'Clareira das Listras', sub: 'MUNDO 1 · 4–6 BATALHAS', targetBattles: 5 },
+      brejo: { name: 'Brejo Fundo', sub: 'MUNDO 2 · 4–6 BATALHAS', targetBattles: 5 },
+      beco: { name: 'Beco do Barril Furado', sub: 'MUNDO 3 · 4–6 BATALHAS', targetBattles: 5 },
+      casa: { name: 'Casa do Dono', sub: 'MUNDO 4 · DESTINO FINAL', targetBattles: 5 },
+    };
+
+    // Ponto 0 (Campfire) + 10 Nós pelos 4 Mundos
+    const NODES = [
+      { id: 0, x: 145, y: 420, biome: 'campfire', type: 'campfire', label: 'Fogueira', next: [1], tilt: -2 },
+      // Mundo 1: Clareira das Listras
+      { id: 1, x: 255, y: 365, biome: 'clareira', type: 'battle', label: 'Batalha 1', battles: 2, next: [2, 3], tilt: 3 },
+      { id: 2, x: 350, y: 270, biome: 'clareira', type: 'event', label: 'Evento ?', next: [4], tilt: -4 },
+      { id: 3, x: 365, y: 485, biome: 'clareira', type: 'battle', label: 'Batalha 2', battles: 3, next: [4], tilt: 2 },
+      // Mundo 2: Brejo Fundo
+      { id: 4, x: 485, y: 385, biome: 'brejo', type: 'item', label: 'Sucata', next: [5], tilt: -3 },
+      { id: 5, x: 595, y: 295, biome: 'brejo', type: 'event', label: 'Evento ?', next: [6], tilt: 4 },
+      { id: 6, x: 645, y: 475, biome: 'brejo', type: 'boss', label: 'Rosnaldo', battles: 5, next: [7], tilt: -2 },
+      // Mundo 3: Beco do Barril Furado
+      { id: 7, x: 790, y: 390, biome: 'beco', type: 'battle', label: 'Beco', battles: 3, next: [8, 9], tilt: 3 },
+      { id: 8, x: 910, y: 275, biome: 'beco', type: 'item', label: 'Baú', next: [10], tilt: -4 },
+      { id: 9, x: 925, y: 495, biome: 'beco', type: 'boss', label: 'Gangue', battles: 2, next: [10], tilt: 2 },
+      // Mundo 4: Casa do Dono
+      { id: 10, x: 1125, y: 375, biome: 'casa', type: 'boss', label: 'Casa do Dono', battles: 5, next: [], tilt: -1.5 },
+    ];
+
+    const EVENTS = [
+      {
+        title: 'Poça de Lama Brilhante',
+        desc: 'Um brilho esverdeado borbulha na trilha. Os bichinhos encaram a poça desconfiados.',
+        choices: [
+          {
+            label: 'Beber um gole (+4 HP em todos, mas -1 Movimento no próximo nó)',
+            run: () => {
+              state.party.forEach(a => { a.hp = Math.min(a.maxHp, a.hp + 4); a.mods.push({ text: '-1 Mov', kind: 'nerf' }); });
+              sfx.nerf();
+            }
+          },
+          {
+            label: 'Molhar as patas (+1 Dano até o fim da run)',
+            run: () => {
+              state.party.forEach(a => a.mods.push({ text: '+1 Dano', kind: 'buff' }));
+              sfx.buff();
+            }
+          },
+          { label: 'Dar a volta com cuidado (nada acontece)', run: () => sfx.click() }
+        ]
+      },
+      {
+        title: 'Barraca do Rato Mascarado',
+        desc: 'Um vulto oferece uma bugiganga enferrujada em troca de um pouco de fôlego.',
+        choices: [
+          {
+            label: 'Trocar 3 HP de cada aliado por +1 Suprimento e +1 Alcance',
+            run: () => {
+              state.supplies += 1;
+              state.party.forEach(a => { a.hp = Math.max(1, a.hp - 3); a.mods.push({ text: '+1 Alcance', kind: 'buff' }); });
+              sfx.buff();
+            }
+          },
+          {
+            label: 'Recusar e seguir (sem risco)',
+            run: () => sfx.click()
+          }
+        ]
+      }
+    ];
+
+    const initialParty = () => [
+      { id: 'farrapo', name: 'Farrapo', role: 'Coelho', hp: 22, maxHp: 22, mods: [] },
+      { id: 'fusivel', name: 'Fusível', role: 'Sapo', hp: 18, maxHp: 18, mods: [] },
+      { id: 'graxinin', name: 'Graxinin', role: 'Guaxinim', hp: 20, maxHp: 20, mods: [{ text: 'Lata', kind: 'buff' }] },
+    ];
+
+    let state = {};
+
+    function resetRun() {
+      state = {
+        currentId: 0,
+        visited: new Set([0]),
+        supplies: 3,
+        battlesByBiome: { campfire: 0, clareira: 0, brejo: 0, beco: 0, casa: 0 },
+        party: initialParty(),
+      };
+      render();
+    }
+
+    // Ícones SVG estilo adesivo (borda branca grossa + traço preto cartoon)
+    function stickerSvg(type, done) {
+      if (done) {
+        return `<svg width="50" height="52" viewBox="0 0 50 52">
+          <g stroke-linejoin="round" stroke-linecap="round">
+            <path d="M10 10 L40 8 L38 42 L11 44 Z" fill="#f7f3e8" stroke="#fff" stroke-width="8"/>
+            <path d="M10 10 L40 8 L38 42 L11 44 Z" fill="#f7f3e8" stroke="#1b1815" stroke-width="3.2"/>
+            <path d="M16 26 L23 33 L35 18" fill="none" stroke="#1b1815" stroke-width="4"/>
+          </g>
+        </svg>`;
+      }
+      if (type === 'campfire') {
+        return `<svg width="56" height="56" viewBox="0 0 56 56">
+          <g stroke-linejoin="round" stroke-linecap="round">
+            <path d="M28 8 C36 18 40 24 36 34 L44 39 L41 44 L15 44 L12 39 L20 34 C16 24 20 18 28 8 Z" fill="#fff" stroke="#fff" stroke-width="7"/>
+            <path d="M14 40 L42 36 M14 36 L42 40" stroke="#7a4e2d" stroke-width="5"/>
+            <path d="M14 40 L42 36 M14 36 L42 40" stroke="#1b1815" stroke-width="2.2"/>
+            <path d="M28 10 C35 19 37 28 31 35 L25 35 C19 28 21 19 28 10 Z" fill="#ee8d32" stroke="#1b1815" stroke-width="3"/>
+            <path d="M28 19 C31 24 31 30 28 34 C25 30 25 24 28 19 Z" fill="#ffe169"/>
+          </g>
+        </svg>`;
+      }
+      if (type === 'event') {
+        return `<svg width="48" height="52" viewBox="0 0 48 52">
+          <g stroke-linejoin="round" stroke-linecap="round">
+            <path d="M10 8 L39 10 L36 42 L9 40 Z" fill="#ebe4d5" stroke="#fff" stroke-width="8"/>
+            <path d="M10 8 L39 10 L36 42 L9 40 Z" fill="#ebe4d5" stroke="#1b1815" stroke-width="3.2"/>
+            <text x="24" y="33" text-anchor="middle" font-size="25" font-weight="900" fill="#1b1815">?</text>
+          </g>
+        </svg>`;
+      }
+      if (type === 'item') {
+        return `<svg width="54" height="50" viewBox="0 0 54 50">
+          <g stroke-linejoin="round" stroke-linecap="round">
+            <path d="M10 18 L22 10 L44 12 L44 38 L10 38 Z" fill="#9c734b" stroke="#fff" stroke-width="8"/>
+            <path d="M10 18 L22 10 L44 12 L44 38 L10 38 Z" fill="#9c734b" stroke="#1b1815" stroke-width="3.2"/>
+            <path d="M10 22 H44 M24 22 V30 H30 V22" fill="#e2b84a" stroke="#1b1815" stroke-width="2.8"/>
+          </g>
+        </svg>`;
+      }
+      const isBoss = type === 'boss';
+      const fill = isBoss ? '#9c4c47' : '#9b968e';
+      return `<svg width="52" height="52" viewBox="0 0 52 52">
+        <g stroke-linejoin="round" stroke-linecap="round">
+          <path d="M12 24 C12 12 40 12 40 24 C40 31 35 34 34 40 H18 C17 34 12 31 12 24 Z" fill="${fill}" stroke="#fff" stroke-width="8"/>
+          <path d="M12 24 C12 12 40 12 40 24 C40 31 35 34 34 40 H18 C17 34 12 31 12 24 Z" fill="${fill}" stroke="#1b1815" stroke-width="3.2"/>
+          <circle cx="20" cy="24" r="3.4" fill="#1b1815"/>
+          <circle cx="32" cy="24" r="3.4" fill="#1b1815"/>
+          <path d="M22 35 V40 M26 35 V40 M30 35 V40" stroke="#1b1815" stroke-width="2.4"/>
+        </g>
+      </svg>`;
+    }
+
+    function renderPaths() {
+      const layer = document.getElementById('pathsLayer');
+      layer.innerHTML = '';
+      for (const node of NODES) {
+        for (const nextId of node.next) {
+          const target = NODES.find(n => n.id === nextId);
+          const mx = (node.x + target.x) / 2;
+          const my = (node.y + target.y) / 2 + (node.id % 2 === 0 ? -18 : 18);
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('d', `M ${node.x} ${node.y} Q ${mx} ${my} ${target.x} ${target.y}`);
+          path.setAttribute('fill', 'none');
+          const traversed = state.visited.has(node.id) && state.visited.has(target.id);
+          path.setAttribute('stroke', traversed ? '#1b1815' : '#6c6256');
+          path.setAttribute('stroke-width', traversed ? '5' : '4');
+          path.setAttribute('stroke-dasharray', '7 11');
+          path.setAttribute('stroke-linecap', 'round');
+          path.setAttribute('opacity', traversed ? '0.85' : '0.55');
+          layer.appendChild(path);
+        }
+      }
+    }
+
+    function renderNodes() {
+      const container = document.getElementById('nodesLayer');
+      container.innerHTML = '';
+      const current = NODES.find(n => n.id === state.currentId);
+      const reachable = new Set(current.next);
+
+      for (const node of NODES) {
+        const btn = document.createElement('button');
+        const isDone = state.visited.has(node.id) && node.id !== state.currentId;
+        const isAvail = reachable.has(node.id);
+        const isCurrent = node.id === state.currentId;
+
+        btn.className = 'node-btn';
+        if (isAvail) btn.classList.add('available');
+        else if (!isCurrent && !isDone) btn.classList.add('locked');
+
+        btn.style.left = `${(node.x / 1280) * 100}%`;
+        btn.style.top = `${(node.y / 720) * 100}%`;
+        btn.style.setProperty('--tilt', `${node.tilt}deg`);
+        btn.innerHTML = stickerSvg(node.type, isDone);
+
+        if (node.type === 'boss' || node.id === 0) {
+          const rib = document.createElement('div');
+          rib.className = `node-ribbon ${node.type === 'boss' ? 'boss' : ''}`;
+          rib.textContent = node.label.toUpperCase();
+          btn.appendChild(rib);
+        }
+
+        btn.onclick = () => {
+          if (!isAvail) return;
+          sfx.click();
+          enterNode(node);
+        };
+        container.appendChild(btn);
+      }
+
+      const token = document.getElementById('partyToken');
+      token.style.left = `${(current.x / 1280) * 100}%`;
+      token.style.top = `${(current.y / 720) * 100}%`;
+    }
+
+    function renderHud() {
+      const current = NODES.find(n => n.id === state.currentId);
+      const biome = BIOMES[current.biome];
+      document.getElementById('biomeSub').textContent = biome.sub;
+      document.getElementById('biomeTitle').textContent = biome.name;
+      document.getElementById('suppliesCount').textContent = state.supplies;
+      document.getElementById('biomeBattles').textContent = `${state.battlesByBiome[current.biome]} / ${biome.targetBattles}`;
+
+      const hud = document.getElementById('partyHud');
+      hud.innerHTML = '';
+      for (const ally of state.party) {
+        const card = document.createElement('div');
+        card.className = 'ally-card';
+        const pct = Math.max(0, Math.round((ally.hp / ally.maxHp) * 100));
+        const modsHtml = ally.mods.map(m => `<span class="mod-tag ${m.kind}">${m.text}</span>`).join('');
+        card.innerHTML = `
+          <div class="ally-head"><span>${ally.name}</span><span class="ally-badge">${ally.hp}/${ally.maxHp}</span></div>
+          <div class="hp-track"><div class="hp-fill" style="width:${pct}%"></div></div>
+          <div class="ally-mods">${modsHtml || '<span class="mod-tag">Sem efeitos</span>'}</div>
+        `;
+        hud.appendChild(card);
+      }
+    }
+
+    function openModal(tag, title, desc, choices) {
+      document.getElementById('modalTag').textContent = tag;
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalDesc').textContent = desc;
+      const actions = document.getElementById('modalActions');
+      actions.innerHTML = '';
+      for (const c of choices) {
+        const b = document.createElement('button');
+        b.className = 'choice-btn';
+        b.textContent = c.label;
+        b.onclick = () => {
+          c.run();
+          document.getElementById('modalBackdrop').classList.remove('open');
+          render();
+        };
+        actions.appendChild(b);
+      }
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function enterNode(node) {
+      state.currentId = node.id;
+      state.visited.add(node.id);
+      sfx.enter(node.type);
+      sfx.biome(node.biome);
+
+      if (node.type === 'event') {
+        const ev = EVENTS[Math.floor(Math.random() * EVENTS.length)];
+        openModal('EVENTO ALEATÓRIO', ev.title, ev.desc, ev.choices);
+      } else if (node.type === 'item') {
+        openModal('ACHADO DO BREJO', 'Caixote Abandonado', 'Espaço reservado para aquisição futura de itens/relíquias.', [
+          {
+            label: 'Pegar Amuleto de Lata (+2 HP Máx em todos)',
+            run: () => {
+              state.party.forEach(a => { a.maxHp += 2; a.hp += 2; a.mods.push({ text: 'Amuleto', kind: 'buff' }); });
+              sfx.buff();
+            }
+          }
+        ]);
+      } else if (node.type === 'battle' || node.type === 'boss') {
+        const count = node.battles || 2;
+        openModal(
+          node.type === 'boss' ? 'CHEFE DO BIOMA' : 'COMBATE',
+          `${node.label} — ${BIOMES[node.biome].name}`,
+          `Neste nó entram ${count} batalha(s) em sequência (mantendo a meta de 4 a 6 batalhas no bioma).`,
+          [
+            {
+              label: `Simular vitória nas ${count} batalhas`,
+              run: () => {
+                state.battlesByBiome[node.biome] += count;
+                sfx.buff();
+              }
+            }
+          ]
+        );
+      }
+      render();
+    }
+
+    function render() {
+      renderPaths();
+      renderNodes();
+      renderHud();
+    }
+
+    document.getElementById('resetBtn').onclick = () => {
+      sfx.click();
+      resetRun();
+    };
+
+    document.getElementById('soundBtn').onclick = () => {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundBtn').textContent = soundEnabled ? '🔊 Som: ON' : '🔇 Som: OFF';
+      if (!soundEnabled) audioApi?.stopAmbience?.();
+      else {
+        const cur = NODES.find(n => n.id === state.currentId);
+        sfx.biome(cur.biome);
+      }
+    };
+
+    resetRun();
+  </script>
+</body>
+</html>

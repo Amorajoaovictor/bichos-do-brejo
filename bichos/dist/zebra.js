@@ -48,8 +48,8 @@ export async function createZebras(scene,camera,tiles,viewport){
       }else if(!rig.actionActive)rig.showActionFrame(rig.moving?'walk':'idle',rig.moving?(time%ZEBRA_DURATIONS.walk)/ZEBRA_DURATIONS.walk:((time+rig.phase)%ZEBRA_DURATIONS.idle)/ZEBRA_DURATIONS.idle);
       plane.renderOrder=1000000+Math.round((root.position.z*.88+root.position.x*.47)*100)*1000;
       floor.position.set(root.position.x,.029,root.position.z);shadow.position.set(root.position.x,.025,root.position.z);
-      projected.copy(root.position).project(camera);label.hidden=!root.visible;
-      label.style.left=`${(projected.x*.5+.5)*viewport.clientWidth}px`;label.style.top=`${(-projected.y*.5+.5)*viewport.clientHeight+9}px`;
+      projected.copy(root.position);projected.y+=1.38;projected.project(camera);label.hidden=!root.visible;
+      label.style.left=`${(projected.x*.5+.5)*viewport.clientWidth}px`;label.style.top=`${(-projected.y*.5+.5)*viewport.clientHeight-2}px`;
     };
     rig.showActionFrame('idle',0);return rig;
   });

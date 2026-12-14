@@ -1,0 +1,33 @@
+{
+    "poses":  [
+                  "idle-a",
+                  "idle-twitch",
+                  "walk-a",
+                  "walk-b",
+                  "zap-windup",
+                  "zap-release",
+                  "hit",
+                  "death",
+                  "bite-windup",
+                  "bite-lunge",
+                  "buff-raise",
+                  "bomb-throw"
+              ],
+    "provisionalNotes":  [
+                             "down e right têm 12 quadros distintos baseados no concept Opção B aprovado.",
+                             "left usa quadros estritos à esquerda sem espelhamento; poses complementares de left e up reaproveitam quadros da própria vista enquanto a cota de geração de imagens (429) reinicia."
+                         ],
+    "format":  "PNG transparente, 512 × 512",
+    "views":  [
+                  "down",
+                  "right",
+                  "left",
+                  "up"
+              ],
+    "posesPerView":  12,
+    "frames":  48,
+    "generator":  ".openai/build-fusivel-png.ps1",
+    "groundY":  480,
+    "frameSize":  512,
+    "character":  "Fusível Eletricista"
+}

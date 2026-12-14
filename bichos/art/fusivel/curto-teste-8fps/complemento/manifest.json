@@ -1,0 +1,15 @@
+{
+  "character": "Fusível Eletricista (Novo Design)",
+  "action": "complemento",
+  "title": "complemento",
+  "fps": 8,
+  "durationSeconds": 0.75,
+  "framesPerView": 6,
+  "totalFrames": 6,
+  "views": [
+    "down"
+  ],
+  "frameSize": 512,
+  "groundY": 480,
+  "generator": ".openai/build-fusivel-sheet.mjs"
+}

@@ -12,7 +12,7 @@ export const bossDefinition={
   parts:[],
 };
 
-export function createBoss(scene,camera,vectorPart,setRigOrder,renderer){
+export function createBoss(scene,camera,vectorPart,setRigOrder,renderer,viewport){
   const def=bossDefinition,cells=footprintCells(def.anchor,def.footprint.width,def.footprint.height);
   const occupied=new Set(cells.map(cellKey));
   const center={x:(def.anchor.col+.5-(COLS-1)/2)*TILE_SIZE,z:(def.anchor.row+.5-(ROWS-1)/2)*TILE_SIZE};
@@ -41,6 +41,10 @@ export function createBoss(scene,camera,vectorPart,setRigOrder,renderer){
     floor.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(p.map(v=>new THREE.Vector3(...v))),new THREE.LineBasicMaterial({color:'#986c5e',transparent:true,opacity:.32})));
   }
   const shadow=new THREE.Mesh(new THREE.CircleGeometry(1,48),new THREE.MeshBasicMaterial({color:'#3d4938',opacity:.19,transparent:true,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.scale.set(.94,.64,1);shadow.position.set(center.x,.032,center.z);scene.add(shadow);
+  const labelsEl=document.getElementById('labels'),viewEl=viewport??document.getElementById('viewport');
+  const label=labelsEl?document.createElement('div'):null;
+  if(label){label.className='creature-label enemy-label boss-label';label.textContent=def.name;labelsEl.append(label);}
+  const projected=new THREE.Vector3();
   let focused=false;
   function focus(value){focused=value;border.material.color.set(value?'#e0bc87':'#986c5e');floorMaterials.forEach(m=>m.opacity=value?.24:.13);}
   function update(time,dt=0){
@@ -50,8 +54,14 @@ export function createBoss(scene,camera,vectorPart,setRigOrder,renderer){
     else if(rig.bleedTick)rig.showActionFrame('bleed',Math.min(1,rig.bleedTick.elapsed/rig.bleedTick.duration));
     else if(!rig.actionActive&&!rig.showActionFrame('idle',(time%1.92)/1.92))rig.prepareActionFrames('idle',rig.direction).catch(console.error);
     if(focused)floorMaterials.forEach(m=>m.opacity=.21+Math.sin(time*2)*.035);
+    if(label&&viewEl){
+      projected.copy(root.position);projected.y+=2.35;projected.project(camera);
+      label.hidden=!root.visible;
+      label.style.left=`${(projected.x*.5+.5)*viewEl.clientWidth}px`;
+      label.style.top=`${(-projected.y*.5+.5)*viewEl.clientHeight-2}px`;
+    }
   }
-  const rig={definition:def,root,art,parts,hit,cells,occupied,center,shadow,floor,focus,update};
+  const rig={definition:def,root,art,parts,hit,cells,occupied,center,shadow,floor,label,focus,update};
   bindRig(rig,def.id);installViews(rig,vectorPart);setRigOrder(rig);
   const frameCache=new Map(),pendingFrames=new Map();
   let activeKey=null;

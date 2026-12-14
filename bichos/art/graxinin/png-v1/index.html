@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Graxinin · sprites PNG</title>
+<style>
+body{margin:0;background:#252d28;color:#e9e1c9;font:15px system-ui;min-height:100vh;display:grid;place-items:center}main{width:min(960px,100%);padding:24px;box-sizing:border-box}h1{font:32px Georgia;margin:0 0 8px}.controls{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}.controls label{display:grid;gap:5px;font-size:12px}.controls select,.controls button,.controls input{background:#39443b;color:#f2e8d0;border:1px solid #79816e;padding:8px;border-radius:5px}.controls input{padding:0}.stage{background:radial-gradient(ellipse at 50% 80%,#53604c,#27332b 65%);min-height:450px;display:grid;place-items:center;border:2px solid #72816d;border-radius:12px}.stage img{width:min(440px,90vw);height:min(440px,90vw);object-fit:contain;image-rendering:auto}.foot{display:flex;justify-content:space-between;gap:10px;color:#c4c5ac;font-size:12px;margin-top:10px}a{color:#e7c786}
+</style><main><h1>Graxinin · PNG</h1><p>Quatro vistas, coleta e combate. Pause e arraste o quadro para conferir cada pose.</p><div class="controls">
+<label>Vista<select id="view"><option value="down">Frente</option><option value="right">Direita</option><option value="left">Esquerda</option><option value="up">Costas</option></select></label>
+<label>Ação<select id="action"><option value="idle">Repouso</option><option value="walk">Caminhada</option><option value="raccoon">Arremesso</option><option value="bottle">Garrafada</option><option value="pickup">Coleta</option><option value="hit">Dano</option><option value="death">Derrota</option></select></label>
+<label>Na mão<select id="carried"><option value="can">Lata</option><option value="rock">Pedra</option><option value="empty">Vazio</option></select></label>
+<label>Velocidade<select id="speed"><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option></select></label>
+<button id="pause" type="button">Pausar</button><label>Quadro<input id="frame" type="range" min="0" max="1000" value="0"></label>
+</div><div class="stage"><img id="sprite" alt="Sprite de Graxinin"></div><div class="foot"><span id="status"></span><a href="/">Voltar ao jogo</a></div></main>
+<script type="module">
+import {graxininFrame,graxininFrameURL} from '/graxinin-png-frames.js';
+const $=id=>document.getElementById(id),duration={idle:2.4,walk:.62,raccoon:1.2,bottle:1.2,pickup:.85,hit:.52,death:1.15};
+let elapsed=0,paused=false,last=performance.now();
+function draw(){const kind=$('action').value,view=$('view').value,carried=$('carried').value==='empty'?null:$('carried').value,p=kind==='death'?Math.min(1,elapsed/duration[kind]):elapsed%duration[kind]/duration[kind],frame=graxininFrame(kind,p,carried);$('sprite').src=graxininFrameURL(view,frame);$('sprite').alt=`Graxinin ${view}, ${kind}, quadro ${frame}`;$('status').textContent=`${view} · ${kind} · pose ${frame} de 11 · ${p.toFixed(2)}`;$('frame').value=Math.round(p*1000);}
+function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!paused)elapsed+=dt*Number($('speed').value);draw();requestAnimationFrame(tick);}requestAnimationFrame(tick);
+for(const id of ['view','action','carried'])$(id).addEventListener('change',()=>{if(id==='action'&&$('action').value==='pickup')$('carried').value='rock';elapsed=0;draw()});
+$('pause').addEventListener('click',()=>{paused=!paused;$('pause').textContent=paused?'Retomar':'Pausar'});
+$('frame').addEventListener('input',()=>{paused=true;$('pause').textContent='Retomar';elapsed=Number($('frame').value)/1000*duration[$('action').value];draw()});
+</script></html>

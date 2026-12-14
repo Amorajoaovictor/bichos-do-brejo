@@ -6,11 +6,12 @@ import { footprintCells,cellKey } from '../dist/grid.js';
 function encounter(props=[]){
   const blocked=new Set(['2,2','5,1','1,4']);
   const tiles=Array.from({length:63},(_,i)=>({col:i%9,row:Math.floor(i/9),blocked:blocked.has(`${i%9},${Math.floor(i/9)}`)}));
-  return new Combat({tiles,props,heroes:[{id:'rabbit',name:'Farrapo',maxHp:18,cell:{col:5,row:4}},{id:'rat',name:'Fusível',maxHp:14,cell:{col:6,row:4}},{id:'raccoon',name:'Graxinin',maxHp:24,cell:{col:6,row:5}}],boss:{id:'boss',name:'Rosnaldo',maxHp:120,cells:footprintCells({col:3,row:2},2,2)}});
+  return new Combat({tiles,props,unlockedRatSkills:['curto'],heroes:[{id:'rabbit',name:'Farrapo',maxHp:18,cell:{col:5,row:4}},{id:'rat',name:'Fusível',maxHp:14,cell:{col:6,row:4}},{id:'raccoon',name:'Graxinin',maxHp:24,cell:{col:6,row:5}}],boss:{id:'boss',name:'Rosnaldo',maxHp:120,cells:footprintCells({col:3,row:2},2,2)}});
 }
 
 test('mana belongs to each hero, regenerates only on their turn and respects its cap',()=>{
   const c=encounter();assert.ok(c.heroes.every(h=>h.mana===10));
+  c.current.cell={col:5,row:4};
   c.attack(true);assert.equal(c.current.mana,5);assert.equal(c.attacksRemaining,1);
   c.advance();assert.equal(c.heroes[1].mana,5);c.advance();c.advance();assert.equal(c.heroes[1].mana,5);
   c.advance();assert.equal(c.current.mana,8);
@@ -51,15 +52,17 @@ test('specials reject invalid turns, mana and range without spending resources',
 });
 
 test('bleeding ticks only at the target turn, lasts three turns and refreshes without stacking',()=>{
-  const c=encounter();c.attack(true);assert.equal(c.boss.hp,116);assert.equal(c.boss.bleeding.turns,3);
-  c.attack(true);assert.equal(c.boss.hp,112);assert.equal(c.boss.bleeding.damage,3);assert.equal(c.boss.bleeding.turns,3);
-  c.advance();assert.equal(c.boss.hp,112);c.advance();assert.equal(c.boss.hp,109);assert.equal(c.boss.bleeding.turns,2);assert.equal(c.turnResult.skill,'Sangramento');
-  for(let i=0;i<8;i++)c.advance();assert.equal(c.boss.hp,103);assert.equal(c.boss.bleeding,null);
-  for(let i=0;i<4;i++)c.advance();assert.equal(c.boss.hp,103);
+  const c=encounter();c.advance();c.advance();c.advance();
+  c.current.cell={col:6,row:4};c.attack(true);assert.equal(c.boss.hp,108);assert.equal(c.boss.bleeding.turns,3);
+  c.current.mana=10;c.attack(true);assert.equal(c.boss.hp,96);assert.equal(c.boss.bleeding.damage,3);assert.equal(c.boss.bleeding.turns,3);
+  c.advance();c.advance();c.advance();assert.equal(c.boss.hp,93);assert.equal(c.boss.bleeding.turns,2);assert.equal(c.turnResult.skill,'Sangramento');
+  for(let i=0;i<8;i++)c.advance();assert.equal(c.boss.hp,87);assert.equal(c.boss.bleeding,null);
+  for(let i=0;i<4;i++)c.advance();assert.equal(c.boss.hp,87);
 });
 
 test('bleeding can win the battle before the boss attacks, and reset clears all effects',()=>{
-  const c=encounter();c.boss.hp=6;c.attack(true);c.advance();c.advance();
+  const c=encounter();c.advance();c.advance();c.advance();
+  c.current.cell={col:6,row:4};c.boss.hp=15;c.attack(true);c.advance();c.advance();c.advance();
   assert.equal(c.boss.hp,0);assert.equal(c.status,'victory');assert.equal(c.enemyAttack().ok,false);
   c.reset();assert.equal(c.boss.bleeding,null);assert.equal(c.turnResult,null);assert.equal(c.status,'playing');
 });
@@ -77,10 +80,10 @@ test('Graxinin bottle and mutation bonuses use special damage and range',()=>{
 test('Graxinin basic can does not bleed; bottle applies and refreshes shared bleeding without stacking',()=>{
   const c=encounter();c.advance();c.advance();c.advance();c.current.cell={col:6,row:4};
   assert.equal(c.current.name,'Graxinin');assert.equal(c.current.skill,'Arremessar objeto');assert.equal(c.current.special,'Garrafada');
-  c.attack();assert.equal(c.boss.hp,112);assert.equal(c.boss.bleeding,null);assert.equal(c.current.mana,10);
-  c.attack(true);assert.equal(c.boss.hp,100);assert.equal(c.current.mana,4);assert.equal(c.attacksRemaining,0);
+  c.attack();assert.equal(c.boss.hp,104);assert.equal(c.boss.bleeding,null);assert.equal(c.current.mana,10);
+  c.attack(true);assert.equal(c.boss.hp,92);assert.equal(c.current.mana,4);assert.equal(c.attacksRemaining,0);
   assert.deepEqual(c.boss.bleeding,{damage:3,turns:3,source:'raccoon'});
-  c.advance();c.advance();c.advance();assert.equal(c.current.team,'enemy');assert.equal(c.boss.hp,97);assert.equal(c.boss.bleeding.turns,2);
+  c.advance();c.advance();c.advance();assert.equal(c.current.team,'enemy');assert.equal(c.boss.hp,89);assert.equal(c.boss.bleeding.turns,2);
   c.advance();c.current.mana=10;c.attack(true);assert.equal(c.boss.bleeding.turns,3);assert.equal(c.boss.bleeding.damage,3);
   c.reset();assert.equal(c.boss.bleeding,null);assert.equal(c.heroes[2].mana,10);
 });
@@ -89,8 +92,9 @@ test('initiative advances through both teams and wraps into a new round',()=>{
   c.advance();assert.equal(c.current.id,'rabbit');c.advance();assert.equal(c.current.id,'boss');assert.equal(c.playerTurn,false);c.advance();assert.equal(c.current.id,'raccoon');c.advance();assert.equal(c.current.id,'rat');assert.equal(c.round,2);assert.equal(c.attacksRemaining,1);
 });
 test('one attack cannot spend movement or be repeated by default',()=>{
-  const c=encounter();assert.equal(c.attack().ok,true);assert.equal(c.boss.hp,113);assert.equal(c.attacksRemaining,0);assert.equal(c.movesRemaining,1);
-  assert.equal(c.attack().ok,false);assert.equal(c.boss.hp,113);
+  const c=encounter();c.current.cell={col:5,row:4};
+  assert.equal(c.attack().ok,true);assert.equal(c.boss.hp,114);assert.equal(c.attacksRemaining,0);assert.equal(c.movesRemaining,1);
+  assert.equal(c.attack().ok,false);assert.equal(c.boss.hp,114);
   assert.equal(c.move({col:5,row:3}).ok,true);assert.equal(c.movesRemaining,0);assert.equal(c.attack().ok,false);
 });
 test('moving spends only movement, rejects long routes and avoids four boss cells',()=>{
@@ -115,7 +119,7 @@ test('roar can damage multiple targets and defeated units leave the queue',()=>{
   c.advance();c.advance();assert.equal(c.current.id,'rat');c.advance();assert.equal(c.current.id,'boss');
 });
 test('victory and defeat lock actions and restart resets health, cells and mutations',()=>{
-  const c=encounter();c.boss.hp=7;c.attack();assert.equal(c.status,'victory');assert.equal(c.advance(),false);assert.equal(c.attack().ok,false);
+  const c=encounter();c.current.cell={col:5,row:4};c.boss.hp=6;c.attack();assert.equal(c.status,'victory');assert.equal(c.advance(),false);assert.equal(c.attack().ok,false);
   c.reset();assert.equal(c.status,'playing');assert.equal(c.boss.hp,120);assert.equal(c.current.id,'rat');c.current.mutations.add('horn');c.current.cell={col:0,row:0};c.heroes.forEach(h=>h.hp=1);c.advance();c.advance();
   c.heroes.forEach(h=>h.cell={col:6,row:3});c.enemyAttack();assert.equal(c.status,'defeat');assert.equal(c.advance(),false);c.reset();assert.equal(c.heroes[1].mutations.size,0);assert.deepEqual(c.heroes[1].cell,{col:6,row:4});assert.equal(c.heroes[1].hp,14);
 });
@@ -139,15 +143,16 @@ test('a complete encounter can be won using movement, attacks, scavenged objects
 
 
 test('specials remain available after attack and movement, repeated until mana is exhausted',()=>{
-  const c=encounter();assert.equal(c.attack().ok,true);assert.equal(c.move({col:5,row:3}).ok,true);
+  const c=encounter();c.current.cell={col:5,row:4};
+  assert.equal(c.attack().ok,true);assert.equal(c.move({col:5,row:3}).ok,true);
   assert.equal(c.attacksRemaining,0);assert.equal(c.movesRemaining,0);assert.equal(c.current.id,'rat');
-  assert.equal(c.attack(true).ok,true);assert.equal(c.attack(true).ok,true);assert.equal(c.current.mana,0);assert.equal(c.boss.hp,105);
+  assert.equal(c.attack(true).ok,true);assert.equal(c.attack(true).ok,true);assert.equal(c.current.mana,0);assert.equal(c.boss.hp,102);
   assert.equal(c.attack(true).ok,false);assert.equal(c.attacksRemaining,0);assert.equal(c.movesRemaining,0);
   c.advance();assert.equal(c.attacksRemaining,1);assert.equal(c.movesRemaining,1);
 });
 
 test('per-character allowances support two attacks or two movements and reset each turn',()=>{
-  const c=encounter();c.current.attacksPerTurn=2;c.current.movesPerTurn=2;c.resetTurnResources();
+  const c=encounter();c.current.cell={col:5,row:4};c.current.attacksPerTurn=2;c.current.movesPerTurn=2;c.resetTurnResources();
   assert.equal(c.attack().ok,true);assert.equal(c.attack().ok,true);assert.equal(c.attack().ok,false);
   assert.equal(c.move({col:5,row:3}).ok,true);assert.equal(c.move({col:6,row:3}).ok,true);assert.equal(c.move({col:6,row:2}).ok,false);
   assert.equal(c.attack(true).ok,true);assert.equal(c.attacksRemaining,0);assert.equal(c.movesRemaining,0);

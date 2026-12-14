@@ -1,0 +1,559 @@
+{
+  "character": "Gole Seco",
+  "format": "PNG transparente, 512 × 512",
+  "integrated": true,
+  "views": [
+    "right",
+    "left",
+    "down",
+    "up"
+  ],
+  "actions": {
+    "acoes": {
+      "sheet": "pranchas/acoes.png",
+      "columns": 8,
+      "rows": 4,
+      "frames": [
+        {
+          "view": "right",
+          "frame": 0,
+          "file": "quadros/acoes/right-0.png",
+          "width": 242,
+          "height": 284,
+          "left": 137,
+          "top": 157
+        },
+        {
+          "view": "right",
+          "frame": 1,
+          "file": "quadros/acoes/right-1.png",
+          "width": 239,
+          "height": 284,
+          "left": 139,
+          "top": 157
+        },
+        {
+          "view": "right",
+          "frame": 2,
+          "file": "quadros/acoes/right-2.png",
+          "width": 238,
+          "height": 274,
+          "left": 129,
+          "top": 165
+        },
+        {
+          "view": "right",
+          "frame": 3,
+          "file": "quadros/acoes/right-3.png",
+          "width": 246,
+          "height": 272,
+          "left": 124,
+          "top": 170
+        },
+        {
+          "view": "right",
+          "frame": 4,
+          "file": "quadros/acoes/right-4.png",
+          "width": 251,
+          "height": 283,
+          "left": 129,
+          "top": 158
+        },
+        {
+          "view": "right",
+          "frame": 5,
+          "file": "quadros/acoes/right-5.png",
+          "width": 339,
+          "height": 270,
+          "left": 70,
+          "top": 167
+        },
+        {
+          "view": "right",
+          "frame": 6,
+          "file": "quadros/acoes/right-6.png",
+          "width": 246,
+          "height": 279,
+          "left": 125,
+          "top": 161
+        },
+        {
+          "view": "right",
+          "frame": 7,
+          "file": "quadros/acoes/right-7.png",
+          "width": 304,
+          "height": 167,
+          "left": 107,
+          "top": 276
+        },
+        {
+          "view": "left",
+          "frame": 0,
+          "file": "quadros/acoes/left-0.png",
+          "width": 245,
+          "height": 279,
+          "left": 140,
+          "top": 156
+        },
+        {
+          "view": "left",
+          "frame": 1,
+          "file": "quadros/acoes/left-1.png",
+          "width": 242,
+          "height": 279,
+          "left": 142,
+          "top": 156
+        },
+        {
+          "view": "left",
+          "frame": 2,
+          "file": "quadros/acoes/left-2.png",
+          "width": 241,
+          "height": 273,
+          "left": 138,
+          "top": 158
+        },
+        {
+          "view": "left",
+          "frame": 3,
+          "file": "quadros/acoes/left-3.png",
+          "width": 249,
+          "height": 262,
+          "left": 130,
+          "top": 171
+        },
+        {
+          "view": "left",
+          "frame": 4,
+          "file": "quadros/acoes/left-4.png",
+          "width": 238,
+          "height": 277,
+          "left": 119,
+          "top": 156
+        },
+        {
+          "view": "left",
+          "frame": 5,
+          "file": "quadros/acoes/left-5.png",
+          "width": 326,
+          "height": 266,
+          "left": 76,
+          "top": 164
+        },
+        {
+          "view": "left",
+          "frame": 6,
+          "file": "quadros/acoes/left-6.png",
+          "width": 239,
+          "height": 267,
+          "left": 108,
+          "top": 164
+        },
+        {
+          "view": "left",
+          "frame": 7,
+          "file": "quadros/acoes/left-7.png",
+          "width": 319,
+          "height": 165,
+          "left": 81,
+          "top": 272
+        },
+        {
+          "view": "down",
+          "frame": 0,
+          "file": "quadros/acoes/down-0.png",
+          "width": 211,
+          "height": 284,
+          "left": 141,
+          "top": 150
+        },
+        {
+          "view": "down",
+          "frame": 1,
+          "file": "quadros/acoes/down-1.png",
+          "width": 213,
+          "height": 284,
+          "left": 143,
+          "top": 150
+        },
+        {
+          "view": "down",
+          "frame": 2,
+          "file": "quadros/acoes/down-2.png",
+          "width": 210,
+          "height": 288,
+          "left": 141,
+          "top": 147
+        },
+        {
+          "view": "down",
+          "frame": 3,
+          "file": "quadros/acoes/down-3.png",
+          "width": 216,
+          "height": 286,
+          "left": 135,
+          "top": 150
+        },
+        {
+          "view": "down",
+          "frame": 4,
+          "file": "quadros/acoes/down-4.png",
+          "width": 232,
+          "height": 277,
+          "left": 133,
+          "top": 154
+        },
+        {
+          "view": "down",
+          "frame": 5,
+          "file": "quadros/acoes/down-5.png",
+          "width": 294,
+          "height": 280,
+          "left": 101,
+          "top": 151
+        },
+        {
+          "view": "down",
+          "frame": 6,
+          "file": "quadros/acoes/down-6.png",
+          "width": 244,
+          "height": 274,
+          "left": 124,
+          "top": 157
+        },
+        {
+          "view": "down",
+          "frame": 7,
+          "file": "quadros/acoes/down-7.png",
+          "width": 297,
+          "height": 168,
+          "left": 107,
+          "top": 272
+        },
+        {
+          "view": "up",
+          "frame": 0,
+          "file": "quadros/acoes/up-0.png",
+          "width": 225,
+          "height": 272,
+          "left": 136,
+          "top": 153
+        },
+        {
+          "view": "up",
+          "frame": 1,
+          "file": "quadros/acoes/up-1.png",
+          "width": 214,
+          "height": 266,
+          "left": 145,
+          "top": 157
+        },
+        {
+          "view": "up",
+          "frame": 2,
+          "file": "quadros/acoes/up-2.png",
+          "width": 213,
+          "height": 266,
+          "left": 141,
+          "top": 158
+        },
+        {
+          "view": "up",
+          "frame": 3,
+          "file": "quadros/acoes/up-3.png",
+          "width": 218,
+          "height": 263,
+          "left": 137,
+          "top": 161
+        },
+        {
+          "view": "up",
+          "frame": 4,
+          "file": "quadros/acoes/up-4.png",
+          "width": 255,
+          "height": 273,
+          "left": 129,
+          "top": 151
+        },
+        {
+          "view": "up",
+          "frame": 5,
+          "file": "quadros/acoes/up-5.png",
+          "width": 311,
+          "height": 269,
+          "left": 98,
+          "top": 156
+        },
+        {
+          "view": "up",
+          "frame": 6,
+          "file": "quadros/acoes/up-6.png",
+          "width": 246,
+          "height": 266,
+          "left": 136,
+          "top": 158
+        },
+        {
+          "view": "up",
+          "frame": 7,
+          "file": "quadros/acoes/up-7.png",
+          "width": 284,
+          "height": 148,
+          "left": 110,
+          "top": 276
+        }
+      ]
+    },
+    "arremesso": {
+      "sheet": "pranchas/arremesso.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": [
+        {
+          "view": "right",
+          "frame": 0,
+          "file": "quadros/arremesso/right-0.png",
+          "width": 230,
+          "height": 285,
+          "left": 135,
+          "top": 143
+        },
+        {
+          "view": "right",
+          "frame": 1,
+          "file": "quadros/arremesso/right-1.png",
+          "width": 296,
+          "height": 256,
+          "left": 103,
+          "top": 174
+        },
+        {
+          "view": "right",
+          "frame": 2,
+          "file": "quadros/arremesso/right-2.png",
+          "width": 410,
+          "height": 194,
+          "left": 77,
+          "top": 213
+        },
+        {
+          "view": "right",
+          "frame": 3,
+          "file": "quadros/arremesso/right-3.png",
+          "width": 339,
+          "height": 138,
+          "left": 135,
+          "top": 296
+        },
+        {
+          "view": "right",
+          "frame": 4,
+          "file": "quadros/arremesso/right-4.png",
+          "width": 272,
+          "height": 208,
+          "left": 162,
+          "top": 226
+        },
+        {
+          "view": "right",
+          "frame": 5,
+          "file": "quadros/arremesso/right-5.png",
+          "width": 215,
+          "height": 286,
+          "left": 147,
+          "top": 143
+        },
+        {
+          "view": "left",
+          "frame": 0,
+          "file": "quadros/arremesso/left-0.png",
+          "width": 234,
+          "height": 282,
+          "left": 129,
+          "top": 140
+        },
+        {
+          "view": "left",
+          "frame": 1,
+          "file": "quadros/arremesso/left-1.png",
+          "width": 273,
+          "height": 254,
+          "left": 77,
+          "top": 170
+        },
+        {
+          "view": "left",
+          "frame": 2,
+          "file": "quadros/arremesso/left-2.png",
+          "width": 385,
+          "height": 183,
+          "left": 47,
+          "top": 209
+        },
+        {
+          "view": "left",
+          "frame": 3,
+          "file": "quadros/arremesso/left-3.png",
+          "width": 333,
+          "height": 135,
+          "left": 127,
+          "top": 291
+        },
+        {
+          "view": "left",
+          "frame": 4,
+          "file": "quadros/arremesso/left-4.png",
+          "width": 267,
+          "height": 205,
+          "left": 160,
+          "top": 221
+        },
+        {
+          "view": "left",
+          "frame": 5,
+          "file": "quadros/arremesso/left-5.png",
+          "width": 216,
+          "height": 283,
+          "left": 152,
+          "top": 139
+        },
+        {
+          "view": "down",
+          "frame": 0,
+          "file": "quadros/arremesso/down-0.png",
+          "width": 208,
+          "height": 285,
+          "left": 140,
+          "top": 126
+        },
+        {
+          "view": "down",
+          "frame": 1,
+          "file": "quadros/arremesso/down-1.png",
+          "width": 198,
+          "height": 270,
+          "left": 116,
+          "top": 140
+        },
+        {
+          "view": "down",
+          "frame": 2,
+          "file": "quadros/arremesso/down-2.png",
+          "width": 356,
+          "height": 230,
+          "left": 65,
+          "top": 153
+        },
+        {
+          "view": "down",
+          "frame": 3,
+          "file": "quadros/arremesso/down-3.png",
+          "width": 317,
+          "height": 156,
+          "left": 107,
+          "top": 255
+        },
+        {
+          "view": "down",
+          "frame": 4,
+          "file": "quadros/arremesso/down-4.png",
+          "width": 246,
+          "height": 213,
+          "left": 156,
+          "top": 196
+        },
+        {
+          "view": "down",
+          "frame": 5,
+          "file": "quadros/arremesso/down-5.png",
+          "width": 204,
+          "height": 285,
+          "left": 160,
+          "top": 126
+        },
+        {
+          "view": "up",
+          "frame": 0,
+          "file": "quadros/arremesso/up-0.png",
+          "width": 207,
+          "height": 293,
+          "left": 136,
+          "top": 112
+        },
+        {
+          "view": "up",
+          "frame": 1,
+          "file": "quadros/arremesso/up-1.png",
+          "width": 259,
+          "height": 272,
+          "left": 94,
+          "top": 132
+        },
+        {
+          "view": "up",
+          "frame": 2,
+          "file": "quadros/arremesso/up-2.png",
+          "width": 371,
+          "height": 224,
+          "left": 74,
+          "top": 160
+        },
+        {
+          "view": "up",
+          "frame": 3,
+          "file": "quadros/arremesso/up-3.png",
+          "width": 311,
+          "height": 163,
+          "left": 104,
+          "top": 244
+        },
+        {
+          "view": "up",
+          "frame": 4,
+          "file": "quadros/arremesso/up-4.png",
+          "width": 250,
+          "height": 218,
+          "left": 151,
+          "top": 184
+        },
+        {
+          "view": "up",
+          "frame": 5,
+          "file": "quadros/arremesso/up-5.png",
+          "width": 215,
+          "height": 293,
+          "left": 143,
+          "top": 112
+        }
+      ]
+    }
+  },
+  "sequences": {
+    "repouso": [
+      0,
+      1
+    ],
+    "caminhada": [
+      2,
+      3
+    ],
+    "arremesso": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "dano": [
+      6
+    ],
+    "derrota": [
+      7
+    ]
+  },
+  "notes": [
+    "A prancha adicional enviada pelo usuário define seis quadros de arremesso em cada vista.",
+    "Garrafa de óleo deixa uma poça no combate; Pavio pode incendiá-la."
+  ]
+}

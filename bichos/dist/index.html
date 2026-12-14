@@ -2,19 +2,165 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#30372d">
-<title>Bichos do Brejo — Brejo fundo</title><link rel="stylesheet" href="./style.css">
+<title>Bichos do Brejo — Brejo fundo</title><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./world-map.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23333b30'/%3E%3Ctext x='50' y='75' text-anchor='middle' font-size='78' fill='%23e4dcc9'%3Eb%3C/text%3E%3C/svg%3E">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 </head><body>
 <main class="game">
   <div id="viewport" tabindex="0" aria-label="Tabuleiro em visão de cima. Escolha Mover, Atacar ou uma habilidade e clique no destino ou alvo."><div id="loading">Entrando no brejo…</div><div id="labels" aria-hidden="true"></div></div>
-  <section class="selected-hud" aria-label="Personagem selecionado"><div class="portrait-frame"><div id="portrait"></div><span id="gender"></span></div><h1 id="creature-name">Farrapo</h1><div id="health-bar" class="health-ribbon" role="progressbar" aria-label="Vida" aria-valuemin="0" aria-valuenow="18" aria-valuemax="18"><i id="health-fill" aria-hidden="true"></i><span aria-hidden="true">♥</span><b id="health">18 <small>/ 18</small></b></div><div id="mana-bar" class="mana-ribbon" role="progressbar" aria-label="Mana" aria-valuemin="0" aria-valuenow="10" aria-valuemax="10"><i id="mana-fill" aria-hidden="true"></i><span class="mana-icon" aria-hidden="true">◆</span><b id="mana">10<small>/10</small></b><span id="mana-regen">+3 / TURNO</span></div><span id="creature-type" class="hud-type"></span></section>
+  <section class="selected-hud" aria-label="Personagem selecionado"><div class="portrait-frame"><div id="portrait"></div><span id="gender"></span></div><h1 id="creature-name">Farrapo</h1><div id="health-bar" class="health-ribbon" role="progressbar" aria-label="Vida" aria-valuemin="0" aria-valuenow="18" aria-valuemax="18"><i id="health-fill" aria-hidden="true"></i><span aria-hidden="true">♥</span><b id="health">18 <small>/ 18</small></b></div><div id="mana-bar" class="mana-ribbon" role="progressbar" aria-label="Mana" aria-valuemin="0" aria-valuenow="10" aria-valuemax="10"><i id="mana-fill" aria-hidden="true"></i><span class="mana-icon" aria-hidden="true">◆</span><b id="mana">10<small>/10</small></b><span id="mana-regen">+3 / TURNO</span></div><span id="creature-type" class="hud-type"></span><div id="hero-buffs" class="hero-buffs" hidden></div></section>
   <nav class="party-hud" aria-label="Ordem dos turnos"><span id="turn-order-label" class="hud-label" aria-live="polite">ORDEM DOS TURNOS · RODADA 1</span><div id="roster"></div></nav>
-  <section class="boss-hud" aria-label="Vida do boss"><button id="boss-focus" aria-label="Inspecionar Rosnaldo, boss que ocupa quatro casas" aria-pressed="false"><span class="boss-health-track" aria-hidden="true"><i></i></span><span id="enemy-name">Esquilo Histérico</span><span id="boss-health">12 / 12</span></button></section>
-  <div id="boss-status" class="boss-status" role="status" hidden></div><header class="location-hud"><span>BICHOS DO BREJO</span><h2>Brejo fundo</h2><div><i></i> VIVEIRO · 01</div></header>
-  <div class="bottom-hud"><div class="playback"><button id="pause" aria-label="Pausar animações" title="Pausar [Espaço]">Ⅱ</button><span class="idle-light"></span><span id="play-state">EM REPOUSO</span><label for="speed" class="sr-only">Velocidade da animação</label><select id="speed"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option></select></div><div class="view-buttons"><button id="zoom-out" aria-label="Afastar câmera">−</button><span id="zoom-value">100%</span><button id="zoom-in" aria-label="Aproximar câmera">+</button><button id="fullscreen" aria-label="Tela cheia" title="Tela cheia">⛶</button></div></div>
-  <div class="field-hint"><span id="combat-hint">Escolha Mover, Atacar ou uma habilidade.</span><small id="battle-log" role="status" aria-live="polite">O brejo não vai se conquistar sozinho.</small></div>
-  <section class="combat-actions" aria-label="Ações do turno"><div class="turn-information"><span id="active-name">Fusível</span><span id="action-points" aria-label="1 movimento e 1 ataque disponíveis">MOV 1/1 · ATQ 1/1</span></div><div class="action-buttons"><button id="move" aria-pressed="false" title="Mostrar movimento [V]">Mover <small>ATÉ 3 CASAS <kbd>V</kbd></small></button><button id="attack" aria-pressed="false" title="Mostrar alcance de ataque [A]">Atacar <small>SUCATA <kbd>A</kbd></small></button><button id="special-attack" aria-pressed="false" title="Mostrar alcance da habilidade [Q]">Corte de sucata <small>5 MANA <kbd>Q</kbd></small></button><button id="interact" aria-pressed="false" title="Interagir com o cenário [B]">Interagir <small>1 BÔNUS <kbd>B</kbd></small></button><button id="end-turn" title="Encerrar turno [E]">Passar <kbd>E</kbd></button></div><p id="carried-object" hidden></p><p id="special-hint">+3 mana no início do próprio turno</p></section>
-  <section id="outcome" class="outcome" hidden aria-label="Resultado do combate"><span id="outcome-eyebrow">FIM DO COMBATE</span><h2 id="outcome-title">Vitória</h2><p id="outcome-description"></p><button id="next-encounter" hidden>Enfrentar Rosnaldo →</button><button id="restart">Recomeçar combate</button></section>
-  <div class="build-mark">COMBATE EXPERIMENTAL · 004</div><div id="toast" role="status" aria-live="polite"></div>
+  <header class="location-hud"><span>BICHOS DO BREJO</span><h2>Brejo fundo</h2><div><i></i> VIVEIRO · 01</div><button id="open-world-map" class="roster-preview-link" type="button" style="cursor:pointer;margin-right:6px">Mapa ↗</button><a class="roster-preview-link" href="/art/personagens/index.html">Ver elenco ↗</a></header>
+  <div class="bottom-hud"><div class="playback"><button id="pause" aria-label="Pausar animações" title="Pausar [Espaço]">Ⅱ</button><span class="idle-light"></span><span id="play-state">EM REPOUSO</span><label for="speed" class="sr-only">Velocidade da animação</label><select id="speed"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option></select></div><div class="view-buttons"><button id="zoom-out" aria-label="Afastar câmera">−</button><span id="zoom-value">100%</span><button id="zoom-in" aria-label="Aproximar câmera">+</button><button id="sound-toggle" aria-label="Alternar som" title="Som ligado">🔊</button><button id="fullscreen" aria-label="Tela cheia" title="Tela cheia">⛶</button></div></div>
+  <section class="combat-actions" aria-label="Ações do turno">
+    <svg class="action-art" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="icon-scrap" viewBox="0 0 48 48">
+          <path fill="#a19b85" d="m4 22 8-7 4-8 7-2 6 6 9 2 2 8 5 6-7 6-1 6-9-1-6 5-7-4-7 1 1-9Z"/>
+          <path fill="#d1c7a9" d="m9 23 9-6 4-7 6 6 9 2-7 6-3 8-9-4-4 6 1-8Z"/>
+          <path fill="none" d="m23 16-5 6 9-3m1 15 7-6 2-6m-26 9 4-3"/>
+        </symbol>
+        <symbol id="icon-cut" viewBox="0 0 48 48">
+          <path fill="#9a9d8e" d="m4 43 8-20 6-1 2-7L43 4l-3 16-8 5 1 5-7 2-4 6-5-1Z"/>
+          <path fill="#ded5bc" stroke="none" d="m7 38 8-14 5-1 3-6 16-9-7 8-7 4-3 7-5 1Z"/>
+          <path fill="#4a4b40" d="M26 24a2 2 0 1 0-4 0 2 2 0 1 0 4 0Zm9-8a2 2 0 1 0-4 0 2 2 0 1 0 4 0Z"/>
+          <path fill="#a75149" d="M40 29q-9 13 0 14 9-1 0-14Z"/>
+        </symbol>
+        <symbol id="icon-kick" viewBox="0 0 48 48">
+          <path fill="#cfba91" d="M6 34q-2-7 8-9l8-2q-2-10 5-15 7-5 10 2 4-3 6 1 4 7-3 14l-8 7q-2 9-15 8-8 1-11-6Z"/>
+          <path fill="#b97e72" d="M31 15q4-5 7-2 1 4-3 7-6 3-4-5ZM17 29q7-4 11-1 4 5-7 7-9 1-4-6Z"/>
+          <path fill="none" d="m4 19 8-4M4 12l4-2"/>
+        </symbol>
+        <symbol id="icon-barrage" viewBox="0 0 48 48">
+          <path fill="#8d6e4d" d="M9 28q-1-6 10-9-1-5 5-8 4-2 3-7 9 5 4 12 8 1 8 8 8 4 5 10-4 8-24 7-17-1-16-7 0-4 5-6Z"/>
+          <path fill="none" d="M19 19q5 2 9-1m-17 9q9 5 21 1M5 17l4-3m29-4 5-3m-6 39 6-2"/>
+        </symbol>
+        <symbol id="icon-can" viewBox="0 0 48 48">
+          <path fill="#a3a698" d="m11 12 5 27q8 5 21-1l2-27Z"/>
+          <path fill="#ae6258" d="m13 19 3 14q10 3 21-3l1-13q-13 5-25 2Z"/>
+          <path fill="none" d="m18 21 6 5-3 6"/>
+          <ellipse cx="25" cy="11" rx="14" ry="5" fill="#c0beac"/>
+          <path fill="none" d="M21 12q-2-3 5-3 7 1 2 3Z"/>
+        </symbol>
+        <symbol id="icon-stone" viewBox="0 0 48 48">
+          <path fill="#8d9181" d="m4 31 9-15 14-7 12 7 6 14-8 8-19 2Z"/>
+          <path fill="#b7b8a0" d="m6 30 14 1 7-12 11-3-11-7-14 7Z"/>
+          <path fill="none" d="m20 31-2 9m9-21 7 5 5 1"/>
+        </symbol>
+        <symbol id="icon-bottle" viewBox="0 0 48 48">
+          <path fill="#647959" d="m31 7 9 6-8 12q2 6-2 12l-7 7q-8 2-18-8-2-3 1-7l6-8q4-5 11-4Z"/>
+          <path fill="#c7c59e" d="m11 25 17 11-5 6q-8 1-16-7Z"/>
+          <path fill="#b19764" d="m30 6 3-4 10 7-3 5Z"/>
+          <path fill="none" stroke="#a0ad83" d="m13 22 7-2 6 1 7-10"/>
+        </symbol>
+        <symbol id="icon-whip" viewBox="0 0 48 48">
+          <path fill="none" stroke="#c96b4b" stroke-width="4" d="M8 38C10 23 23 29 29 18"/>
+          <path fill="#b8bcc0" d="m26 16 11-11 6 4-4 8-8 5Z"/>
+          <path fill="#e7d46c" d="m22 20 5-5 4 4-5 5Z"/>
+          <path fill="none" stroke="#8de8ff" d="m36 5 6-2m-2 11 5 2m-12-12-2-4"/>
+        </symbol>
+        <symbol id="icon-bite" viewBox="0 0 48 48">
+          <path fill="#d8c789" d="m10 8 7 25 8-2 2-20Zm17 3 2 18 8 2 4-20Z"/>
+          <path fill="#b5746e" d="M7 10q18-6 36 0l-3 7q-15-5-30 0Z"/>
+          <path fill="#84c356" d="M24 31q-9 11 0 14 9-3 0-14Z"/>
+        </symbol>
+        <symbol id="icon-chain" viewBox="0 0 48 48">
+          <path fill="#7ee6ff" d="M27 4 11 24h11l-5 20 19-23H25Z"/>
+          <path fill="#f7e278" d="m38 10-7 9h5l-3 9 9-11h-5Z"/>
+        </symbol>
+        <symbol id="icon-burst" viewBox="0 0 48 48">
+          <path fill="#6be2ff" d="m24 3 4 10 10-5-4 10 11 4-10 5 6 9-11-2-2 11-7-9-9 5 3-10-11-3 10-5-5-10 10 4Z"/>
+          <rect x="17" y="16" width="14" height="16" rx="3" fill="#dcd4be"/>
+          <path fill="#8a9198" d="M17 16h14v4H17Zm0 12h14v4H17Z"/>
+          <path fill="none" stroke="#28291f" d="m21 20 5 4-4 4"/>
+        </symbol>
+        <symbol id="icon-buff" viewBox="0 0 48 48">
+          <path fill="none" stroke="#d8734e" stroke-width="4.5" d="M9 36c6-12 18-4 25-18"/>
+          <path fill="#f4d86c" d="m33 6 3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z"/>
+          <path fill="none" stroke="#7ee6ff" d="m11 18 5-4m20 19 6-2"/>
+        </symbol>
+        <symbol id="icon-battery" viewBox="0 0 48 48">
+          <rect x="12" y="13" width="24" height="29" rx="3" fill="#515a56"/>
+          <path fill="#e3be58" d="M12 24h24v12H12Z"/>
+          <path fill="#b8bcc0" d="M16 7h6v6h-6Zm10 0h6v6h-6Z"/>
+          <path fill="#7ee6ff" d="m25 18-6 9h5l-2 8 7-10h-5Z"/>
+        </symbol>
+      </defs>
+    </svg>
+    <div class="field-hint">
+      <span id="combat-hint">Escolha uma ação.</span>
+      <small id="battle-log" role="status">O brejo não vai se conquistar sozinho.</small>
+    </div>
+    <div class="turn-information">
+      <span id="active-name">Vez de Fusível</span>
+      <span id="action-points"></span>
+    </div>
+    <div class="attack-cards">
+      <button id="attack" class="attack-card" aria-pressed="false" aria-keyshortcuts="A" disabled>
+        <span class="card-heading"><span>Ataque básico</span><kbd aria-hidden="true">A</kbd></span>
+        <svg class="attack-icon" aria-hidden="true"><use href="#icon-scrap"/></svg>
+        <strong class="card-name">Chicote de Fio</strong>
+        <span class="card-stats">6 dano · alcance 2</span>
+        <span class="card-note">1 ataque</span>
+      </button>
+      <button id="special-attack" class="attack-card special-card" aria-pressed="false" aria-keyshortcuts="Q" disabled>
+        <span class="card-heading"><span>Habilidade</span><kbd aria-hidden="true">Q</kbd></span>
+        <svg class="attack-icon" aria-hidden="true"><use href="#icon-cut"/></svg>
+        <strong class="card-name">Habilidade</strong>
+        <span class="card-stats">—</span>
+        <span class="card-note">—</span>
+      </button>
+      <button id="special-attack-1" class="attack-card special-card" aria-pressed="false" aria-keyshortcuts="W" hidden disabled>
+        <span class="card-heading"><span>Habilidade 2</span><kbd aria-hidden="true">W</kbd></span>
+        <svg class="attack-icon" aria-hidden="true"><use href="#icon-chain"/></svg>
+        <strong class="card-name"></strong>
+        <span class="card-stats"></span>
+        <span class="card-note"></span>
+      </button>
+      <button id="special-attack-2" class="attack-card special-card" aria-pressed="false" aria-keyshortcuts="R" hidden disabled>
+        <span class="card-heading"><span>Habilidade 3</span><kbd aria-hidden="true">R</kbd></span>
+        <svg class="attack-icon" aria-hidden="true"><use href="#icon-burst"/></svg>
+        <strong class="card-name"></strong>
+        <span class="card-stats"></span>
+        <span class="card-note"></span>
+      </button>
+      <button id="special-attack-3" class="attack-card special-card" aria-pressed="false" aria-keyshortcuts="T" hidden disabled>
+        <span class="card-heading"><span>Habilidade 4</span><kbd aria-hidden="true">T</kbd></span>
+        <svg class="attack-icon" aria-hidden="true"><use href="#icon-buff"/></svg>
+        <strong class="card-name"></strong>
+        <span class="card-stats"></span>
+        <span class="card-note"></span>
+      </button>
+      <button id="special-attack-4" class="attack-card special-card" aria-pressed="false" aria-keyshortcuts="F" hidden disabled>
+        <span class="card-heading"><span>Habilidade 5</span><kbd aria-hidden="true">F</kbd></span>
+        <svg class="attack-icon" aria-hidden="true"><use href="#icon-battery"/></svg>
+        <strong class="card-name"></strong>
+        <span class="card-stats"></span>
+        <span class="card-note"></span>
+      </button>
+    </div>
+    <div class="action-buttons">
+      <button id="move" aria-pressed="false" aria-keyshortcuts="V" disabled><span>Mover</span><kbd aria-hidden="true">V</kbd></button>
+      <button id="interact" aria-pressed="false" aria-keyshortcuts="B" disabled><span>Interagir</span><kbd aria-hidden="true">B</kbd></button>
+      <button id="end-turn" aria-keyshortcuts="E" title="Encerrar turno [E]" disabled>Passar <kbd aria-hidden="true">E</kbd></button>
+    </div>
+    <div id="toast" role="status"></div>
+  </section>
+  <div id="victory-banner" class="victory-banner" hidden aria-live="polite">
+    <div class="victory-crest" aria-hidden="true">★</div>
+    <span id="victory-eyebrow" class="victory-eyebrow">VITÓRIA DO BANDO</span>
+    <h2 id="victory-title">Clareira livre!</h2>
+    <div id="victory-unlock" class="victory-unlock" hidden></div>
+    <div id="victory-confetti" class="victory-confetti" aria-hidden="true"></div>
+  </div>
+  <section id="outcome" class="outcome" hidden aria-label="Resultado do combate"><span id="outcome-eyebrow">FIM DO COMBATE</span><h2 id="outcome-title">Vitória</h2><p id="outcome-description"></p><div id="outcome-unlock" class="outcome-unlock" hidden></div><button id="return-to-map" hidden>Voltar ao Mapa →</button><button id="next-encounter" hidden>Enfrentar Rosnaldo →</button><button id="restart">Recomeçar combate</button><button id="new-run" class="new-run-btn" hidden>Nova run (sortear 1 skill)</button></section>
+  <div class="build-mark">COMBATE EXPERIMENTAL · 004</div>
+  <section id="world-map-overlay" class="world-map-overlay" hidden aria-label="Mapa exploratório"></section>
+  <div id="map-transition" class="map-transition" hidden aria-hidden="true">
+    <div class="map-transition-curtain"></div>
+    <div class="map-transition-badge">
+      <span class="map-transition-eyebrow">VITÓRIA</span>
+      <strong class="map-transition-label">Voltando ao mapa…</strong>
+    </div>
+  </div>
 </main><script type="module" src="./app.js"></script></body></html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beco do Barril Furado — sem efeitos</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:#091321;color:#e5ebed;font:16px/1.5 system-ui,sans-serif}
+    main{width:min(100%,1500px);margin:auto;padding:clamp(12px,3vw,36px)}
+    header{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+    h1{font:700 clamp(24px,3vw,40px)/1.1 Georgia,serif;margin:0}
+    p{margin:6px 0 0;color:#9eb6c7}
+    .controls{display:flex;gap:8px;flex-wrap:wrap}
+    button{font:600 14px system-ui,sans-serif;color:#d6e9f0;background:#20384d;border:1px solid #4d6e83;border-radius:7px;padding:9px 13px;cursor:pointer}
+    button[aria-pressed="true"]{background:#38718b;border-color:#74bad1;color:white}
+    .stage{position:relative;width:100%;aspect-ratio:1672/941;overflow:hidden;border:2px solid #536677;border-radius:8px;background:#101c2b;box-shadow:0 25px 80px #0009}
+    .map{position:absolute;width:100%;height:100%;object-fit:fill}
+    .sprite{position:absolute;width:17%;height:auto;transform:translate(-50%,var(--foot));pointer-events:none;filter:drop-shadow(1px 8px 5px #04101ab0)}
+    .sprite[hidden]{display:none}
+    .pavio{--foot:-84%}.quebra{--foot:-83%}.gole{--foot:-86%}
+    .shadow{position:absolute;width:6%;height:1.8%;border-radius:50%;background:#07111f70;transform:translate(-50%,-50%);pointer-events:none}
+    .shadow[hidden]{display:none}
+    .note{font-size:14px;max-width:70ch;margin-top:14px}
+    @media(max-width:600px){.sprite{width:20%}.controls{width:100%}}
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div><h1>Beco do Barril Furado</h1><p>Cena escolhida, sem água nem reflexos de iluminação</p></div>
+      <div class="controls">
+        <button id="gang" type="button" aria-pressed="true">Gangue visível</button>
+        <button id="pause" type="button" aria-pressed="false">Pausar repouso</button>
+      </div>
+    </header>
+    <div class="stage" aria-label="Prévia do beco azul com Pavio, Brutus e Gole Seco">
+      <img class="map" src="beco-sem-efeitos.png" alt="Beco cartunesco azul à noite, com piso seco e barril furado na borda">
+      <span class="shadow pavio-shadow" aria-hidden="true"></span>
+      <span class="shadow quebra-shadow" aria-hidden="true"></span>
+      <span class="shadow gole-shadow" aria-hidden="true"></span>
+      <img class="sprite pavio" alt="Pavio" src="../../gangue-do-barril-furado/pavio/png-v1/quadros/repouso/right-0.png">
+      <img class="sprite quebra" alt="Brutus" src="../../gangue-do-barril-furado/brutus/png-v1/quadros/acoes/left-0.png">
+      <img class="sprite gole" alt="Gole Seco" src="../../gangue-do-barril-furado/gole-seco/png-v1/quadros/acoes/left-0.png">
+    </div>
+    <p class="note">Prévia de arte e escala. Os pontos de apoio dos três ratos estão no centro de casas pintadas. As regras da luta ainda serão definidas na integração.</p>
+  </main>
+  <script>
+    // Affine centers follow the painted diamonds: adjacent cells advance
+    // along the two diagonal board axes. Sprite feet and shadows share them.
+    const cellCenter=(col,row)=>({x:835+(col-4)*91-(row-3)*91,y:520+(col-4)*50+(row-3)*50});
+    const sprites=[
+      {node:document.querySelector('.pavio'),shadow:document.querySelector('.pavio-shadow'),col:2,row:3,base:'../../gangue-do-barril-furado/pavio/png-v1/quadros/repouso/right-',count:8},
+      {node:document.querySelector('.quebra'),shadow:document.querySelector('.quebra-shadow'),col:3,row:2,base:'../../gangue-do-barril-furado/brutus/png-v1/quadros/acoes/left-',count:2},
+      {node:document.querySelector('.gole'),shadow:document.querySelector('.gole-shadow'),col:4,row:1,base:'../../gangue-do-barril-furado/gole-seco/png-v1/quadros/acoes/left-',count:2}
+    ];
+    for(const sprite of sprites){
+      const {x,y}=cellCenter(sprite.col,sprite.row);
+      for(const element of [sprite.node,sprite.shadow]){element.style.left=`${x/1672*100}%`;element.style.top=`${y/941*100}%`;}
+    }
+    let frame=0,paused=false;
+    setInterval(()=>{if(paused)return;frame++;for(const {node,base,count} of sprites)node.src=`${base}${frame%count}.png`;},180);
+    document.querySelector('#gang').addEventListener('click',event=>{
+      const visible=event.currentTarget.getAttribute('aria-pressed')!=='true';
+      event.currentTarget.setAttribute('aria-pressed',String(visible));
+      for(const {node,shadow} of sprites){node.hidden=!visible;shadow.hidden=!visible;}
+    });
+    document.querySelector('#pause').addEventListener('click',event=>{
+      paused=!paused;event.currentTarget.setAttribute('aria-pressed',String(paused));
+      event.currentTarget.textContent=paused?'Retomar repouso':'Pausar repouso';
+    });
+  </script>
+</body>
+</html>

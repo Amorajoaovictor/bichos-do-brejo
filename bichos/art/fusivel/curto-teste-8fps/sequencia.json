@@ -1,0 +1,72 @@
+{
+  "fps": 8,
+  "duracao": 2,
+  "sequencia": [
+    {
+      "origem": "base",
+      "quadro": 0
+    },
+    {
+      "origem": "base",
+      "quadro": 0
+    },
+    {
+      "origem": "base",
+      "quadro": 1
+    },
+    {
+      "origem": "base",
+      "quadro": 2
+    },
+    {
+      "origem": "base",
+      "quadro": 3
+    },
+    {
+      "origem": "base",
+      "quadro": 4
+    },
+    {
+      "origem": "base",
+      "quadro": 5
+    },
+    {
+      "origem": "complemento",
+      "quadro": 0
+    },
+    {
+      "origem": "complemento",
+      "quadro": 1
+    },
+    {
+      "origem": "complemento",
+      "quadro": 2
+    },
+    {
+      "origem": "complemento",
+      "quadro": 3
+    },
+    {
+      "origem": "complemento",
+      "quadro": 4
+    },
+    {
+      "origem": "complemento",
+      "quadro": 5
+    },
+    {
+      "origem": "base",
+      "quadro": 9
+    },
+    {
+      "origem": "base",
+      "quadro": 10
+    },
+    {
+      "origem": "base",
+      "quadro": 11
+    }
+  ],
+  "origemBase": "Reinterpretação gerada da prancha detalhada original",
+  "observacao": "Prévia; não integrada ao jogo."
+}

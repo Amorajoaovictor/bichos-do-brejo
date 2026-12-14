@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <filter id="papel" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.11  0 0 0 0 0.09  0 0 0 0 0.08  0 0 0 0.07 0" in="n" result="g"/>
+      <feComposite in="g" in2="SourceGraphic" operator="in" result="g2"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="g2"/></feMerge>
+    </filter>
+    <radialGradient id="brilho" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#d6ff7a" stop-opacity="0.85"/>
+      <stop offset="0.45" stop-color="#8fd14f" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#8fd14f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lama" cx="50%" cy="45%" r="55%">
+      <stop offset="0" stop-color="#9bd35a"/>
+      <stop offset="0.55" stop-color="#5f8f3a"/>
+      <stop offset="1" stop-color="#3b4a2a"/>
+    </radialGradient>
+    <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b3138"/>
+      <stop offset="1" stop-color="#4a5144"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#papel)" stroke="#1b1815" stroke-linejoin="round" stroke-linecap="round">
+    <!-- céu noturno -->
+    <rect width="800" height="450" fill="url(#ceu)" stroke="none"/>
+    <circle cx="660" cy="70" r="30" fill="#e8dfc4" stroke-width="4"/>
+    <circle cx="672" cy="62" r="6" fill="#cfc4a6" stroke="none"/>
+    <circle cx="652" cy="80" r="4" fill="#cfc4a6" stroke="none"/>
+    <!-- árvores ao fundo -->
+    <path d="M0 210 Q40 120 90 160 Q120 90 180 140 Q230 100 270 170 Q300 150 330 200 L330 260 L0 260Z" fill="#323a31" stroke-width="4"/>
+    <path d="M470 200 Q510 130 560 160 Q600 110 650 160 Q700 130 740 180 Q780 160 800 190 L800 260 L470 260Z" fill="#323a31" stroke-width="4"/>
+    <!-- chão / brejo -->
+    <path d="M0 240 Q200 215 400 232 Q600 248 800 228 L800 450 L0 450Z" fill="#5a5a45" stroke-width="5"/>
+    <!-- trilha -->
+    <path d="M300 450 Q340 360 380 300 Q400 268 430 245 L470 247 Q455 275 470 310 Q520 380 560 450Z" fill="#8a7a5c" stroke-width="5"/>
+    <path d="M360 400 l22 -6 M480 380 l18 4 M410 330 l14 -3" stroke-width="3" fill="none"/>
+    <!-- brilho da poça -->
+    <ellipse cx="420" cy="330" rx="230" ry="110" fill="url(#brilho)" stroke="none"/>
+    <!-- poça -->
+    <path d="M290 335 Q300 290 380 286 Q440 278 500 292 Q565 305 552 345 Q540 382 450 386 Q350 390 310 370 Q285 355 290 335Z" fill="url(#lama)" stroke-width="6"/>
+    <path d="M330 330 Q370 310 420 312" stroke="#e6ff9e" stroke-width="4" fill="none" opacity="0.8"/>
+    <!-- bolhas -->
+    <circle cx="380" cy="320" r="13" fill="#b7e870" stroke-width="4"/>
+    <circle cx="376" cy="315" r="3.5" fill="#f2ffd0" stroke="none"/>
+    <circle cx="460" cy="340" r="18" fill="#a6de63" stroke-width="4"/>
+    <circle cx="454" cy="333" r="5" fill="#f2ffd0" stroke="none"/>
+    <circle cx="505" cy="318" r="8" fill="#b7e870" stroke-width="3.5"/>
+    <circle cx="420" cy="355" r="7" fill="#b7e870" stroke-width="3"/>
+    <!-- bolha estourando -->
+    <path d="M340 290 l-6 -14 M352 286 l2 -16 M364 292 l10 -10" stroke="#d6ff7a" stroke-width="3.5"/>
+    <!-- vapor -->
+    <path d="M400 280 Q385 250 405 225 Q425 200 410 175" stroke="#b6e07a" stroke-width="5" fill="none" opacity="0.55"/>
+    <path d="M470 284 Q490 255 470 230 Q452 210 470 188" stroke="#b6e07a" stroke-width="4" fill="none" opacity="0.45"/>
+    <!-- pedras molhadas -->
+    <path d="M255 360 Q250 330 280 325 Q305 322 310 345 Q312 368 285 372 Q260 374 255 360Z" fill="#7d7d68" stroke-width="5"/>
+    <path d="M265 335 Q280 328 295 332" stroke="#a7a78e" stroke-width="3" fill="none"/>
+    <path d="M545 365 Q548 340 575 338 Q600 340 598 362 Q594 380 570 380 Q548 380 545 365Z" fill="#6f6f5c" stroke-width="5"/>
+    <path d="M270 338 Q262 330 270 326 Q290 320 300 330" fill="#7a8a3a" stroke-width="3"/>
+    <!-- juncos esquerda -->
+    <g fill="#55642f" stroke-width="4">
+      <path d="M150 400 Q140 300 120 220 Q150 300 165 400Z"/>
+      <path d="M170 405 Q175 290 200 200 Q190 300 188 405Z"/>
+      <path d="M190 410 Q215 330 245 270 Q225 340 208 410Z"/>
+    </g>
+    <rect x="193" y="190" width="14" height="42" rx="7" fill="#6b4a2e" stroke-width="4"/>
+    <rect x="113" y="212" width="13" height="36" rx="6.5" fill="#6b4a2e" stroke-width="4"/>
+    <!-- juncos direita -->
+    <g fill="#55642f" stroke-width="4">
+      <path d="M620 410 Q615 320 640 240 Q635 330 637 410Z"/>
+      <path d="M645 410 Q660 320 700 260 Q675 340 662 410Z"/>
+      <path d="M600 410 Q585 330 570 280 Q600 330 615 410Z"/>
+    </g>
+    <rect x="634" y="226" width="13" height="38" rx="6.5" fill="#6b4a2e" stroke-width="4"/>
+    <!-- primeiro plano: capim escuro -->
+    <path d="M0 450 L0 395 Q30 380 50 410 L60 360 L75 412 Q95 370 110 420 L130 450Z" fill="#3e4a2c" stroke-width="4"/>
+    <path d="M800 450 L800 385 Q770 375 755 405 L740 355 L728 410 Q710 375 690 420 L670 450Z" fill="#3e4a2c" stroke-width="4"/>
+    <!-- vagalumes -->
+    <g stroke="none" fill="#e6ff9e">
+      <circle cx="250" cy="250" r="3"/><circle cx="560" cy="230" r="3"/><circle cx="520" cy="200" r="2.5"/><circle cx="300" cy="215" r="2"/>
+    </g>
+  </g>
+</svg>

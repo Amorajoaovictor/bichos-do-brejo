@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bichos do Brejo — Prévia do Diorama do Mapa</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #23201d; font-family: "Trebuchet MS", system-ui, sans-serif; overflow: hidden; }
+    .stage { position: relative; width: 100vw; height: 100vh; }
+    svg.map { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .bar { position: absolute; top: 12px; left: 12px; display: flex; gap: 8px; z-index: 5; }
+    .bar button, .bar span { font: 800 13px "Trebuchet MS", sans-serif; background: #fffaf0; border: 3px solid #1b1815; padding: 5px 10px; box-shadow: 3px 3px 0 rgba(27,24,21,.35); }
+    .bar button { cursor: pointer; }
+    .node { fill: #ebe4d5; stroke: #1b1815; stroke-width: 3; }
+    .node-halo { fill: #fff; }
+  </style>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <div class="bar">
+      <button id="prev">◀ Bioma anterior</button>
+      <button id="next">Próximo bioma ▶</button>
+      <button id="pause">⏸ Pausar</button>
+      <span id="label"></span>
+    </div>
+    <svg class="map" id="map" viewBox="0 0 1280 720" preserveAspectRatio="none"></svg>
+  </div>
+  <script type="module">
+    import { dioramaMarkup, setupDiorama, DIORAMA_BIOME_ORDER } from './world-map-diorama.js';
+
+    // Mesmas posições de NODES em world-map.js, só para conferir que a decoração não fica embaixo dos nós.
+    const NODES = [[145,420],[255,365],[350,270],[365,485],[485,385],[595,295],[645,475],[790,390],[910,275],[925,495],[1125,375]];
+    const svg = document.getElementById('map');
+    svg.innerHTML = dioramaMarkup() + NODES.map(([x, y]) =>
+      `<circle class="node-halo" cx="${x}" cy="${y}" r="24"/><circle class="node" cx="${x}" cy="${y}" r="19"/>`).join('');
+
+    const stage = document.getElementById('stage');
+    const dio = setupDiorama(stage);
+    const startAt = new URLSearchParams(location.search).get('bioma');
+    let idx = Math.max(0, DIORAMA_BIOME_ORDER.indexOf(startAt));
+    const show = () => {
+      dio.setProgress({ currentBiome: DIORAMA_BIOME_ORDER[idx], visitedBiomes: DIORAMA_BIOME_ORDER.slice(0, idx) });
+      document.getElementById('label').textContent = `Grupo em: ${DIORAMA_BIOME_ORDER[idx]}`;
+    };
+    document.getElementById('next').onclick = () => { idx = Math.min(DIORAMA_BIOME_ORDER.length - 1, idx + 1); show(); };
+    document.getElementById('prev').onclick = () => { idx = Math.max(0, idx - 1); dio.reset(); show(); };
+    // Depois de voltar, o próximo avanço deve animar a abertura.
+    let paused = false;
+    document.getElementById('pause').onclick = (e) => {
+      paused = !paused;
+      paused ? dio.stop() : dio.start();
+      e.target.textContent = paused ? '▶ Animar' : '⏸ Pausar';
+    };
+    show();
+  </script>
+</body>
+</html>

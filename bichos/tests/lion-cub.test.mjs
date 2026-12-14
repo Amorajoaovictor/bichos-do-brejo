@@ -176,7 +176,7 @@ test('reset removes live and dead summons, restores initial actors/order/resourc
 
 test('killing Rosnaldo does not win while cubs live; the final cub can be killed with a targeted basic attack',()=>{
   const c=encounter(),boss=c.enemies[0],[a,b]=summon(c);
-  turnOf(c,c.heroes[1]);c.current.cell={col:5,row:2};boss.hp=7;
+  turnOf(c,c.heroes[1]);c.current.cell={col:5,row:2};boss.hp=6;
   assert.equal(c.attack(false,boss).ok,true);assert.equal(boss.hp,0);assert.equal(c.status,'playing');assert.equal(c.queue.includes(boss),false);
   turnOf(c,c.heroes[0]);c.current.cell={col:a.cell.col,row:a.cell.row-1};
   assert.equal(c.attack(false,a).ok,true);assert.equal(a.hp,0);assert.equal(c.status,'playing');
@@ -186,8 +186,10 @@ test('killing Rosnaldo does not win while cubs live; the final cub can be killed
 
 test('cubs can bleed to death, release occupancy and finish the encounter at start of turn',()=>{
   const c=encounter(),boss=c.enemies[0],[a,b]=summon(c);
-  turnOf(c,c.heroes[1]);c.current.cell={col:3,row:0};assert.equal(c.attack(true,a).ok,true);
-  assert.deepEqual(a.bleeding,{damage:3,turns:3,source:'rat'});assert.equal(a.hp,6);
+  a.maxHp=20;a.hp=20;
+  turnOf(c,c.heroes[2]);c.current.cell={col:a.cell.col,row:a.cell.row+2};
+  assert.equal(c.attack(true,a).ok,true);
+  assert.deepEqual(a.bleeding,{damage:3,turns:3,source:'raccoon'});assert.equal(a.hp,8);
   boss.hp=0;b.hp=0;a.hp=3;turnOf(c,c.heroes[0]);
   assert.equal(c.advance(),true);assert.equal(c.current,a);assert.equal(a.hp,0);assert.equal(c.status,'victory');
   assert.equal(c.occupied().has(cellKey(a.cell)),false);

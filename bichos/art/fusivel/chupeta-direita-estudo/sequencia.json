@@ -1,0 +1,78 @@
+{
+  "origem": "../chupeta-frontal-estudo-v2/ritmo-expressivo.json",
+  "frames": [
+    {
+      "quadro": 0,
+      "duracaoMs": 200
+    },
+    {
+      "quadro": 1,
+      "duracaoMs": 200
+    },
+    {
+      "quadro": 2,
+      "duracaoMs": 240
+    },
+    {
+      "quadro": 3,
+      "duracaoMs": 320
+    },
+    {
+      "quadro": 4,
+      "duracaoMs": 180
+    },
+    {
+      "quadro": 6,
+      "duracaoMs": 230
+    },
+    {
+      "quadro": 5,
+      "duracaoMs": 180
+    },
+    {
+      "quadro": 7,
+      "duracaoMs": 230
+    },
+    {
+      "quadro": 4,
+      "duracaoMs": 180
+    },
+    {
+      "quadro": 6,
+      "duracaoMs": 230
+    },
+    {
+      "quadro": 5,
+      "duracaoMs": 180
+    },
+    {
+      "quadro": 7,
+      "duracaoMs": 230
+    },
+    {
+      "quadro": 8,
+      "duracaoMs": 150
+    },
+    {
+      "quadro": 9,
+      "duracaoMs": 150
+    },
+    {
+      "quadro": 8,
+      "duracaoMs": 150
+    },
+    {
+      "quadro": 9,
+      "duracaoMs": 150
+    },
+    {
+      "quadro": 10,
+      "duracaoMs": 120
+    },
+    {
+      "quadro": 11,
+      "duracaoMs": 180
+    }
+  ],
+  "duracaoMs": 3500
+}

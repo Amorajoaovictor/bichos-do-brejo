@@ -8,3 +8,5 @@ node_modules/
 /bichos/.openai/*-review/
 /bichos/.openai/chrome-animation-profile/
 /bichos/.openai/rabbit-face-browser/
+/bichos/.openai/alley-chrome-profile/
+__pycache__/

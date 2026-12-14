@@ -1,6 +1,8 @@
 import { Group,Vector3 } from './vendor/three.module.js';
 import { LION_CUB_TIMING,LION_CUB_EVENTS } from './lion-cub-frames.js';
 import { ZEBRA_DURATIONS,ZEBRA_IMPACT } from './zebra-png-frames.js';
+import { MOSQUITO_DURATIONS,MOSQUITO_IMPACT } from './mosquito-frames.js';
+import { FUSIVEL_DURATIONS } from './fusivel-png-frames.js';
 
 const clamp=v=>Math.max(0,Math.min(1,v));
 const smooth=v=>{v=clamp(v);return v*v*(3-2*v);};
@@ -131,6 +133,9 @@ export function locomotionPose(rig,progress,direction=1){
 // Sparse key poses, interpolated by joint. Release/impact times are shared with
 // combat so a projectile leaves the hand/mouth and damage lands on contact.
 export const ACTIONS={
+  gangAttack:{duration:1.12,release:.5,impact:.69,frames:[[0,{}],[1,{}]]},
+  gangReload:{duration:1.08,release:.5,impact:.9,frames:[[0,{}],[1,{}]]},
+  mosquitoBite:{duration:MOSQUITO_DURATIONS.mosquitoBite,release:.42,impact:MOSQUITO_IMPACT,frames:[[0,{}],[1,{}]]},
   zebraKick:{duration:ZEBRA_DURATIONS.zebraKick,release:.48,impact:ZEBRA_IMPACT,frames:[[0,{}],[1,{}]]},
   throw:{duration:.95,release:.5,impact:.78,frames:[[0,{}],[1,{}]]},
   cubBite:{duration:LION_CUB_TIMING.cubBite,release:.42,impact:LION_CUB_EVENTS.cubBite.impact,frames:[[0,{}],[1,{}]]},
@@ -150,6 +155,10 @@ export const ACTIONS={
     [.73,{torso:{y:5,r:.055,sy:.96},skull:{r:.015,y:3},tail:{r:-.28,y:-2},armL:{r:.06},armR:{r:-.055},earL:{r:-.06},earR:{r:-.025}}],
     [.86,{torso:{y:3,r:.035,sy:.98},skull:{r:-.005,y:1},tail:{r:-.15},armL:{r:.025},armR:{r:-.025},earL:{r:-.025}}],
     [1,{}]]},
+  // Bomba de Cocô: quadros PNG próprios (rabbit-png-frames.js, 18 a 12 FPS). release =
+  // quadro 11 (disparo); impact = pouso do cocô depois de 0,34 s de voo. battle.js
+  // aplica o dano quando o projétil pousa, igual às bolinhas da rajada.
+  bomb:{duration:1.5,release:10/18,impact:(10/12+.34)/1.5,frames:[[0,{}],[1,{}]]},
   urine:{duration:1.3,release:.43,impact:.72,frames:[
     [0,{}],
     [.3,{torso:{y:5,r:-.13},skull:{r:.12,y:-4},legR:{r:-.75,y:-13},armL:{r:.4},armR:{r:-.45}}],
@@ -163,6 +172,11 @@ export const ACTIONS={
     [.53,{torso:{x:27,y:-6,r:.22},skull:{r:-.24},legR:{r:-1.4,sy:1.85,y:-5},armL:{r:.65},armR:{r:-.7}}],
     [.74,{torso:{x:5,y:8,r:-.08,sy:.94},legR:{r:.5,y:-8},skull:{r:.1},earL:{r:-.2},earR:{r:-.25}}],
     [1,{}]]},
+  dente:{duration:FUSIVEL_DURATIONS.dente,release:.4,impact:.62,frames:[[0,{}],[1,{}]]},
+  curto:{duration:FUSIVEL_DURATIONS.curto,release:.4375,impact:.5625,frames:[[0,{}],[1,{}]]},
+  estouro:{duration:FUSIVEL_DURATIONS.estouro,release:.48,impact:.72,frames:[[0,{}],[1,{}]]},
+  fio:{duration:FUSIVEL_DURATIONS.fio,release:.45,impact:.65,frames:[[0,{}],[1,{}]]},
+  chupeta:{duration:FUSIVEL_DURATIONS.chupeta,release:.25,impact:.38,frames:[[0,{}],[1,{}]]},
   rat:{duration:1.12,release:.42,impact:.68,frames:[
     [0,{}],
     [.28,{torso:{x:-6,y:5,r:-.18},skull:{r:.13,x:-3},armR:{r:-2.7,x:14,y:-4,sy:2},armL:{r:.65},legL:{r:.2},legR:{r:-.25},tail:{r:-.35},earL:{r:-.2},earR:{r:-.15}}],
@@ -215,7 +229,7 @@ export function sampleAction(kind,progress){
 }
 
 export function actionPose(rig,kind,progress,direction=1){
-  if(rig.pngRig){rig.showActionFrame(kind,progress);return;}
+  if(rig.pngRig){if(!rig.death)rig.showActionFrame(kind,progress);return;}
   const raccoonThrow=kind==='raccoon'||kind==='bottle';
   const rootedBarrage=kind==='barrage'&&rig.id==='rabbit'&&progress>0&&progress<1;
   const planted=rootedBarrage||(raccoonThrow&&progress>0&&progress<1)||(kind==='roar'&&rig.views&&!rig.showActionFrame&&progress>0&&progress<1)?pawContacts(rig):null;

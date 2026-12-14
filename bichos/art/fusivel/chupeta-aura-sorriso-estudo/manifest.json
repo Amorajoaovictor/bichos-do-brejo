@@ -1,0 +1,15 @@
+{
+  "character": "Fusível Eletricista (Novo Design)",
+  "action": "chupeta",
+  "title": "Chupeta na Bateria",
+  "fps": 12,
+  "durationSeconds": 0.16666666666666666,
+  "framesPerView": 2,
+  "totalFrames": 2,
+  "views": [
+    "down"
+  ],
+  "frameSize": 512,
+  "groundY": 480,
+  "generator": ".openai/build-fusivel-sheet.mjs"
+}

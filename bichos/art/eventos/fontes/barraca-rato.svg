@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <filter id="papel" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="11" result="n"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.11  0 0 0 0 0.09  0 0 0 0 0.08  0 0 0 0.07 0" in="n" result="g"/>
+      <feComposite in="g" in2="SourceGraphic" operator="in" result="g2"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="g2"/></feMerge>
+    </filter>
+    <radialGradient id="luz" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffd27a" stop-opacity="0.8"/>
+      <stop offset="0.5" stop-color="#f0a24a" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#f0a24a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a2e36"/>
+      <stop offset="1" stop-color="#4b4a42"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#papel)" stroke="#1b1815" stroke-linejoin="round" stroke-linecap="round">
+    <rect width="800" height="450" fill="url(#ceu)" stroke="none"/>
+    <!-- árvores ao fundo -->
+    <path d="M0 230 Q50 140 110 180 Q150 110 210 170 L240 260 L0 260Z" fill="#323a31" stroke-width="4"/>
+    <path d="M560 220 Q610 140 660 180 Q710 120 760 175 Q785 160 800 180 L800 260 L560 260Z" fill="#323a31" stroke-width="4"/>
+    <!-- chão -->
+    <path d="M0 255 Q200 235 400 250 Q600 262 800 245 L800 450 L0 450Z" fill="#5a5a45" stroke-width="5"/>
+    <path d="M0 450 Q120 360 260 330 Q400 305 560 330 Q700 350 800 400 L800 450Z" fill="#8a7a5c" stroke-width="5"/>
+    <!-- luz do lampião -->
+    <ellipse cx="400" cy="230" rx="300" ry="190" fill="url(#luz)" stroke="none"/>
+    <!-- postes da barraca -->
+    <path d="M240 340 L250 120" stroke-width="12" stroke="#1b1815"/>
+    <path d="M240 340 L250 120" stroke-width="6" stroke="#6b4a2e"/>
+    <path d="M560 340 L552 120" stroke-width="12" stroke="#1b1815"/>
+    <path d="M560 340 L552 120" stroke-width="6" stroke="#6b4a2e"/>
+    <!-- lona rasgada -->
+    <path d="M215 130 Q300 90 400 100 Q500 92 590 128 L585 160 L560 150 L545 178 L520 155 L490 172 L470 150 L440 170 L410 150 L380 175 L355 152 L330 170 L300 150 L275 175 L250 152 L220 165Z" fill="#8c5a3c" stroke-width="5"/>
+    <path d="M300 104 L290 150 M400 100 L410 150 M500 98 L490 172" stroke-width="3" fill="none"/>
+    <path d="M330 108 Q350 120 365 112 L360 128 Q345 126 332 120Z" fill="#a87250" stroke-width="3"/>
+    <!-- remendo -->
+    <rect x="440" y="110" width="34" height="26" fill="#7a7f5a" stroke-width="3.5" transform="rotate(-6 457 123)"/>
+    <path d="M444 116 l4 4 M466 112 l3 5 M448 130 l4 -3" stroke-width="2.5"/>
+    <!-- varal com bugigangas -->
+    <path d="M252 175 Q400 205 552 175" stroke-width="3" fill="none"/>
+    <!-- frascos -->
+    <path d="M300 188 l0 10" stroke-width="2.5"/>
+    <path d="M292 198 h16 v8 q8 6 8 18 q0 16 -16 16 q-16 0 -16 -16 q0 -12 8 -18Z" fill="#7fb7a6" stroke-width="4"/>
+    <path d="M290 222 q10 6 20 0" stroke="#bfe5d8" stroke-width="3" fill="none"/>
+    <!-- engrenagem -->
+    <path d="M360 194 l0 12" stroke-width="2.5"/>
+    <g transform="translate(360 224)">
+      <path d="M-4 -20 h8 l2 6 l6 3 l6 -3 l5 5 l-3 6 l3 6 l6 2 v8 l-6 2 l-3 6 l3 6 l-5 5 l-6 -3 l-6 3 l-2 6 h-8 l-2 -6 l-6 -3 l-6 3 l-5 -5 l3 -6 l-3 -6 l-6 -2 v-8 l6 -2 l3 -6 l-3 -6 l5 -5 l6 3 l6 -3Z" fill="#9a6a3a" stroke-width="3.5"/>
+      <circle r="6" fill="#4b3a2a" stroke-width="3"/>
+    </g>
+    <!-- lata amassada -->
+    <path d="M450 198 l0 10" stroke-width="2.5"/>
+    <path d="M436 208 h28 l-2 12 l4 6 l-3 18 h-26 l-2 -14 l3 -8Z" fill="#a9a9a0" stroke-width="4"/>
+    <path d="M440 222 h20" stroke="#c2483a" stroke-width="6"/>
+    <!-- chave enferrujada -->
+    <path d="M510 186 l0 10" stroke-width="2.5"/>
+    <circle cx="510" cy="206" r="10" fill="none" stroke-width="5"/>
+    <circle cx="510" cy="206" r="10" fill="none" stroke="#b5743a" stroke-width="2"/>
+    <path d="M510 216 v28 h8 M510 236 h6" stroke-width="5" fill="none"/>
+    <!-- lampião pendurado -->
+    <path d="M400 100 L400 150" stroke-width="3"/>
+    <path d="M388 150 h24 l-4 8 h-16Z" fill="#4b4a3e" stroke-width="3.5"/>
+    <path d="M386 158 h28 l4 34 h-36Z" fill="#ffd27a" stroke-width="4"/>
+    <path d="M400 168 q-6 8 0 16 q6 -8 0 -16" fill="#f07a2a" stroke-width="2.5"/>
+    <path d="M380 192 h40 v6 h-40Z" fill="#4b4a3e" stroke-width="3.5"/>
+    <!-- balcão de caixotes -->
+    <path d="M230 270 h170 v80 h-170Z" fill="#a07a4c" stroke-width="5"/>
+    <path d="M230 296 h170 M230 322 h170 M260 270 v80 M370 270 v80" stroke-width="3" fill="none"/>
+    <path d="M400 262 h180 v88 h-180Z" fill="#8f6b42" stroke-width="5"/>
+    <path d="M400 290 h180 M400 320 h180 M420 262 l140 88 M560 262 l-140 88" stroke-width="3" fill="none"/>
+    <!-- tampa do balcão -->
+    <path d="M218 258 h372 l-6 14 h-360Z" fill="#6b4a2e" stroke-width="5"/>
+    <!-- itens à venda -->
+    <path d="M270 258 l6 -30 h20 l6 30Z" fill="#6f8f6a" stroke-width="4"/>
+    <path d="M278 228 h16 v-10 h-16Z" fill="#9a6a3a" stroke-width="3"/>
+    <ellipse cx="350" cy="250" rx="26" ry="10" fill="#7d6a52" stroke-width="4"/>
+    <path d="M330 248 q20 -18 40 0" fill="#9a8a6a" stroke-width="3.5"/>
+    <!-- bugiganga enferrujada brilhante em destaque -->
+    <path d="M440 256 q-6 -24 18 -30 q26 -4 30 20 q2 10 -6 12Z" fill="#b5743a" stroke-width="4.5"/>
+    <circle cx="462" cy="238" r="6" fill="#ffe7a0" stroke-width="3"/>
+    <path d="M470 214 l4 -10 M484 222 l9 -6 M452 214 l-3 -10" stroke="#ffe7a0" stroke-width="3"/>
+    <path d="M500 258 v-22 h28 v22" fill="#5e6650" stroke-width="4"/>
+    <path d="M504 236 l10 -10 l10 10" fill="none" stroke-width="3.5"/>
+    <!-- sacos ao lado -->
+    <path d="M600 350 q-14 -50 10 -70 l-6 -12 h26 l-4 12 q26 22 10 70Z" fill="#b09a72" stroke-width="5"/>
+    <path d="M604 268 l24 0" stroke-width="3"/>
+    <path d="M190 352 q-10 -40 12 -54 l-4 -10 h22 l-4 10 q20 18 8 54Z" fill="#a08a64" stroke-width="5"/>
+    <!-- olhos no escuro atrás da lona (vulto) -->
+    <ellipse cx="505" cy="160" rx="0" ry="0" fill="none" stroke="none"/>
+    <!-- capim frente -->
+    <path d="M0 450 L0 390 Q30 375 50 405 L62 355 L76 410 Q95 370 112 420 L130 450Z" fill="#3e4a2c" stroke-width="4"/>
+    <path d="M800 450 L800 380 Q772 372 756 402 L742 352 L728 408 Q710 372 690 420 L672 450Z" fill="#3e4a2c" stroke-width="4"/>
+  </g>
+</svg>

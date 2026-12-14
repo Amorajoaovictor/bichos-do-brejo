@@ -1,0 +1,10 @@
+{
+  "origem": "Imagem editada pelo usuário",
+  "base": "../chupeta-frontal-estudo-v2/ritmo-expressivo.json",
+  "quadrosAura": [
+    "quadros/down-00.png",
+    "quadros/down-01.png"
+  ],
+  "recuperacao": "../chupeta-sorriso-estudo/quadros/",
+  "duracaoMs": 3500
+}

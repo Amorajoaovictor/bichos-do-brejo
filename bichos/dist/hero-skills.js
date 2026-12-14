@@ -1,0 +1,140 @@
+// Skills de todos os heróis. Fusível usa as de fusivel-skills.js; Farrapo e Graxinin estão aqui.
+// `legacy: true` marca a especial antiga do herói, que continua usando o caminho original
+// do combate (rajada da Metralhadora, Garrafada com sangramento).
+import { FUSIVEL_SKILLS } from './fusivel-skills.js';
+
+export const RABBIT_SKILLS = [
+  {
+    id: 'metralhadora',
+    legacy: true,
+    name: 'Metralhadora de cocô',
+    icon: 'barrage',
+    target: 'enemy',
+    manaCost: 8,
+    range: 4,
+    stats: '10 tiros × 1 dano · alcance 4',
+    note: '8 mana · 25% crítico por tiro',
+    description: 'Dispara 10 bolinhas de 1 de dano; cada uma tem 25% de chance de crítico (2 de dano).',
+  },
+  {
+    id: 'mula',
+    name: 'Coice de Mula',
+    icon: 'kick',
+    target: 'enemy',
+    manaCost: 4,
+    range: 1,
+    damage: 8,
+    pushCells: 2,
+    slamDamage: 3,
+    contusaoStacks: 1,
+    contusaoTurns: 2,
+    stats: '8 dano · empurra 2 · alcance 1',
+    note: '4 mana · Bateu: +3 e Contusão',
+    description: 'Coice que empurra o alvo 2 casas. Se ele bater em parede, objeto ou outro bicho: +3 de dano e Contusão (leva +1 de dano por golpe por 2 turnos).',
+  },
+  {
+    id: 'bomba',
+    name: 'Bomba de Cocô',
+    icon: 'burst',
+    target: 'area',
+    manaCost: 6,
+    range: 4,
+    radius: 1,
+    damage: 5,
+    contusaoStacks: 1,
+    contusaoTurns: 2,
+    stats: '5 dano área 3×3 · alcance 4',
+    note: '6 mana · Área + Contusão',
+    description: 'Um cocô enorme que estoura em 3×3 casas: 5 de dano nos inimigos e Contusão (+1 de dano recebido por golpe, 2 turnos).',
+  },
+  {
+    id: 'orelha',
+    name: 'Orelha em Pé',
+    icon: 'buff',
+    target: 'self',
+    manaCost: 4,
+    range: 0,
+    damage: 6,
+    stats: 'Vigia · coice de 6',
+    note: '4 mana · Até o próximo turno',
+    description: 'Fica de vigia até o próximo turno: dá um coice de 6 no primeiro inimigo que agir ao lado dele.',
+  },
+];
+
+export const RACCOON_SKILLS = [
+  {
+    id: 'garrafada',
+    legacy: true,
+    name: 'Garrafada',
+    icon: 'bottle',
+    target: 'enemy',
+    manaCost: 6,
+    range: 3,
+    stats: '12 dano · alcance 3',
+    note: '6 mana · Sangramento',
+    description: 'Garrafa verde de 12 de dano que faz sangrar 3 por 3 turnos.',
+  },
+  {
+    id: 'tampa',
+    name: 'Tampa de Lixo',
+    icon: 'scrap',
+    target: 'ally',
+    manaCost: 4,
+    minRange: 0,
+    range: 1,
+    shield: 6,
+    duration: 2,
+    stats: 'Escudo 6 · alcance 0–1',
+    note: '4 mana · 2 turnos',
+    description: 'Ergue a tampa: ele ou um aliado ao lado ganha um escudo que absorve 6 de dano por 2 turnos.',
+  },
+  {
+    id: 'fucar',
+    name: 'Fuçar o Lixo',
+    icon: 'can',
+    target: 'self',
+    manaCost: 2,
+    range: 0,
+    stats: 'Pega pedra, lata ou garrafa',
+    note: '2 mana · Mãos vazias',
+    description: 'Revira o lixo e sai com um objeto sorteado na mão: pedra, lata ou garrafa quebrada (a garrafa faz sangrar ao acertar).',
+  },
+  {
+    id: 'quicante',
+    name: 'Lata Quicante',
+    icon: 'chain',
+    target: 'enemy',
+    manaCost: 5,
+    range: 4,
+    damage: 7,
+    chainDamage: 4,
+    chainRange: 2,
+    maxChains: 2,
+    stats: '7 dano + 2×4 quique · alcance 4',
+    note: '5 mana · Quica em 2',
+    description: 'Arremessa uma lata de 7 de dano que quica em até 2 outros inimigos a até 2 casas (4 de dano cada).',
+  },
+  {
+    id: 'barricada',
+    name: 'Barricada de Sucata',
+    icon: 'stone',
+    target: 'cell',
+    manaCost: 4,
+    minRange: 1,
+    range: 2,
+    stats: 'Tronco numa casa · alcance 2',
+    note: '4 mana · Bloqueia e rola',
+    description: 'Joga um tronco numa casa vazia a até 2: bloqueia a passagem e pode ser empurrado com o Tronco rolante.',
+  },
+];
+
+export const HERO_SKILLS = { rabbit: RABBIT_SKILLS, rat: FUSIVEL_SKILLS, raccoon: RACCOON_SKILLS };
+export const SIGNATURE_SKILLS = { rabbit: ['metralhadora'], raccoon: ['garrafada'] };
+export const SKILL_BY_ID = Object.fromEntries(Object.values(HERO_SKILLS).flat().map((skill) => [skill.id, skill]));
+export const heroOfSkill = (skillId) => Object.keys(HERO_SKILLS).find((id) => HERO_SKILLS[id].some((s) => s.id === skillId)) ?? null;
+// Objetos que Fuçar o Lixo pode sortear.
+export const SCAVENGE_LOOT = [
+  { kind: 'rock', name: 'Pedra' },
+  { kind: 'can', name: 'Lata amassada' },
+  { kind: 'bottle', name: 'Garrafa quebrada', bleeds: true },
+];

@@ -1,0 +1,17 @@
+{
+  "character": "Fusível Eletricista (Novo Design)",
+  "action": "idle",
+  "fps": 12,
+  "durationSeconds": 1,
+  "framesPerView": 12,
+  "totalFrames": 48,
+  "views": [
+    "down",
+    "right",
+    "left",
+    "up"
+  ],
+  "frameSize": 512,
+  "groundY": 480,
+  "generator": ".openai/build-fusivel-idle-v3.mjs"
+}

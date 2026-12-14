@@ -1,0 +1,15 @@
+{
+  "character": "Fusível Eletricista (Novo Design)",
+  "action": "caminhada",
+  "title": "Caminhada",
+  "fps": 12,
+  "durationSeconds": 0.3333333333333333,
+  "framesPerView": 4,
+  "totalFrames": 4,
+  "views": [
+    "right"
+  ],
+  "frameSize": 512,
+  "groundY": 480,
+  "generator": ".openai/build-fusivel-sheet.mjs"
+}

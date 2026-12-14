@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <filter id="papel" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="37" result="n"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.11  0 0 0 0 0.09  0 0 0 0 0.08  0 0 0 0.07 0" in="n" result="g"/>
+      <feComposite in="g" in2="SourceGraphic" operator="in" result="g2"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="g2"/></feMerge>
+    </filter>
+    <linearGradient id="fundo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#55663e"/>
+      <stop offset="1" stop-color="#7a7d52"/>
+    </linearGradient>
+    <radialGradient id="brilho" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffe79a" stop-opacity="0.9"/>
+      <stop offset="0.5" stop-color="#f2c55a" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#f2c55a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g filter="url(#papel)" stroke="#1b1815" stroke-linejoin="round" stroke-linecap="round">
+    <rect width="800" height="450" fill="url(#fundo)" stroke="none"/>
+    <!-- troncos ao fundo -->
+    <path d="M60 0 h50 v260 h-50Z" fill="#4a3e2c" stroke-width="5"/>
+    <path d="M660 0 h70 v250 h-70Z" fill="#4a3e2c" stroke-width="5"/>
+    <path d="M520 0 h30 v230 h-30Z" fill="#5a4c36" stroke-width="4"/>
+    <!-- raios de luz -->
+    <path d="M300 40 L250 450 L360 450 L360 40Z" fill="#f3e3a8" opacity="0.18" stroke="none"/>
+    <path d="M470 40 L440 450 L520 450 L500 40Z" fill="#f3e3a8" opacity="0.14" stroke="none"/>
+    <!-- copas -->
+    <path d="M0 0 h800 v60 Q740 110 680 70 Q630 120 560 80 Q500 120 430 75 Q360 115 300 70 Q230 110 170 70 Q100 115 40 70 Q20 80 0 70Z" fill="#3e4a2c" stroke-width="5"/>
+    <!-- chão -->
+    <path d="M0 250 Q200 232 400 246 Q600 260 800 240 L800 450 L0 450Z" fill="#6f6a46" stroke-width="5"/>
+    <path d="M220 450 Q300 360 380 320 Q420 300 470 300 Q540 330 600 450Z" fill="#8a7a5c" stroke-width="5"/>
+    <!-- tronco caído -->
+    <path d="M70 300 Q260 262 560 256 Q680 254 720 266 L728 330 Q600 342 420 350 Q220 358 80 372Z" fill="#7a5a3a" stroke-width="6"/>
+    <ellipse cx="724" cy="298" rx="22" ry="34" fill="#c8a070" stroke-width="6"/>
+    <ellipse cx="724" cy="298" rx="12" ry="20" fill="none" stroke-width="3"/>
+    <ellipse cx="724" cy="298" rx="4" ry="7" fill="none" stroke-width="2.5"/>
+    <!-- textura da casca -->
+    <path d="M120 320 q60 -8 120 -12 M160 345 q80 -6 160 -10 M300 300 q90 -8 180 -10 M520 330 q60 -4 140 -6 M560 280 q60 -2 110 0" stroke-width="3" fill="none"/>
+    <!-- marcas de garras -->
+    <path d="M590 280 l22 30 M604 276 l22 30 M618 274 l20 28" stroke-width="5" fill="none"/>
+    <path d="M590 280 l22 30 M604 276 l22 30 M618 274 l20 28" stroke="#d8b888" stroke-width="2" fill="none"/>
+    <!-- musgo -->
+    <path d="M140 300 q20 -22 50 -16 q30 -14 60 0 q20 -8 30 6 q-60 4 -140 10Z" fill="#7d9a3a" stroke-width="4"/>
+    <path d="M440 260 q24 -18 56 -10 q26 -10 40 6 q-50 0 -96 4Z" fill="#7d9a3a" stroke-width="4"/>
+    <path d="M100 368 q30 -10 60 -4 q-20 14 -60 4Z" fill="#7d9a3a" stroke-width="3.5"/>
+    <!-- cogumelos -->
+    <path d="M216 360 v-18 h10 v18Z" fill="#efe2c4" stroke-width="3.5"/>
+    <path d="M206 344 q15 -24 30 0Z" fill="#c2483a" stroke-width="3.5"/>
+    <circle cx="218" cy="336" r="2.5" fill="#efe2c4" stroke="none"/>
+    <!-- folhas secas no tronco -->
+    <path d="M330 268 q30 -22 64 -10 q-30 22 -64 10Z" fill="#b5743a" stroke-width="4"/>
+    <path d="M378 268 q26 -26 56 -18 q-20 26 -56 18Z" fill="#a8853e" stroke-width="4"/>
+    <path d="M330 268 q30 -6 60 -10 M380 266 q24 -8 50 -16" stroke-width="2.5" fill="none"/>
+    <!-- brilho da noz -->
+    <ellipse cx="385" cy="236" rx="90" ry="70" fill="url(#brilho)" stroke="none"/>
+    <!-- noz dourada -->
+    <path d="M362 262 q-10 -30 22 -38 q32 4 26 38 q-6 10 -24 10 q-18 0 -24 -10Z" fill="#e0a83a" stroke-width="5"/>
+    <path d="M358 232 q26 -26 56 -2 q-6 8 -28 8 q-22 0 -28 -6Z" fill="#8a5a2a" stroke-width="5"/>
+    <path d="M384 220 l-2 -12" stroke-width="5"/>
+    <path d="M372 236 l4 8 M386 238 v8 M400 236 l-4 8" stroke-width="2.5"/>
+    <path d="M370 252 q4 10 10 12" stroke="#ffeab0" stroke-width="4" fill="none"/>
+    <path d="M330 210 l-12 -8 M352 190 l-4 -14 M420 190 l6 -14 M444 212 l12 -8" stroke="#ffe79a" stroke-width="4"/>
+    <!-- cascas de noz quebradas no chão -->
+    <path d="M480 400 q14 -22 34 -6 q-12 10 -34 6Z" fill="#8a5a2a" stroke-width="3.5"/>
+    <path d="M300 410 q10 -18 28 -8 q-10 12 -28 8Z" fill="#8a5a2a" stroke-width="3.5"/>
+    <!-- samambaia frente -->
+    <path d="M0 450 L0 380 Q40 370 60 400 L74 350 L88 404 Q108 364 124 418 L140 450Z" fill="#3e4a2c" stroke-width="4"/>
+    <path d="M800 450 L800 372 Q770 364 754 396 L740 346 L726 402 Q708 366 690 418 L672 450Z" fill="#3e4a2c" stroke-width="4"/>
+  </g>
+</svg>

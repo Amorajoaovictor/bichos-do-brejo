@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <filter id="papel" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="23" result="n"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.11  0 0 0 0 0.09  0 0 0 0 0.08  0 0 0 0.07 0" in="n" result="g"/>
+      <feComposite in="g" in2="SourceGraphic" operator="in" result="g2"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="g2"/></feMerge>
+    </filter>
+    <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c98a5a"/>
+      <stop offset="0.6" stop-color="#e2b07a"/>
+      <stop offset="1" stop-color="#cfb68a"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#papel)" stroke="#1b1815" stroke-linejoin="round" stroke-linecap="round">
+    <rect width="800" height="450" fill="url(#ceu)" stroke="none"/>
+    <!-- sol baixo -->
+    <circle cx="150" cy="150" r="44" fill="#f3d49a" stroke-width="4"/>
+    <!-- árvores ao fundo -->
+    <path d="M0 215 Q40 150 90 180 Q130 120 190 175 Q230 150 260 200 L260 260 L0 260Z" fill="#6a6a4a" stroke-width="4"/>
+    <path d="M520 205 Q570 130 630 170 Q680 110 740 165 Q775 150 800 175 L800 260 L520 260Z" fill="#6a6a4a" stroke-width="4"/>
+    <!-- chão -->
+    <path d="M0 240 Q200 222 400 236 Q600 250 800 232 L800 450 L0 450Z" fill="#7d7a52" stroke-width="5"/>
+    <!-- névoa baixa -->
+    <path d="M0 262 Q120 248 240 262 Q360 274 480 258 Q620 246 800 262 L800 290 Q600 280 420 292 Q220 300 0 286Z" fill="#efe2c4" opacity="0.55" stroke="none"/>
+    <path d="M0 400 Q150 388 300 402 Q450 414 600 398 Q720 388 800 398 L800 420 Q600 414 400 424 Q200 428 0 420Z" fill="#efe2c4" opacity="0.4" stroke="none"/>
+    <!-- poças d'água -->
+    <ellipse cx="610" cy="370" rx="70" ry="16" fill="#9ab0a2" stroke-width="4"/>
+    <path d="M580 366 h30" stroke="#d8e6dc" stroke-width="3"/>
+    <!-- toco de madeira -->
+    <path d="M220 360 v-80 q0 -14 50 -14 q50 0 50 14 v80 q-20 14 -50 12 q-30 2 -50 -12Z" fill="#8a6440" stroke-width="5"/>
+    <ellipse cx="270" cy="280" rx="50" ry="14" fill="#c8a070" stroke-width="5"/>
+    <ellipse cx="270" cy="280" rx="28" ry="7" fill="none" stroke-width="3"/>
+    <ellipse cx="270" cy="280" rx="10" ry="3" fill="none" stroke-width="2.5"/>
+    <path d="M240 300 v50 M300 300 v46 M268 310 v40" stroke-width="3" fill="none"/>
+    <path d="M222 340 q-14 10 -24 26 M318 340 q14 10 22 24" stroke-width="5" fill="none"/>
+    <!-- folhas no chão -->
+    <g stroke-width="3.5">
+      <path d="M380 395 q20 -20 44 -6 q-20 18 -44 6Z" fill="#a8853e"/>
+      <path d="M520 410 q18 -22 44 -10 q-22 20 -44 10Z" fill="#9c6a3a"/>
+      <path d="M170 410 q22 -14 42 0 q-22 14 -42 0Z" fill="#8f8a3e"/>
+      <path d="M470 330 q14 -16 32 -6 q-16 14 -32 6Z" fill="#b5743a"/>
+    </g>
+    <!-- encomenda -->
+    <g transform="rotate(-8 430 340)">
+      <path d="M360 300 h140 v80 h-140Z" fill="#c9a774" stroke-width="5"/>
+      <path d="M360 300 l20 -22 h140 l-20 22Z" fill="#dcbd8a" stroke-width="5"/>
+      <path d="M500 300 l20 -22 v80 l-20 22Z" fill="#a88456" stroke-width="5"/>
+      <!-- barbante -->
+      <path d="M430 300 v80 M360 340 h140 M430 300 l20 -22 M500 340 l20 -22" stroke="#efe2c4" stroke-width="6" fill="none"/>
+      <path d="M430 300 v80 M360 340 h140 M430 300 l20 -22 M500 340 l20 -22" stroke="#1b1815" stroke-width="1.5" fill="none"/>
+      <!-- laço -->
+      <path d="M440 290 q-26 -20 -18 -4 q4 10 18 4Z" fill="#efe2c4" stroke-width="3.5"/>
+      <path d="M440 290 q20 -26 22 -8 q0 10 -22 8Z" fill="#efe2c4" stroke-width="3.5"/>
+      <!-- selo de cera -->
+      <circle cx="465" cy="355" r="13" fill="#b03a2e" stroke-width="4"/>
+      <path d="M459 355 l6 -6 l6 6 l-6 6Z" fill="none" stroke-width="2.5"/>
+      <!-- etiqueta -->
+      <path d="M375 312 h40 v22 h-40Z" fill="#efe2c4" stroke-width="3.5"/>
+      <path d="M381 320 h26 M381 327 h18" stroke-width="2.5"/>
+      <!-- rasgo -->
+      <path d="M370 375 l10 -10 l8 8 l8 -6" fill="none" stroke-width="3"/>
+    </g>
+    <!-- penas soltas -->
+    <g stroke-width="3.5">
+      <path d="M560 300 q30 -30 60 -24 q-20 28 -60 24Z" fill="#9aa3aa"/>
+      <path d="M560 300 q30 -12 54 -22" fill="none" stroke-width="2.5"/>
+      <path d="M330 270 q10 -34 36 -42 q0 30 -36 42Z" fill="#b6bec4"/>
+      <path d="M330 270 q14 -20 32 -38" fill="none" stroke-width="2.5"/>
+      <path d="M520 190 q16 -18 36 -16 q-12 20 -36 16Z" fill="#b6bec4"/>
+    </g>
+    <!-- juncos -->
+    <g fill="#55642f" stroke-width="4">
+      <path d="M690 420 Q690 330 715 250 Q706 340 708 420Z"/>
+      <path d="M712 420 Q732 330 765 275 Q742 350 728 420Z"/>
+      <path d="M100 420 Q90 340 70 270 Q100 340 116 420Z"/>
+    </g>
+    <rect x="707" y="236" width="13" height="38" rx="6.5" fill="#6b4a2e" stroke-width="4"/>
+    <rect x="62" y="258" width="13" height="36" rx="6.5" fill="#6b4a2e" stroke-width="4"/>
+    <!-- capim frente -->
+    <path d="M0 450 L0 395 Q30 380 50 410 L60 360 L75 412 Q95 372 110 420 L130 450Z" fill="#55642f" stroke-width="4"/>
+    <path d="M800 450 L800 388 Q770 378 755 405 L740 358 L728 410 Q710 376 690 420 L670 450Z" fill="#55642f" stroke-width="4"/>
+  </g>
+</svg>

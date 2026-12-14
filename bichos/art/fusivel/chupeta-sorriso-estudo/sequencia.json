@@ -1,0 +1,8 @@
+{
+  "base": "../chupeta-frontal-estudo-v2/ritmo-expressivo.json",
+  "substituicoes": {
+    "8": "quadros/down-00.png",
+    "9": "quadros/down-01.png"
+  },
+  "duracaoMs": 3500
+}

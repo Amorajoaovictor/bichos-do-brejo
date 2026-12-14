@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pernilongo — prévia de animação</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#17251f;color:#efe4cd;font:16px system-ui,sans-serif;display:grid;place-items:center;padding:24px}main{width:min(940px,100%);background:#263b30;border:2px solid #536249;border-radius:16px;padding:20px;box-shadow:0 16px 50px #07110d8c}h1{font:700 clamp(30px,5vw,48px) Georgia,serif;margin:0 0 8px}.intro{margin:0 0 18px;color:#d1c9b1}.layout{display:grid;grid-template-columns:minmax(270px,1fr) 300px;gap:20px}.stage{min-height:380px;background:radial-gradient(circle at 50% 62%,#5b6d49 0 23%,#394d3b 65%,#28382e);border:1px solid #77816a;border-radius:14px;display:grid;place-items:center;overflow:hidden}.stage img{width:min(100%,440px);image-rendering:auto;filter:drop-shadow(0 18px 8px #111b18b0)}.controls{display:grid;align-content:start;gap:13px}label{display:grid;gap:5px;font-weight:700}select,input,button{font:inherit}select,input[type=range]{width:100%}select,button{background:#e7d9b9;color:#232c24;border:0;border-radius:8px;padding:9px}button{cursor:pointer;font-weight:700}button:hover{background:#fff0c6}.row{display:flex;gap:8px}.row button{flex:1}.readout{font-variant-numeric:tabular-nums;color:#eec19a}.note{color:#d1c9b1;line-height:1.45}@media(max-width:700px){.layout{grid-template-columns:1fr}.stage{min-height:300px}}
+</style>
+</head>
+<body><main><h1>Pernilongo</h1><p class="intro">Preto, faminto e perto demais de estourar. 5 / 14 HP ao entrar no combate.</p><div class="layout"><div class="stage"><img id="sprite" alt="Pernilongo animado"></div><div class="controls"><label>Vista<select id="view"><option value="right">Direita</option><option value="left">Esquerda</option><option value="down">Frente</option><option value="up">Costas</option></select></label><label>Ação<select id="action"><option value="idle">Repouso</option><option value="walk">Voo / movimento</option><option value="mosquitoBite">Picada</option><option value="hit">Dano</option><option value="death">Derrota</option><option value="burst">Estouro de sangue</option></select></label><label>Quadro<input id="frame" type="range" min="0" max="8" value="0"></label><div class="readout" id="readout"></div><div class="row"><button id="pause">Pausar</button><button id="slow">0,5×</button><button id="normal">1×</button><button id="fast">1,5×</button></div><p class="note">A picada causa 3 de dano e cura até 3 HP. Ao ultrapassar 14 HP, o pernilongo estoura e morre. Escolha uma vista, pause e arraste o quadro para inspecionar.</p></div></div></main>
+<script type="module">
+import {MOSQUITO_SEQUENCES,MOSQUITO_DURATIONS,mosquitoPose} from '../../../mosquito-frames.js';
+const $=id=>document.getElementById(id),sprite=$('sprite'),view=$('view'),action=$('action'),frame=$('frame'),readout=$('readout');
+let paused=false,speed=1,elapsed=0,last=performance.now(),manualFrame=null;
+function draw(){const kind=action.value,duration=MOSQUITO_DURATIONS[kind],progress=(elapsed%duration)/duration,index=manualFrame??mosquitoPose(kind,progress);sprite.src=`quadros/${view.value}-${index}.png`;frame.value=index;readout.textContent=`Quadro ${index} / 8 · ${manualFrame!==null?'inspeção':kind==='burst'?'sangue demais':kind==='mosquitoBite'?'picada · cura no contato':kind}`;}
+function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!paused)elapsed+=dt*speed;draw();requestAnimationFrame(tick);}requestAnimationFrame(tick);
+for(const control of [view,action])control.addEventListener('change',()=>{elapsed=0;manualFrame=null;draw();});
+frame.addEventListener('input',()=>{paused=true;manualFrame=Number(frame.value);$('pause').textContent='Retomar';const sequence=MOSQUITO_SEQUENCES[action.value],index=sequence.indexOf(manualFrame);if(index>=0)elapsed=index/sequence.length*MOSQUITO_DURATIONS[action.value];draw();});
+$('pause').addEventListener('click',()=>{paused=!paused;if(!paused)manualFrame=null;$('pause').textContent=paused?'Retomar':'Pausar';});
+for(const [id,value] of [['slow',.5],['normal',1],['fast',1.5]])$(id).addEventListener('click',()=>speed=value);
+</script></body></html>

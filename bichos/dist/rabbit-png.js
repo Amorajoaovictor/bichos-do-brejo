@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import {RABBIT_PNG_ROOT,RABBIT_PNG_VIEWS,RABBIT_PNG_TIMING,RABBIT_PNG_POSES,RABBIT_RELIEF_HOLD,rabbitFrame,rabbitFrameURL,barrageFlush} from './rabbit-png-frames.js';
+import {RABBIT_PNG_ROOT,RABBIT_PNG_VIEWS,RABBIT_PNG_TIMING,RABBIT_PNG_POSES,RABBIT_RELIEF_HOLD,RABBIT_BOMB_FRAMES,rabbitFrame,rabbitFrameURL,rabbitBombFrame,rabbitBombFrameURL,barrageFlush} from './rabbit-png-frames.js';
 import {movementSample} from './animation.js';
 
 const smooth=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
@@ -22,6 +22,14 @@ function loadFrames(){
       frames.set(`${view}/${i}`,texture);
     })));
     for(const view of RABBIT_PNG_VIEWS)for(let i=available;i<RABBIT_PNG_POSES;i++)frames.set(`${view}/${i}`,frames.get(`${view}/15`));
+    // Bomba de Cocô: quadros próprios. Se faltarem, a ação cai nas poses aprovadas.
+    await Promise.all(RABBIT_PNG_VIEWS.flatMap(view=>RABBIT_BOMB_FRAMES.map(async(_,i)=>{
+      try{
+        const texture=await loader.loadAsync(rabbitBombFrameURL(view,i));
+        texture.colorSpace=THREE.SRGBColorSpace;texture.generateMipmaps=false;texture.minFilter=THREE.LinearFilter;
+        frames.set(`bomb/${view}/${i}`,texture);
+      }catch(error){console.warn('Quadro da bomba ausente:',view,i,error);}
+    })));
     return frames;
   })();
 }
@@ -30,43 +38,61 @@ function loadFrames(){
 export async function installRabbitPng(rig){
   const {root,art}=rig,frames=await loadFrames();
   art.position.set(0,0,0);art.scale.set(1,1,1);
-  const flush={value:0};
+  const flush={value:0},shaderFlush={value:0},back={value:0};
   const material=new THREE.MeshBasicMaterial({transparent:true,depthTest:false,depthWrite:false,side:THREE.DoubleSide,toneMapped:false});
   material.onBeforeCompile=shader=>{
-    shader.uniforms.rabbitFlush=flush;
-    shader.fragmentShader='uniform float rabbitFlush;\n'+shader.fragmentShader;
+    shader.uniforms.rabbitFlush=shaderFlush;shader.uniforms.rabbitBack=back;
+    shader.fragmentShader='uniform float rabbitFlush;\nuniform float rabbitBack;\n'+shader.fragmentShader;
+    // De costas a nuca é toda creme: ali a cabeça inteira avermelha, até a curva do
+    // pescoço (mesma elipse de .openai/build-rabbit-bomb.mjs), poupando o contorno.
     shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
-      float skin = smoothstep(0.08,0.25,diffuseColor.r) * (1.0-smoothstep(0.73,0.88,diffuseColor.g));
-      float head = smoothstep(0.28,0.33,vMapUv.y);
+      float frontSkin = smoothstep(0.08,0.25,diffuseColor.r) * (1.0-smoothstep(0.73,0.88,diffuseColor.g));
+      float backSkin = 0.72*smoothstep(0.03,0.15,(diffuseColor.r+diffuseColor.g+diffuseColor.b)/3.0);
+      vec2 px = vec2(vMapUv.x*512.0, (1.0-vMapUv.y)*512.0);
+      float dy = max(0.0, px.y-246.0)/112.0, dx = (px.x-256.0)/158.0;
+      float backHead = dy > 0.0 ? 1.0-smoothstep(0.86,1.02,length(vec2(dx,dy))) : 1.0;
+      float skin = mix(frontSkin, backSkin, rabbitBack);
+      float head = mix(smoothstep(0.28,0.33,vMapUv.y), backHead, rabbitBack);
       diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb*vec3(1.05,0.48,0.43), rabbitFlush*skin*head);`);
   };
-  material.customProgramCacheKey=()=> 'farrapo-png-flush-v1';
+  material.customProgramCacheKey=()=> 'farrapo-png-flush-v2';
   const plane=new THREE.Mesh(new THREE.PlaneGeometry(1.7,1.7),material);plane.position.y=.74375;art.add(plane);
   const parts={sprite:plane};
   for(const name of ['body','head','muzzle','tail','armR','legR','rage','mut_horn','mut_eye','mut_tail']){parts[name]=new THREE.Group();art.add(parts[name]);}
   parts.rage.visible=false;
   Object.assign(rig,{pngRig:true,id:'rabbit',parts,direction:'down',facing:1,artOrigin:art.position.clone(),artScale:art.scale.clone(),air:0,recoil:null,death:null,bleedTick:null,actionActive:false,expression:'neutral',faceFlush:0,frameIndex:0,frameKind:'idle'});
   rig.resetPose=()=>{art.position.copy(rig.artOrigin);art.rotation.z=0;art.scale.copy(rig.artScale);rig.air=0;};
+  const useMap=texture=>{if(material.map!==texture){const first=!material.map;material.map=texture;if(first)material.needsUpdate=true;}};
   rig.showPose=index=>{
     const texture=frames.get(`${rig.direction}/${index}`);
     if(!texture)throw new Error(`Quadro inválido: ${index}`);
-    if(material.map!==texture){const first=!material.map;material.map=texture;if(first)material.needsUpdate=true;}
-    rig.frameIndex=index;
+    useMap(texture);rig.frameIndex=index;rig.bombFrame=null;shaderFlush.value=flush.value;
+  };
+  // Os quadros da bomba já trazem a vermelhidão pintada: o shader não pinta de novo.
+  // frameIndex guarda a pose aprovada equivalente, que o retrato continua usando.
+  rig.showBombFrame=p=>{
+    const index=rabbitBombFrame(p),spec=RABBIT_BOMB_FRAMES[index],texture=frames.get(`bomb/${rig.direction}/${index}`);
+    if(!texture||p>=1){rig.showPose(rabbitFrame('bomb',p));return;}
+    useMap(texture);rig.frameIndex=spec.pose;rig.bombFrame=index;
+    flush.value=rig.faceFlush=spec.flush;shaderFlush.value=0;
   };
   rig.showActionFrame=(kind,p)=>{
     const reliefProgress=1-Math.max(0,rig.emotionLeft??0)/RABBIT_RELIEF_HOLD;
-    rig.showPose(rabbitFrame(kind,p,rig.expression,reliefProgress));rig.frameKind=kind;
+    rig.frameKind=kind;
+    if(kind==='bomb'){rig.showBombFrame(p);return true;}
+    rig.showPose(rabbitFrame(kind,p,rig.expression,reliefProgress));
     if(kind==='barrage')rig.setFaceFlush(barrageFlush(p));
     return true;
   };
   rig.setDirection=view=>{
     if(!RABBIT_PNG_VIEWS.includes(view))throw new Error(`Direção inválida: ${view}`);
-    rig.direction=view;material.map=frames.get(`${view}/${rig.frameIndex}`);
+    rig.direction=view;back.value=view==='up'?1:0;
+    material.map=rig.bombFrame!=null?frames.get(`bomb/${view}/${rig.bombFrame}`)??frames.get(`${view}/${rig.frameIndex}`):frames.get(`${view}/${rig.frameIndex}`);
   };
   rig.reliefDuration=RABBIT_RELIEF_HOLD;
   rig.prepareActionFrames=()=>Promise.resolve();
   rig.clearActionFrame=()=>{rig.resetPose();rig.showActionFrame('idle',0);};
-  rig.setFaceFlush=amount=>{rig.faceFlush=Math.max(0,Math.min(1,amount));flush.value=rig.faceFlush;};
+  rig.setFaceFlush=amount=>{rig.faceFlush=Math.max(0,Math.min(1,amount));flush.value=rig.faceFlush;shaderFlush.value=rig.bombFrame!=null?0:rig.faceFlush;};
   rig.onExpression=()=>{if(!rig.actionActive&&!rig.death&&!rig.recoil&&!rig.bleedTick)rig.showActionFrame('idle',0);};
   rig.idlePose=time=>{
     rig.resetPose();
