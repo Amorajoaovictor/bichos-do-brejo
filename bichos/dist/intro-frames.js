@@ -70,7 +70,8 @@ export const INTRO_SCENES=[
   {id:'maus-tratos',duration:8,backdrop:'quintal',
     captions:[[.6,3.8,'Tigela vazia. Corrente curta.'],[4.2,7.6,'E gritos, todo santo dia.']],
     human:[[0,1.25],[2.2,.78],[8,.74]],
-    stomps:[2.4,5.2,6.6],
+    // Quadros em que a bota bate no chão no vídeo maus-tratos.mp4 (medido no vídeo).
+    stomps:[2.5,5.27],
     actors:{
       rabbit:[[0,.46,.84,'idle','right']],
       rat:[[0,.32,.87,'idle','right']],
@@ -144,6 +145,14 @@ export function humanX(scene,local){
   const [t0,x0]=keys[i],next=keys[i+1];
   if(!next)return x0;
   return x0+(next[1]-x0)*ease(Math.min(1,(local-t0)/(next[0]-t0)));
+}
+// Pisões cujo instante (tempo global da abertura) caiu entre `from` (exclusivo) e `to` (inclusivo).
+// Pulos grandes (Pular, fim da abertura) não disparam som.
+export function stompsBetween(from,to){
+  if(!(to>from)||to-from>.25)return [];
+  const hits=[];let start=0;
+  for(const scene of INTRO_SCENES){for(const h of scene.stomps??[]){const g=start+h;if(g>from&&g<=to)hits.push(g);}start+=scene.duration;}
+  return hits;
 }
 // Intensidade (0–1) do tremor de uma pisada ou da porta batendo.
 export function shakeAt(scene,local){

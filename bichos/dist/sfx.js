@@ -245,3 +245,246 @@ export function playLevelUpSfx(kind) {
     return false;
   }
 }
+
+// ---------- Pisão da abertura ----------
+// Camadas feitas de ruído filtrado (soam como madeira e corpo, não como bumbo eletrônico),
+// passando por uma sala curta gerada em código.
+
+let stompRoom = null;
+let longNoise = null;
+
+function getLongNoise(ctx) {
+  if (longNoise && longNoise.sampleRate === ctx.sampleRate) return longNoise;
+  const length = Math.floor(ctx.sampleRate * 2.5);
+  const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+  // ruído "marrom": mais grave e encorpado que o branco
+  let last = 0;
+  for (let i = 0; i < length; i++) {
+    last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02;
+    data[i] = last * 3.5;
+  }
+  longNoise = buffer;
+  return buffer;
+}
+
+function getStompRoom(ctx) {
+  if (stompRoom && stompRoom.context === ctx) return stompRoom;
+  const make = (seconds, decay) => {
+    const length = Math.floor(ctx.sampleRate * seconds);
+    const ir = ctx.createBuffer(2, length, ctx.sampleRate);
+    for (let ch = 0; ch < 2; ch++) {
+      const d = ir.getChannelData(ch);
+      for (let i = 0; i < length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, decay);
+    }
+    return ir;
+  };
+  const build = (seconds, decay, wet) => {
+    const conv = ctx.createConvolver();
+    conv.buffer = make(seconds, decay);
+    const gain = ctx.createGain();
+    gain.gain.value = wet;
+    conv.connect(gain);
+    gain.connect(sfxCompressor);
+    return conv;
+  };
+  stompRoom = { context: ctx, room: build(0.7, 3.2, 0.35), hall: build(2.2, 2.4, 0.45) };
+  return stompRoom;
+}
+
+// Ruído filtrado com envelope; o filtro pode descer de `freq` até `endFreq` (dá o "peso" do baque).
+function stompNoise(ctx, out, { start = 0, dur = 0.2, gain = 0.3, type = 'lowpass', freq = 400, endFreq = null, q = 0.8, brown = false, attack = 0.003 }) {
+  const now = ctx.currentTime + start;
+  const src = ctx.createBufferSource();
+  src.buffer = brown ? getLongNoise(ctx) : getNoiseBuffer(ctx);
+  src.loop = true;
+  const filter = ctx.createBiquadFilter();
+  filter.type = type;
+  filter.frequency.setValueAtTime(freq, now);
+  if (endFreq) filter.frequency.exponentialRampToValueAtTime(endFreq, now + dur);
+  filter.Q.setValueAtTime(q, now);
+  const env = ctx.createGain();
+  env.gain.setValueAtTime(0.0001, now);
+  env.gain.linearRampToValueAtTime(gain, now + attack);
+  env.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+  src.connect(filter);
+  filter.connect(env);
+  for (const node of out) env.connect(node);
+  src.start(now, Math.random() * 1.5);
+  src.stop(now + dur + 0.05);
+}
+
+// Tom curto com corpo (sem a varredura longa de bumbo).
+function stompTone(ctx, out, { start = 0, freq = 120, endFreq = null, dur = 0.2, gain = 0.3, type = 'sine' }) {
+  const now = ctx.currentTime + start;
+  const osc = ctx.createOscillator();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, now);
+  if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, now + dur * 0.6);
+  const env = ctx.createGain();
+  env.gain.setValueAtTime(0.0001, now);
+  env.gain.linearRampToValueAtTime(gain, now + 0.003);
+  env.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+  osc.connect(env);
+  for (const node of out) env.connect(node);
+  osc.start(now);
+  osc.stop(now + dur + 0.05);
+}
+
+// Rangido de tábua: dente-de-serra lento num filtro estreito.
+function stompCreak(ctx, out, { start = 0, dur = 0.5, gain = 0.05, freq = 340 }) {
+  const now = ctx.currentTime + start;
+  const osc = ctx.createOscillator();
+  osc.type = 'sawtooth';
+  osc.frequency.setValueAtTime(38, now);
+  osc.frequency.linearRampToValueAtTime(22, now + dur);
+  const filter = ctx.createBiquadFilter();
+  filter.type = 'bandpass';
+  filter.frequency.setValueAtTime(freq, now);
+  filter.frequency.linearRampToValueAtTime(freq * 1.35, now + dur);
+  filter.Q.setValueAtTime(9, now);
+  const env = ctx.createGain();
+  env.gain.setValueAtTime(0.0001, now);
+  env.gain.linearRampToValueAtTime(gain, now + dur * 0.25);
+  env.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+  osc.connect(filter);
+  filter.connect(env);
+  for (const node of out) env.connect(node);
+  osc.start(now);
+  osc.stop(now + dur + 0.05);
+}
+
+export const STOMP_VARIANTS = {
+  madeira: 'Bota pesada no assoalho de madeira, com sala',
+  trovao: 'Estrondo de cinema: baque enorme com eco longo',
+  quadrinho: 'Seco e curto, estilo desenho animado',
+  rangido: 'Madeira com tábua rangendo e coisas tremendo',
+};
+const STOMP_STORAGE_KEY = 'brejo.stomp.v1';
+export let stompVariant = (() => {
+  try { const v = localStorage.getItem(STOMP_STORAGE_KEY); if (v && STOMP_VARIANTS[v]) return v; } catch {}
+  return 'madeira';
+})();
+// Escolhida na página /art/abertura/pisao-teste.html e lembrada neste navegador.
+export function setStompVariant(name) {
+  if (STOMP_VARIANTS[name]) {
+    stompVariant = name;
+    try { localStorage.setItem(STOMP_STORAGE_KEY, name); } catch {}
+  }
+  return stompVariant;
+}
+
+/**
+ * Pisão de bota no chão, tocado no quadro exato do impacto na abertura.
+ * @param {keyof STOMP_VARIANTS} [variant]
+ */
+export function playStompSfx(variant = stompVariant) {
+  if (!soundEnabled) return false;
+  const ctx = ensureContext();
+  if (!ctx) return false;
+  try {
+    const { room, hall } = getStompRoom(ctx);
+    const dry = [sfxCompressor];
+    const wet = [sfxCompressor, room];
+    if (variant === 'trovao') {
+      const big = [sfxCompressor, hall];
+      stompNoise(ctx, big, { dur: 0.05, gain: 0.7, type: 'bandpass', freq: 2200, q: 0.9 });
+      stompNoise(ctx, big, { dur: 0.5, gain: 1.2, type: 'lowpass', freq: 900, endFreq: 90, q: 1.2 });
+      stompNoise(ctx, big, { dur: 1.8, gain: 1.4, type: 'lowpass', freq: 160, endFreq: 50, brown: true, attack: 0.01 });
+      stompTone(ctx, big, { freq: 72, endFreq: 46, dur: 0.9, gain: 0.8 });
+      stompNoise(ctx, big, { start: 0.08, dur: 1.2, gain: 0.12, type: 'bandpass', freq: 600, q: 4 });
+    } else if (variant === 'quadrinho') {
+      stompNoise(ctx, dry, { dur: 0.04, gain: 0.9, type: 'highpass', freq: 1500, q: 0.7 });
+      stompTone(ctx, dry, { freq: 180, endFreq: 70, dur: 0.16, gain: 0.9, type: 'triangle' });
+      stompNoise(ctx, dry, { dur: 0.18, gain: 1, type: 'lowpass', freq: 700, endFreq: 120, q: 1.5 });
+    } else {
+      // madeira (e base do rangido): estalo da sola, "toc" oco das tábuas, corpo grave, sala
+      stompNoise(ctx, wet, { dur: 0.035, gain: 0.8, type: 'bandpass', freq: 2600, q: 1.2 });
+      stompNoise(ctx, wet, { dur: 0.22, gain: 0.9, type: 'bandpass', freq: 240, endFreq: 150, q: 5 });
+      stompNoise(ctx, wet, { dur: 0.35, gain: 1.1, type: 'lowpass', freq: 600, endFreq: 80, q: 1.4 });
+      stompTone(ctx, wet, { freq: 110, endFreq: 62, dur: 0.3, gain: 0.55 });
+      stompNoise(ctx, wet, { start: 0.01, dur: 0.6, gain: 0.5, type: 'lowpass', freq: 140, brown: true, attack: 0.008 });
+      if (variant === 'rangido') {
+        stompCreak(ctx, wet, { start: 0.05, dur: 0.55, gain: 0.07, freq: 320 });
+        // pratos e garrafas tremendo na prateleira
+        for (let i = 0; i < 6; i++) {
+          stompNoise(ctx, wet, { start: 0.06 + i * 0.045 + Math.random() * 0.02, dur: 0.05, gain: 0.05 * (1 - i / 7), type: 'bandpass', freq: 3200 + Math.random() * 1800, q: 8 });
+        }
+      }
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// ---------- Trilha da abertura (piano e percussão leve) ----------
+let musicBus = null;
+
+function getMusicBus(ctx) {
+  if (musicBus && musicBus.context === ctx) return musicBus;
+  const gain = ctx.createGain();
+  gain.gain.value = 0.8;
+  gain.connect(sfxCompressor);
+  // um pouco de sala para o piano não soar seco
+  gain.connect(getStompRoom(ctx).room);
+  musicBus = gain;
+  return gain;
+}
+
+function musicPiano(ctx, bus, now, f, d, g) {
+  const ring = Math.max(0.6, d + 0.5);
+  const parts = [
+    { type: 'triangle', mul: 1, gain: g, dur: ring },
+    { type: 'sine', mul: 1.003, gain: g * 0.5, dur: ring },
+    { type: 'sine', mul: 2, gain: g * 0.25, dur: ring * 0.4 },
+    { type: 'sine', mul: 3, gain: g * 0.07, dur: ring * 0.2 },
+  ];
+  const filter = ctx.createBiquadFilter();
+  filter.type = 'lowpass';
+  filter.frequency.setValueAtTime(Math.min(9000, 900 + f * 3 + g * 9000), now);
+  filter.frequency.exponentialRampToValueAtTime(Math.max(300, f * 1.5), now + ring);
+  filter.connect(bus);
+  for (const part of parts) {
+    const osc = ctx.createOscillator();
+    osc.type = part.type;
+    osc.frequency.setValueAtTime(f * part.mul, now);
+    const env = ctx.createGain();
+    env.gain.setValueAtTime(0.0001, now);
+    env.gain.linearRampToValueAtTime(part.gain, now + 0.006);
+    env.gain.exponentialRampToValueAtTime(part.gain * 0.35, now + Math.min(0.25, part.dur * 0.3));
+    env.gain.exponentialRampToValueAtTime(0.0001, now + part.dur);
+    osc.connect(env);
+    env.connect(filter);
+    osc.start(now);
+    osc.stop(now + part.dur + 0.05);
+  }
+}
+
+
+/** Toca um evento da partitura da abertura (dist/intro-music.js). */
+export function playIntroMusicEvent(ev) {
+  if (!soundEnabled) return false;
+  const ctx = ensureContext();
+  if (!ctx) return false;
+  try {
+    const bus = getMusicBus(ctx);
+    const now = ctx.currentTime + 0.02;
+    if (ev.inst === 'piano') musicPiano(ctx, bus, now, ev.f, ev.d, ev.g);
+    else if (ev.inst === 'kick') {
+      stompTone(ctx, [bus], { start: 0.02, freq: 120, endFreq: 48, dur: 0.28, gain: ev.g });
+    } else if (ev.inst === 'timp') {
+      stompTone(ctx, [bus], { start: 0.02, freq: ev.f * 1.6, endFreq: ev.f, dur: ev.d, gain: ev.g });
+      stompNoise(ctx, [bus], { start: 0.02, dur: Math.min(0.3, ev.d), gain: ev.g * 0.5, type: 'lowpass', freq: 260, q: 1 });
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** true quando o navegador já deixa tocar som (houve clique/tecla, ou o site já é confiável). */
+export function audioUnlocked() {
+  const ctx = ensureContext();
+  return Boolean(ctx && ctx.state === 'running');
+}

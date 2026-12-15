@@ -14,6 +14,7 @@ const TRACK_VOLUME = 0.55;
 
 // Faixas reais em ./audio/ (as duas iniciais usam a faixa da floresta; o restante usa synth)
 const BIOME_TRACKS = {
+  campfire: 'mapa', // se existir audio/mapa.mp3, toca no lugar do piano procedural
   clareira: 'floresta',
   brejo: 'floresta',
   beco: 'beco',
@@ -313,50 +314,39 @@ function startBiomeLoop(biomeId) {
   let timerId = null;
 
   if (biomeId === 'campfire') {
-    // Acampamento / Tela do Mapa: violão ragtime preguiçoso + estalos de fogueira
-    const bassCycle = [130.81, 164.81, 196.0, 174.61]; // C3, E3, G3, F3
-    const leadCycle = [392.0, 440.0, 392.0, 329.63, 293.66, 329.63];
-    let step = 0;
-
-    timerId = setInterval(() => {
+    // Mapa / acampamento: piano triste e lento em Lá menor (provisório até chegar a faixa gravada mapa.mp3).
+    // Am – F – C – E, arpejo na mão esquerda e uma frase curta na direita a cada dois compassos.
+    const chords = [
+      [110.0, 164.81, 220.0, 261.63],  // Am
+      [87.31, 130.81, 174.61, 220.0],  // F
+      [130.81, 196.0, 261.63, 329.63], // C
+      [82.41, 123.47, 164.81, 207.65], // E
+    ];
+    const melody = [
+      [659.25, 587.33, 523.25, null],
+      [523.25, 493.88, 440.0, null],
+      [392.0, 440.0, 523.25, 493.88],
+      [493.88, null, 415.3, null],
+    ];
+    const piano = (freq, t, gain, dur) => {
+      playTone(ctx, ambienceGain, { type: 'triangle', freq, startTime: t, duration: dur, attack: 0.006, gain, filterFreq: 1400 });
+      playTone(ctx, ambienceGain, { type: 'sine', freq: freq * 2, startTime: t, duration: dur * 0.45, attack: 0.004, gain: gain * 0.28 });
+    };
+    const beat = 0.92; // ~65 BPM
+    let bar = 0;
+    const playBar = () => {
       if (muted || !ctx || ctx.state !== 'running') return;
-      const t = ctx.currentTime;
-      const bass = bassCycle[step % bassCycle.length];
-      playTone(ctx, ambienceGain, {
-        type: 'triangle',
-        freq: bass,
-        startTime: t,
-        duration: 0.42,
-        attack: 0.02,
-        gain: 0.22,
-        filterFreq: 680,
-      });
-
-      if (step % 2 === 1) {
-        const lead = leadCycle[Math.floor(step / 2) % leadCycle.length];
-        playTone(ctx, ambienceGain, {
-          type: 'sine',
-          freq: lead,
-          endFreq: lead * 0.992,
-          startTime: t + 0.14,
-          duration: 0.34,
-          attack: 0.02,
-          gain: 0.14,
-        });
+      const t = ctx.currentTime + 0.05;
+      const idx = bar % chords.length;
+      const chord = chords[idx];
+      [0, 1, 2, 3, 2, 1].forEach((note, i) => piano(chord[note], t + i * beat * 0.66, i === 0 ? 0.2 : 0.11, 2.6));
+      if (bar % 8 >= 4) {
+        melody[idx].forEach((note, i) => { if (note) piano(note, t + i * beat, 0.1, 2.2); });
       }
-
-      if (Math.random() < 0.7) {
-        playNoiseBurst(ctx, ambienceGain, {
-          startTime: t + Math.random() * 0.2,
-          duration: 0.03,
-          gain: 0.12,
-          filterType: 'bandpass',
-          filterFreq: 2100 + Math.random() * 1100,
-          filterQ: 2.8,
-        });
-      }
-      step++;
-    }, 620);
+      bar++;
+    };
+    playBar();
+    timerId = setInterval(playBar, beat * 4 * 1000);
   } else if (biomeId === 'clareira') {
     // Clareira das Listras: percussão jungle estilo Donkey Kong Country (congas, bongôs, marimba e pad)
     const padSrc = audioCtx.createBufferSource();

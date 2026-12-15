@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { INTRO_SCENES,INTRO_DURATION,INTRO_CAST,sceneAt,captionAt,captionAlpha,actorState,shakeAt,introFrameURLs } from '../dist/intro-frames.js';
+import { INTRO_SCENES,INTRO_DURATION,INTRO_CAST,sceneAt,captionAt,captionAlpha,actorState,shakeAt,introFrameURLs,stompsBetween } from '../dist/intro-frames.js';
 
 test('duração total é a soma das cenas', () => {
   assert.equal(INTRO_DURATION,INTRO_SCENES.reduce((s,c)=>s+c.duration,0));
@@ -95,4 +95,14 @@ test('vídeos da abertura existem, são de cenas reais e seguem o relógio da ce
   assert.equal(introVideoTime(2,NaN),2); // duração ainda desconhecida
   assert.equal(introVideoDrift(3,3.1),false);
   assert.equal(introVideoDrift(3,3.5),true);
+});
+
+test('pisões da abertura disparam som só ao cruzar o instante, nunca ao pular', () => {
+  const start=INTRO_SCENES.slice(0,INTRO_SCENES.findIndex(s=>s.stomps)).reduce((a,s)=>a+s.duration,0);
+  const scene=INTRO_SCENES.find(s=>s.stomps);
+  assert.equal(scene.stomps.length,2);
+  const g=start+scene.stomps[0];
+  assert.deepEqual(stompsBetween(g-.02,g+.01),[g]);
+  assert.deepEqual(stompsBetween(g,g+.02),[]);
+  assert.deepEqual(stompsBetween(0,INTRO_DURATION),[]);
 });

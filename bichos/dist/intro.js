@@ -1,7 +1,9 @@
 // Abertura do jogo: cutscene em tempo real desenhada em Canvas 2D com os PNGs
 // aprovados dos bichos. Os cenários são provisórios, desenhados em código,
 // até existirem as pranchas ilustradas em /art/abertura/cenas-v1/.
-import { INTRO_SCENES,INTRO_CAST,INTRO_DURATION,INTRO_TITLE,INTRO_SUBTITLE,sceneAt,captionAlpha,captionCue,typedCaption,irisOpen,actorState,humanX,shakeAt,introFrameURLs,introBackdropURL,introPanelURL,panelCamera,videoCamera,introVideoURL,introVideoTime,introVideoDrift } from './intro-frames.js';
+import { INTRO_SCENES,INTRO_CAST,INTRO_DURATION,INTRO_TITLE,INTRO_SUBTITLE,sceneAt,captionAlpha,captionCue,typedCaption,irisOpen,actorState,humanX,shakeAt,introFrameURLs,introBackdropURL,introPanelURL,panelCamera,videoCamera,introVideoURL,introVideoTime,introVideoDrift,stompsBetween } from './intro-frames.js';
+import { playStompSfx,playIntroMusicEvent,audioUnlocked,isSoundEnabled } from './sfx.js';
+import { scoreBetween } from './intro-music.js';
 
 const INK='#1c1d18';
 const ORDER=['raccoon','rat','rabbit'];
@@ -153,7 +155,8 @@ export function playIntro({container=document.body,onStart}={}){
     <div class="intro-controls"><button type="button" class="intro-pause" title="Pausar [Espaço]" aria-label="Pausar abertura">Ⅱ</button>
       <select class="intro-speed" aria-label="Velocidade da abertura"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option></select>
       <button type="button" class="intro-skip" title="Pular [Esc]">Pular ›</button></div>
-    <div class="intro-loading">Abrindo a porteira…</div>`;
+    <div class="intro-loading">Abrindo a porteira…</div>
+    <button type="button" class="intro-tap" hidden>▶ Assistir com som</button>`;
   container.append(root);
   const canvas=root.querySelector('canvas'),ctx=canvas.getContext('2d');
   const caption=root.querySelector('.intro-caption'),captionSr=root.querySelector('.intro-caption-sr'),title=root.querySelector('.intro-title');
@@ -254,13 +257,16 @@ export function playIntro({container=document.body,onStart}={}){
   function frame(now){
     raf=requestAnimationFrame(frame);
     const dt=Math.min((now-(previous||now))/1000,.05);previous=now;
+    const before=player.t;
     if(!player.paused)player.t+=dt*player.speed;
+    if(title.hidden&&stompsBetween(before,player.t).length)playStompSfx();
+    for(const ev of scoreBetween(before,player.t))playIntroMusicEvent(ev);
     syncVideos();
     draw();
     if(player.t>=INTRO_DURATION)showTitle();
   }
   function skip(){player.t=INTRO_DURATION;showTitle();}
-  function setPaused(paused){player.paused=paused;const b=root.querySelector('.intro-pause');b.textContent=paused?'▶':'Ⅱ';b.setAttribute('aria-label',paused?'Retomar abertura':'Pausar abertura');}
+  function setPaused(paused){player.paused=paused;if(!paused)root.querySelector('.intro-tap').hidden=true;const b=root.querySelector('.intro-pause');b.textContent=paused?'▶':'Ⅱ';b.setAttribute('aria-label',paused?'Retomar abertura':'Pausar abertura');}
   function finish(){
     if(player.done)return;player.done=true;onStart?.();
     root.classList.add('leaving');removeEventListener('keydown',onKey,true);
@@ -282,6 +288,13 @@ export function playIntro({container=document.body,onStart}={}){
   loadImages([...introFrameURLs(),...new Set(INTRO_SCENES.map(scene=>introBackdropURL(scene.backdrop))),...INTRO_SCENES.map(scene=>introPanelURL(scene.id))]).then(images=>{
     player.images=images;root.querySelector('.intro-loading').remove();
     if(matchMedia('(prefers-reduced-motion: reduce)').matches)skip();
+    // O navegador só libera som depois de um clique ou tecla: sem isso a trilha não toca.
+    // Segura a abertura no começo até o jogador pedir para assistir.
+    else if(isSoundEnabled()&&!audioUnlocked()){
+      const tap=root.querySelector('.intro-tap');
+      setPaused(true);tap.hidden=false;tap.focus();
+      tap.addEventListener('click',()=>{audioUnlocked();setPaused(false);},{once:true});
+    }
     raf=requestAnimationFrame(frame);
   });
   // Diagnóstico para verificação local.
